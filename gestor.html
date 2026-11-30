@@ -51,14 +51,14 @@
 </head>
 <body class="bg-nude-50 text-stone-800 antialiased pb-24">
 
-  <!-- LOGIN -->
+  <!-- TELA DE LOGIN DA GESTORA -->
   <div id="login-screen" class="fixed inset-0 z-50 bg-brand-50 flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-xl border border-brand-100 text-center">
       <img src="./cs.png" alt="Logo" class="w-16 h-16 mx-auto object-contain mb-2" />
       <h1 style="font-family: 'Mistrully', cursive; color: #e11d52;" class="text-4xl">Carla Souza</h1>
       <p class="text-xs text-stone-500 font-medium mt-1">Painel Administrativo do Estúdio</p>
 
-      <form onsubmit="handleLogin(event)" class="mt-5 space-y-3 text-left">
+      <form id="gestor-login-form" class="mt-5 space-y-3 text-left">
         <div>
           <label class="block text-xs font-semibold text-stone-700 mb-1">Senha de Acesso</label>
           <input type="password" id="admin-pass" placeholder="Digite a senha (carla2026)" required
@@ -250,7 +250,7 @@
       <div id="admin-services-preview" class="space-y-3.5"></div>
     </section>
 
-    <!-- ABA 4: CATÁLOGO DE UNHAS (COM CATEGORIA DIGITÁVEL QUE AGRUPA AUTOMATICAMENTE) -->
+    <!-- ABA 4: CATÁLOGO DE UNHAS -->
     <section id="sec-catalogo" class="hidden p-4 space-y-4">
       <div class="flex items-center justify-between">
         <div>
@@ -265,9 +265,8 @@
       <div id="admin-catalog-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
     </section>
 
-    <!-- ABA 5: DOIS CARROSSÉIS (PRINCIPAL/PROMOÇÕES + PROCEDIMENTOS) & ESTÚDIO -->
+    <!-- ABA 5: DOIS CARROSSÉIS & ESTÚDIO -->
     <section id="sec-vitrine" class="hidden p-4 space-y-6">
-      <!-- Carrossel 1: Slide Principal / Promoções -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -281,7 +280,6 @@
         <div id="admin-promo-slides-preview" class="space-y-3"></div>
       </div>
 
-      <!-- Carrossel 2: Procedimentos -->
       <div class="space-y-3 pt-4 border-t border-brand-100">
         <div class="flex items-center justify-between">
           <div>
@@ -295,7 +293,6 @@
         <div id="admin-slides-preview" class="space-y-3"></div>
       </div>
 
-      <!-- Informações do Estúdio -->
       <form onsubmit="saveStudioInfo(event)" class="bg-brand-50/50 border border-brand-100 rounded-3xl p-4 space-y-3">
         <h2 class="font-display font-bold text-base text-stone-900">Sobre o Estúdio & Localização</h2>
         <input type="text" id="studio-bio-title" placeholder="Subtítulo" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
@@ -341,7 +338,7 @@
     </div>
   </div>
 
-  <!-- MODAL MODELO DO CATÁLOGO (CATEGORIA DIGITÁVEL COM AUTOCOMPLETE DAS EXISTENTES) -->
+  <!-- MODAL MODELO DO CATÁLOGO -->
   <div id="idea-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl">
       <div class="flex items-center justify-between pb-3 border-b border-brand-100">
@@ -378,7 +375,7 @@
     </div>
   </div>
 
-  <!-- MODAL SLIDE (SERVE PARA SLIDE PRINCIPAL/PROMOÇÕES E SLIDE DE PROCEDIMENTOS) -->
+  <!-- MODAL SLIDE -->
   <div id="slide-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl">
       <div class="flex items-center justify-between pb-3 border-b border-brand-100">
@@ -435,13 +432,14 @@
     import { getDatabase, ref, set, push, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
-  apiKey: "AIzaSyDXbZf0yos7rD_5043idaylUbJnfqHSfu0",
-  authDomain: "carlasouza-nails.firebaseapp.com",
-  projectId: "carlasouza-nails",
-  storageBucket: "carlasouza-nails.firebasestorage.app",
-  messagingSenderId: "289321536049",
-  appId: "1:289321536049:web:e650c85edcaae310a52310",
-  measurementId: "G-RNQL616DBJ
+      apiKey: "AIzaSyDXbZf0yos7rD_5043idaylUbJnfqHSfu0",
+      authDomain: "carlasouza-nails.firebaseapp.com",
+      databaseURL: "https://carlasouza-nails-default-rtdb.firebaseio.com",
+      projectId: "carlasouza-nails",
+      storageBucket: "carlasouza-nails.firebasestorage.app",
+      messagingSenderId: "289321536049",
+      appId: "1:289321536049:web:e650c85edcaae310a52310",
+      measurementId: "G-RNQL616DBJ"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -495,18 +493,23 @@
 
     window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
 
-    window.handleLogin = (e) => {
-      e.preventDefault();
-      if (document.getElementById('admin-pass').value === 'carla2026') {
-        localStorage.setItem('carla_admin_auth', '1');
-        initAdmin();
-      } else {
-        alert('Senha incorreta.');
-      }
-    };
+    // Vincula o formulário de login assim que o script carregar
+    const loginForm = document.getElementById('gestor-login-form');
+    if (loginForm) {
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pass = document.getElementById('admin-pass').value.trim();
+        if (pass === 'carla2026') {
+          sessionStorage.setItem('carla_gestor_session', 'ok');
+          initAdmin();
+        } else {
+          alert('Senha incorreta.');
+        }
+      });
+    }
 
     window.logout = () => {
-      localStorage.removeItem('carla_admin_auth');
+      sessionStorage.removeItem('carla_gestor_session');
       location.reload();
     };
 
@@ -569,7 +572,9 @@
       lucide.createIcons();
     }
 
-    if (localStorage.getItem('carla_admin_auth') === '1') initAdmin();
+    if (sessionStorage.getItem('carla_gestor_session') === 'ok') {
+      initAdmin();
+    }
 
     window.switchAdminTab = (tab) => {
       ['atendimentos', 'calendario', 'procedimentos', 'catalogo', 'vitrine'].forEach(t => {
@@ -581,7 +586,6 @@
       });
     };
 
-    /* ================= CAIXA MENSAL ================= */
     window.changeRevenueMonth = (delta) => {
       state.revenueDate.setMonth(state.revenueDate.getMonth() + delta);
       renderMonthlyRevenue();
@@ -608,7 +612,6 @@
       document.getElementById('rev-pending').textContent = `R$ ${pendingTotal.toFixed(2).replace('.', ',')}`;
     }
 
-    /* ================= ATENDIMENTOS EM ABERTO ================= */
     function renderOpenBookings() {
       const now = new Date();
       const list = document.getElementById('open-bookings-list');
@@ -686,7 +689,6 @@
       if (confirm('Deseja cancelar este agendamento?')) await remove(ref(db, `agendamentos/${id}`));
     };
 
-    /* ================= EXPEDIENTE, TMA & CALENDÁRIO ================= */
     function toMins(t) {
       const [h, m] = t.split(':').map(Number);
       return h * 60 + m;
@@ -808,7 +810,6 @@
       await set(ref(db, `agenda_config/${state.selectedDate}`), { ...current, extras });
     };
 
-    /* ================= PROCEDIMENTOS ================= */
     function renderServicesPreview() {
       const container = document.getElementById('admin-services-preview');
       const entries = Object.entries(state.procedimentos);
@@ -898,12 +899,10 @@
       if (confirm('Excluir este procedimento?')) await remove(ref(db, `procedimentos/${id}`));
     };
 
-    /* ================= CATÁLOGO DE UNHAS (CATEGORIAS DINÂMICAS) ================= */
     function renderCatalogPreview() {
       const grid = document.getElementById('admin-catalog-preview');
       const datalist = document.getElementById('existing-categories-list');
 
-      // Popula datalist com todas as categorias únicas já criadas
       const uniqueCats = new Map();
       Object.values(state.catalogoUnhas).forEach(item => {
         if (item.categoria) {
@@ -957,7 +956,6 @@
         if (!imagem) return alert('Selecione uma imagem do dispositivo.');
 
         const rawCat = document.getElementById('idea-category').value.trim();
-        // Normaliza capitalização (ex: "francesinha" -> "Francesinha") para unificar categorias iguais
         const normalizedCat = rawCat.charAt(0).toUpperCase() + rawCat.slice(1);
 
         const payload = {
@@ -981,7 +979,6 @@
       if (confirm('Remover este modelo?')) await remove(ref(db, `catalogo_unhas/${id}`));
     };
 
-    /* ================= DOIS CARROSSÉIS (PRINCIPAL & PROCEDIMENTOS) ================= */
     function renderSlidesPreview(nodeName, containerId, collection) {
       const list = document.getElementById(containerId);
       list.innerHTML = Object.entries(collection).map(([id, s]) => `
@@ -1064,7 +1061,6 @@
       alert('Dados do estúdio atualizados no site!');
     };
 
-    /* ================= ENCAIXE MANUAL ================= */
     window.openManualBookingModal = () => {
       document.getElementById('manual-srv').innerHTML = Object.entries(state.procedimentos).map(([id, p]) =>
         `<option value="${id}">${p.nome} — R$ ${Number(p.preco).toFixed(2).replace('.', ',')}</option>`
@@ -1095,10 +1091,4 @@
     };
   </script>
 </body>
-</html>  apiKey: "AIzaSyDXbZf0yos7rD_5043idaylUbJnfqHSfu0",
-  authDomain: "carlasouza-nails.firebaseapp.com",
-  projectId: "carlasouza-nails",
-  storageBucket: "carlasouza-nails.firebasestorage.app",
-  messagingSenderId: "289321536049",
-  appId: "1:289321536049:web:e650c85edcaae310a52310",
-  measurementId: "G-RNQL616DBJ
+</html>
