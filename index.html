@@ -73,16 +73,6 @@
         rgba(18, 8, 12, 0) 100%
       );
     }
-
-    .slides-bridge {
-      background: linear-gradient(
-        180deg,
-        #180a0f 0%,
-        #4a1527 28%,
-        #ffe4ea 68%,
-        #ffffff 100%
-      );
-    }
   </style>
 </head>
 <body class="bg-nude-50 text-stone-800 antialiased selection:bg-brand-200 selection:text-brand-900 pb-24">
@@ -127,26 +117,13 @@
     <!-- ================= VIEW 1: INÍCIO ================= -->
     <main id="view-inicio" class="view-transition">
 
-      <!-- 1. SLIDE PRINCIPAL (PROMOÇÕES / DESTAQUES) -->
-      <section class="relative w-full bg-[#180a0f]">
-        <div id="promo-carousel" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth w-full"></div>
-        <div id="promo-dots" class="absolute bottom-3 right-4 z-20 flex items-center gap-1.5 bg-black/30 backdrop-blur-sm px-2.5 py-1 rounded-full"></div>
+      <!-- 1. CARROSSEL ÚNICO FULL-BLEED -->
+      <section class="relative w-full">
+        <div id="hero-carousel" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth w-full"></div>
+        <div id="carousel-dots" class="absolute bottom-4 right-4 z-20 flex items-center gap-1.5 bg-black/25 backdrop-blur-sm px-2.5 py-1.5 rounded-full"></div>
       </section>
 
-      <!-- FAIXA DE TRANSIÇÃO SUAVE ENTRE OS DOIS CARROSSÉIS -->
-      <div class="slides-bridge h-10 w-full flex items-center justify-center relative">
-        <div class="w-12 h-1 rounded-full bg-white/40"></div>
-      </div>
-
-      <!-- 2. SEGUNDO CARROSSEL (PROCEDIMENTOS EM DESTAQUE) -->
-      <section class="relative w-full px-3 -mt-2">
-        <div class="relative rounded-3xl overflow-hidden shadow-md border border-brand-100">
-          <div id="hero-carousel" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth w-full"></div>
-          <div id="carousel-dots" class="absolute bottom-3.5 right-4 z-20 flex items-center gap-1.5 bg-black/25 backdrop-blur-sm px-2.5 py-1.5 rounded-full"></div>
-        </div>
-      </section>
-
-      <!-- 3. SOBRE O ESTÚDIO & GESTORA -->
+      <!-- 2. SOBRE O ESTÚDIO & GESTORA -->
       <section class="px-4 pt-6 pb-4">
         <div class="bg-gradient-to-br from-brand-50 via-white to-nude-100 border border-brand-100 rounded-3xl p-5 shadow-sm">
           <div class="flex items-center gap-3.5">
@@ -201,7 +178,7 @@
         </div>
       </section>
 
-      <!-- 4. CATÁLOGO DE UNHAS -->
+      <!-- 3. CATÁLOGO DE UNHAS -->
       <section class="px-4 py-4">
         <div class="flex items-end justify-between mb-3">
           <div>
@@ -215,7 +192,7 @@
         <div id="nail-ideas-grid" class="grid grid-cols-2 gap-3"></div>
       </section>
 
-      <!-- 5. CONVITE PARA VER OS ATENDIMENTOS -->
+      <!-- 4. CONVITE PARA VER OS ATENDIMENTOS -->
       <section class="px-4 py-4">
         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 via-brand-500 to-rose-400 p-6 text-white shadow-lg shadow-brand-500/20">
           <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/15 blur-xl"></div>
@@ -505,15 +482,6 @@
     }
 
     const DEFAULT_DATA = {
-      promocoes: [
-        {
-          id: 'promo-1',
-          image: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=900&q=85',
-          tag: 'Destaque do Mês',
-          title: 'Combo Aplicação + Spa das Mãos',
-          subtitle: 'Garanta seu horário com condições especiais para novas clientes.'
-        }
-      ],
       carrossel: [
         {
           id: 'slide-1',
@@ -528,6 +496,13 @@
           tag: 'Brilho Intenso',
           title: 'Esmaltação em Gel Blindada',
           subtitle: 'Secagem imediata na cabine sem borrar, mantendo o brilho intacto por semanas.'
+        },
+        {
+          id: 'slide-3',
+          image: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=900&q=85',
+          tag: 'Arte Exclusiva',
+          title: 'Nail Art & Francesinha Reversa',
+          subtitle: 'Traços delicados feitos à mão livre para ocasiões especiais ou dia a dia.'
         }
       ],
       catalogoUnhas: [
@@ -565,7 +540,6 @@
     };
 
     let STUDIO_DATA = {
-      promocoes: [...DEFAULT_DATA.promocoes],
       carrossel: [...DEFAULT_DATA.carrossel],
       catalogoUnhas: [...DEFAULT_DATA.catalogoUnhas],
       procedimentos: [...DEFAULT_DATA.procedimentos],
@@ -720,20 +694,12 @@
     }
 
     function initFirebaseListeners() {
-      onValue(ref(db, 'carrossel_principal'), (snap) => {
-        const val = snap.val();
-        STUDIO_DATA.promocoes = val
-          ? Object.entries(val).map(([id, item]) => ({ id, ...item }))
-          : [...DEFAULT_DATA.promocoes];
-        renderGenericCarousel('promo-carousel', 'promo-dots', STUDIO_DATA.promocoes, 'h-[260px] sm:h-[300px]');
-      });
-
       onValue(ref(db, 'carrossel'), (snap) => {
         const val = snap.val();
         STUDIO_DATA.carrossel = val
           ? Object.entries(val).map(([id, item]) => ({ id, ...item }))
           : [...DEFAULT_DATA.carrossel];
-        renderGenericCarousel('hero-carousel', 'carousel-dots', STUDIO_DATA.carrossel, 'h-[310px] sm:h-[350px]');
+        renderCarousel();
       });
 
       onValue(ref(db, 'catalogo_unhas'), (snap) => {
@@ -805,20 +771,20 @@
       });
     }
 
-    function renderGenericCarousel(containerId, dotsId, slides, heightClass) {
-      const container = document.getElementById(containerId);
-      const dotsContainer = document.getElementById(dotsId);
+    function renderCarousel() {
+      const container = document.getElementById('hero-carousel');
+      const dotsContainer = document.getElementById('carousel-dots');
       if (!container || !dotsContainer) return;
 
-      container.innerHTML = slides.map((slide) => `
-        <div class="w-full shrink-0 snap-center relative ${heightClass} select-none">
+      container.innerHTML = STUDIO_DATA.carrossel.map((slide) => `
+        <div class="w-full shrink-0 snap-center relative h-[350px] sm:h-[400px] select-none">
           <img src="${slide.image}" alt="${slide.title}" class="w-full h-full object-cover" draggable="false" />
           <div class="absolute inset-0 carousel-gradient"></div>
           <div class="absolute bottom-0 left-0 right-0 p-5 pr-20 text-white z-10">
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-500/90 text-[10px] font-bold uppercase tracking-wider mb-1.5 shadow-xs">
               ${slide.tag}
             </span>
-            <h2 class="font-display font-bold text-xl leading-tight text-white drop-shadow-xs">
+            <h2 class="font-display font-bold text-xl sm:text-2xl leading-tight text-white drop-shadow-xs">
               ${slide.title}
             </h2>
             <p class="text-xs text-stone-200 leading-relaxed mt-1 line-clamp-2">
@@ -828,11 +794,11 @@
         </div>
       `).join('');
 
-      dotsContainer.innerHTML = slides.map((_, idx) => `
+      dotsContainer.innerHTML = STUDIO_DATA.carrossel.map((_, idx) => `
         <button 
-          onclick="scrollCarouselTo('${containerId}', ${idx})" 
-          aria-label="Slide ${idx + 1}"
-          class="dot-${containerId} h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-5 bg-brand-400' : 'w-2 bg-white/60'}">
+          onclick="goToSlide(${idx})" 
+          aria-label="Ir para foto ${idx + 1}"
+          class="carousel-dot h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-5 bg-brand-400' : 'w-2 bg-white/60'}">
         </button>
       `).join('');
 
@@ -840,7 +806,7 @@
         const slideWidth = container.offsetWidth;
         if (!slideWidth) return;
         const activeIndex = Math.round(container.scrollLeft / slideWidth);
-        document.querySelectorAll(`.dot-${containerId}`).forEach((dot, idx) => {
+        document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
           if (idx === activeIndex) {
             dot.classList.remove('w-2', 'bg-white/60');
             dot.classList.add('w-5', 'bg-brand-400');
@@ -852,8 +818,8 @@
       };
     }
 
-    window.scrollCarouselTo = (containerId, index) => {
-      const container = document.getElementById(containerId);
+    window.goToSlide = (index) => {
+      const container = document.getElementById('hero-carousel');
       container.scrollTo({ left: index * container.offsetWidth, behavior: 'smooth' });
     };
 
@@ -1338,8 +1304,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       generateCircularFavicon('./cs.png');
-      renderGenericCarousel('promo-carousel', 'promo-dots', STUDIO_DATA.promocoes, 'h-[260px] sm:h-[300px]');
-      renderGenericCarousel('hero-carousel', 'carousel-dots', STUDIO_DATA.carrossel, 'h-[310px] sm:h-[350px]');
+      renderCarousel();
       renderCatalogFilters();
       renderCatalog();
       renderServicesList();
