@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Gestor — Carla Souza Nails</title>
+  <link rel="icon" type="image/png" href="./cs.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts & Mistrully -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/mistrully" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Arial', 'sans-serif'],
+            display: ['"Outfit"', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#FFF5F7',
+              100: '#FFE4EA',
+              200: '#FECDD8',
+              300: '#FDA4B8',
+              400: '#FB7192',
+              500: '#F43F6E',
+              600: '#E11D52',
+              700: '#BE1241',
+              800: '#9F1239',
+              900: '#881337',
+            },
+            nude: {
+              50: '#FDFBFA',
+              100: '#F8F2F0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-nude-50 text-stone-800 antialiased pb-24">
+
+  <!-- TELA DE LOGIN DA GESTORA -->
+  <div id="login-screen" class="fixed inset-0 z-50 bg-brand-50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-xl border border-brand-100 text-center">
+      <img src="./cs.png" alt="Logo" class="w-16 h-16 mx-auto object-contain mb-2" />
+      <h1 style="font-family: 'Mistrully', cursive; color: #e11d52;" class="text-4xl">Carla Souza</h1>
+      <p class="text-xs text-stone-500 font-medium mt-1">Painel Administrativo do Estúdio</p>
+
+      <form onsubmit="handleLogin(event)" class="mt-5 space-y-3 text-left">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Senha de Acesso</label>
+          <input type="password" id="admin-pass" placeholder="Digite a senha (padrão: carla2026)" required
+            class="w-full rounded-xl border border-brand-200 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-500" />
+        </div>
+        <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-semibold text-xs py-3 rounded-2xl shadow-md shadow-brand-500/20 transition-all">
+          Entrar no Painel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PAINEL PRINCIPAL -->
+  <div id="admin-app" class="hidden max-w-2xl mx-auto min-h-screen bg-white shadow-sm">
+    
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-100 px-4 py-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <img src="./cs.png" alt="CS" class="w-9 h-9 object-contain" />
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-500 block">Painel Gestora</span>
+            <h1 class="font-display font-bold text-base text-stone-900 leading-none">Carla Souza Nails</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="./index.html" target="_blank" class="text-xs font-semibold text-brand-600 bg-brand-50 hover:bg-brand-100 px-3 py-1.5 rounded-full flex items-center gap-1">
+            <span>Ver Site</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+          <button onclick="logout()" class="p-2 text-stone-400 hover:text-brand-600" title="Sair">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- MENU DE ABAS DO GESTOR -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar mt-3 pt-2.5 border-t border-brand-50">
+        <button onclick="switchAdminTab('agenda')" id="tab-agenda" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-500 text-white shrink-0">
+          Agenda & Horários
+        </button>
+        <button onclick="switchAdminTab('procedimentos')" id="tab-procedimentos" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 text-brand-700 shrink-0">
+          Procedimentos
+        </button>
+        <button onclick="switchAdminTab('catalogo')" id="tab-catalogo" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 text-brand-700 shrink-0">
+          Catálogo de Unhas
+        </button>
+        <button onclick="switchAdminTab('vitrine')" id="tab-vitrine" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 text-brand-700 shrink-0">
+          Carrossel & Estúdio
+        </button>
+      </nav>
+    </header>
+
+    <!-- ================= ABA 1: AGENDA & HORÁRIOS ================= -->
+    <main id="sec-agenda" class="p-4 space-y-5">
+      <!-- Seletor de Data e Controles do Dia -->
+      <div class="bg-brand-50/70 border border-brand-100 rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <label class="text-[11px] font-bold uppercase text-brand-600 block">Data da Agenda</label>
+            <input type="date" id="agenda-date-picker" onchange="loadDaySchedule()" class="mt-1 rounded-xl border border-brand-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-800" />
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="toggleDayOff()" id="btn-day-off" class="px-3 py-2 rounded-xl text-xs font-semibold border border-brand-200 bg-white text-stone-700 hover:bg-brand-100 transition-all">
+              Marcar Folga
+            </button>
+          </div>
+        </div>
+
+        <!-- Adicionar Horário Extra -->
+        <div class="pt-2 border-t border-brand-100 flex items-center gap-2">
+          <input type="time" id="extra-hour-input" class="rounded-xl border border-brand-200 bg-white px-3 py-1.5 text-xs text-stone-800" />
+          <button onclick="addExtraHour()" class="bg-brand-500 hover:bg-brand-600 text-white text-xs font-semibold px-3 py-1.5 rounded-xl flex items-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Horário Extra
+          </button>
+        </div>
+
+        <div id="extra-hours-badges" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Lista de Agendamentos do Dia -->
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="font-display font-bold text-base text-stone-900">Clientes Agendadas</h2>
+          <button onclick="openManualBookingModal()" class="text-xs font-semibold text-brand-600 hover:underline flex items-center gap-1">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Encaixe Manual
+          </button>
+        </div>
+        <div id="admin-bookings-list" class="space-y-2.5"></div>
+      </div>
+    </main>
+
+    <!-- ================= ABA 2: PROCEDIMENTOS ================= -->
+    <section id="sec-procedimentos" class="hidden p-4 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-bold text-lg text-stone-900">Procedimentos & Explicações</h2>
+          <p class="text-xs text-stone-500">Cadastre os detalhes que tiram dúvidas das clientes no site.</p>
+        </div>
+        <button onclick="openServiceEditor()" class="bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1 shadow-xs">
+          <i data-lucide="plus" class="w-4 h-4"></i> Novo
+        </button>
+      </div>
+
+      <div id="admin-services-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ================= ABA 3: CATÁLOGO DE UNHAS ================= -->
+    <section id="sec-catalogo" class="hidden p-4 space-y-4">
+      <div>
+        <h2 class="font-display font-bold text-lg text-stone-900">Catálogo de Inspirações</h2>
+        <p class="text-xs text-stone-500">Adicione modelos de unhas para as clientes escolherem.</p>
+      </div>
+
+      <form onsubmit="saveNailIdea(event)" class="bg-brand-50/60 border border-brand-100 rounded-2xl p-4 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input type="text" id="idea-title" placeholder="Nome do modelo (ex: Baby Boomer)" required class="rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
+          <select id="idea-category" class="rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs">
+            <option value="Natural">Natural & Clean</option>
+            <option value="Decorada">Nail Art</option>
+            <option value="Francesinha">Francesinha</option>
+          </select>
+        </div>
+        <select id="idea-service-link" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs">
+          <!-- Preenchido com os procedimentos cadastrados -->
+        </select>
+        <input type="url" id="idea-image-url" placeholder="Link da foto (https://...) ou selecione arquivo abaixo" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
+        <input type="file" id="idea-image-file" accept="image/*" class="text-xs text-stone-500" />
+        <button type="submit" class="w-full bg-brand-500 text-white font-semibold text-xs py-2.5 rounded-xl">
+          Adicionar ao Catálogo
+        </button>
+      </form>
+
+      <div id="admin-catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- ================= ABA 4: CARROSSEL & ESTÚDIO ================= -->
+    <section id="sec-vitrine" class="hidden p-4 space-y-6">
+      <!-- Carrossel -->
+      <div class="space-y-3">
+        <h2 class="font-display font-bold text-lg text-stone-900">Fotos do Carrossel Inicial</h2>
+        <form onsubmit="saveCarouselSlide(event)" class="bg-brand-50/60 border border-brand-100 rounded-2xl p-4 space-y-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="slide-tag" placeholder="Etiqueta (ex: Mais Pedido)" required class="rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
+            <input type="text" id="slide-title" placeholder="Título principal" required class="rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
+          </div>
+          <input type="text" id="slide-subtitle" placeholder="Legenda explicativa curta" required class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
+          <input type="url" id="slide-image-url" placeholder="Link da foto (https://...)" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
+          <input type="file" id="slide-image-file" accept="image/*" class="text-xs text-stone-500" />
+          <button type="submit" class="w-full bg-brand-500 text-white font-semibold text-xs py-2.5 rounded-xl">
+            Publicar Slide no Carrossel
+          </button>
+        </form>
+        <div id="admin-slides-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Informações do Estúdio -->
+      <form onsubmit="saveStudioInfo(event)" class="bg-white border border-brand-100 rounded-2xl p-4 space-y-3">
+        <h2 class="font-display font-bold text-lg text-stone-900">Sobre o Estúdio & Localização</h2>
+        <input type="text" id="studio-bio-title" placeholder="Subtítulo (ex: Nail Designer • Especialista em Naturalidade)" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        <textarea id="studio-bio-text" rows="3" placeholder="Texto de apresentação da Carla Souza..." class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></textarea>
+        <input type="text" id="studio-address" placeholder="Endereço completo do estúdio" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        <input type="text" id="studio-hours" placeholder="Horário de funcionamento" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        <button type="submit" class="w-full bg-stone-800 text-white font-semibold text-xs py-2.5 rounded-xl">
+          Salvar Dados do Estúdio
+        </button>
+      </form>
+    </section>
+
+  </div>
+
+  <!-- MODAL DE EDIÇÃO/CRIAÇÃO DE PROCEDIMENTO -->
+  <div id="service-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-xl my-8">
+      <div class="flex items-center justify-between pb-3 border-b border-brand-100">
+        <h3 class="font-display font-bold text-base text-stone-900" id="service-modal-title">Procedimento</h3>
+        <button onclick="closeServiceModal()" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="saveService(event)" class="mt-3 space-y-3">
+        <input type="hidden" id="srv-id" />
+        <input type="text" id="srv-nome" placeholder="Nome do procedimento" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        <div class="grid grid-cols-2 gap-2">
+          <input type="number" step="0.01" id="srv-preco" placeholder="Valor (R$)" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+          <input type="number" step="15" id="srv-duracao" placeholder="Duração (minutos)" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        </div>
+        <input type="text" id="srv-resumo" placeholder="Resumo curto para o card" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        <textarea id="srv-explicacao" rows="3" placeholder="Explicação completa de como funciona..." required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></textarea>
+        <textarea id="srv-curiosidades" rows="3" placeholder="Curiosidades e durabilidade (1 por linha)" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></textarea>
+        <input type="url" id="srv-video" placeholder="Link de vídeo explicativo (YouTube/Instagram - opcional)" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        <input type="url" id="srv-capa-url" placeholder="Link da foto de capa (https://...)" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        <input type="file" id="srv-capa-file" accept="image/*" class="text-xs text-stone-500" />
+        <button type="submit" class="w-full bg-brand-500 text-white font-semibold text-xs py-3 rounded-2xl">
+          Salvar Procedimento
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE ENCAIXE MANUAL -->
+  <div id="manual-booking-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-brand-100">
+        <h3 class="font-display font-bold text-base text-stone-900">Novo Encaixe Manual</h3>
+        <button onclick="document.getElementById('manual-booking-modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="saveManualBooking(event)" class="mt-3 space-y-3">
+        <select id="manual-srv" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></select>
+        <input type="time" id="manual-time" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        <input type="text" id="manual-client" placeholder="Nome e WhatsApp da cliente" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        <button type="submit" class="w-full bg-brand-500 text-white font-semibold text-xs py-3 rounded-2xl">
+          Confirmar na Agenda
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FIREBASE SDK & LÓGICA DO GESTOR -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, push, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // COLE AQUI AS CREDENCIAIS DO SEU PROJETO FIREBASE
+    const firebaseConfig = {
+      apiKey: "SUA_API_KEY",
+      authDomain: "SEU_PROJETO.firebaseapp.com",
+      databaseURL: "https://SEU_PROJETO-default-rtdb.firebaseio.com",
+      projectId: "SEU_PROJETO",
+      storageBucket: "SEU_PROJETO.appspot.com",
+      messagingSenderId: "SEU_SENDER_ID",
+      appId: "SEU_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    let state = {
+      procedimentos: {},
+      catalogoUnhas: {},
+      carrossel: {},
+      estudio: {},
+      agendaConfig: {},
+      agendamentos: {}
+    };
+
+    // Compressão leve para imagens enviadas direto do celular da gestora
+    function compressImageToBase64(file, maxWidth = 800) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(1, maxWidth / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.8));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Autenticação simples da gestora
+    window.handleLogin = (e) => {
+      e.preventDefault();
+      const pass = document.getElementById('admin-pass').value;
+      if (pass === 'carla2026') {
+        localStorage.setItem('carla_admin_auth', '1');
+        initAdmin();
+      } else {
+        alert('Senha incorreta.');
+      }
+    };
+
+    window.logout = () => {
+      localStorage.removeItem('carla_admin_auth');
+      location.reload();
+    };
+
+    function initAdmin() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('admin-app').classList.remove('hidden');
+
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('agenda-date-picker').value = today;
+
+      // Listeners em tempo real
+      onValue(ref(db, 'procedimentos'), (snap) => {
+        state.procedimentos = snap.val() || {};
+        renderAdminServices();
+      });
+
+      onValue(ref(db, 'catalogo_unhas'), (snap) => {
+        state.catalogoUnhas = snap.val() || {};
+        renderAdminCatalog();
+      });
+
+      onValue(ref(db, 'carrossel'), (snap) => {
+        state.carrossel = snap.val() || {};
+        renderAdminSlides();
+      });
+
+      onValue(ref(db, 'estudio'), (snap) => {
+        state.estudio = snap.val() || {};
+        document.getElementById('studio-bio-title').value = state.estudio.subtitulo || '';
+        document.getElementById('studio-bio-text').value = state.estudio.descricao || '';
+        document.getElementById('studio-address').value = state.estudio.endereco || '';
+        document.getElementById('studio-hours').value = state.estudio.horarios || '';
+      });
+
+      onValue(ref(db, 'agenda_config'), (snap) => {
+        state.agendaConfig = snap.val() || {};
+        window.loadDaySchedule();
+      });
+
+      onValue(ref(db, 'agendamentos'), (snap) => {
+        state.agendamentos = snap.val() || {};
+        window.loadDaySchedule();
+      });
+
+      lucide.createIcons();
+    }
+
+    if (localStorage.getItem('carla_admin_auth') === '1') {
+      initAdmin();
+    }
+
+    window.switchAdminTab = (tab) => {
+      ['agenda', 'procedimentos', 'catalogo', 'vitrine'].forEach(t => {
+        document.getElementById(`sec-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = t === tab
+          ? 'admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-500 text-white shrink-0'
+          : 'admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 text-brand-700 shrink-0';
+      });
+    };
+
+    /* === AGENDA === */
+    window.loadDaySchedule = () => {
+      const date = document.getElementById('agenda-date-picker').value;
+      const cfg = state.agendaConfig[date] || { folga: false, extras: [] };
+
+      const btnFolga = document.getElementById('btn-day-off');
+      btnFolga.textContent = cfg.folga ? 'Dia Bloqueado (Reabrir)' : 'Marcar Folga';
+      btnFolga.className = cfg.folga
+        ? 'px-3 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white'
+        : 'px-3 py-2 rounded-xl text-xs font-semibold border border-brand-200 bg-white text-stone-700';
+
+      const badges = document.getElementById('extra-hours-badges');
+      badges.innerHTML = (cfg.extras || []).map(h => `
+        <span class="inline-flex items-center gap-1 bg-white border border-brand-200 text-brand-700 text-[11px] font-semibold px-2.5 py-1 rounded-full">
+          +${h}
+          <button onclick="removeExtraHour('${h}')" class="text-rose-500 font-bold ml-1">×</button>
+        </span>
+      `).join('');
+
+      const dayBookings = Object.entries(state.agendamentos)
+        .filter(([, b]) => b.data === date)
+        .sort((a, b) => a[1].horario.localeCompare(b[1].horario));
+
+      const list = document.getElementById('admin-bookings-list');
+      list.innerHTML = dayBookings.length ? dayBookings.map(([id, b]) => `
+        <div class="bg-white border border-brand-100 rounded-2xl p-3.5 flex items-center justify-between shadow-2xs">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="bg-brand-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-lg">${b.horario}</span>
+              <span class="text-xs font-bold text-stone-800">${b.cliente}</span>
+            </div>
+            <p class="text-xs text-stone-500 mt-1">${b.servicoNome} • ${b.duracaoMin} min</p>
+            ${b.inspiracao ? `<span class="inline-block mt-1 text-[10px] bg-brand-50 text-brand-700 px-2 py-0.5 rounded-full">Modelo: ${b.inspiracao}</span>` : ''}
+          </div>
+          <button onclick="deleteBooking('${id}')" class="text-xs text-rose-500 hover:bg-rose-50 p-2 rounded-xl" title="Cancelar">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('') : `<p class="text-xs text-stone-400 text-center py-6 bg-nude-50 rounded-2xl">Nenhum horário marcado para esta data.</p>`;
+
+      lucide.createIcons();
+    };
+
+    window.toggleDayOff = async () => {
+      const date = document.getElementById('agenda-date-picker').value;
+      const current = state.agendaConfig[date] || { folga: false, extras: [] };
+      await set(ref(db, `agenda_config/${date}`), { ...current, folga: !current.folga });
+    };
+
+    window.addExtraHour = async () => {
+      const date = document.getElementById('agenda-date-picker').value;
+      const hour = document.getElementById('extra-hour-input').value;
+      if (!hour) return;
+      const current = state.agendaConfig[date] || { folga: false, extras: [] };
+      const extras = Array.from(new Set([...(current.extras || []), hour])).sort();
+      await set(ref(db, `agenda_config/${date}`), { ...current, extras });
+    };
+
+    window.removeExtraHour = async (hour) => {
+      const date = document.getElementById('agenda-date-picker').value;
+      const current = state.agendaConfig[date] || { folga: false, extras: [] };
+      const extras = (current.extras || []).filter(h => h !== hour);
+      await set(ref(db, `agenda_config/${date}`), { ...current, extras });
+    };
+
+    window.openManualBookingModal = () => {
+      const sel = document.getElementById('manual-srv');
+      sel.innerHTML = Object.entries(state.procedimentos).map(([id, p]) =>
+        `<option value="${id}">${p.nome} (${p.duracaoMin} min)</option>`
+      ).join('');
+      document.getElementById('manual-booking-modal').classList.remove('hidden');
+    };
+
+    window.saveManualBooking = async (e) => {
+      e.preventDefault();
+      const date = document.getElementById('agenda-date-picker').value;
+      const srvId = document.getElementById('manual-srv').value;
+      const srv = state.procedimentos[srvId];
+      if (!srv) return alert('Cadastre um procedimento primeiro.');
+
+      await push(ref(db, 'agendamentos'), {
+        data: date,
+        horario: document.getElementById('manual-time').value,
+        cliente: document.getElementById('manual-client').value,
+        servicoId: srvId,
+        servicoNome: srv.nome,
+        duracaoMin: Number(srv.duracaoMin),
+        origem: 'manual'
+      });
+      document.getElementById('manual-booking-modal').classList.add('hidden');
+    };
+
+    window.deleteBooking = async (id) => {
+      if (confirm('Deseja cancelar este agendamento?')) {
+        await remove(ref(db, `agendamentos/${id}`));
+      }
+    };
+
+    /* === PROCEDIMENTOS === */
+    function renderAdminServices() {
+      const list = document.getElementById('admin-services-list');
+      const linkSelect = document.getElementById('idea-service-link');
+      const entries = Object.entries(state.procedimentos);
+
+      linkSelect.innerHTML = `<option value="">Vincular a qual procedimento?</option>` +
+        entries.map(([id, p]) => `<option value="${id}">${p.nome}</option>`).join('');
+
+      list.innerHTML = entries.map(([id, p]) => `
+        <div class="bg-white border border-brand-100 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${p.capa}" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0">
+              <h3 class="text-xs font-bold text-stone-900 truncate">${p.nome}</h3>
+              <p class="text-[11px] text-brand-600 font-semibold">R$ ${Number(p.preco).toFixed(2).replace('.', ',')} • ${p.duracaoMin} min</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="openServiceEditor('${id}')" class="p-2 text-stone-500 hover:text-brand-600"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+            <button onclick="deleteService('${id}')" class="p-2 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    window.openServiceEditor = (id = null) => {
+      const p = id ? state.procedimentos[id] : null;
+      document.getElementById('srv-id').value = id || '';
+      document.getElementById('srv-nome').value = p ? p.nome : '';
+      document.getElementById('srv-preco').value = p ? p.preco : '';
+      document.getElementById('srv-duracao').value = p ? p.duracaoMin : 90;
+      document.getElementById('srv-resumo').value = p ? p.resumo : '';
+      document.getElementById('srv-explicacao').value = p ? p.explicacao : '';
+      document.getElementById('srv-curiosidades').value = p && p.curiosidades ? p.curiosidades.join('\n') : '';
+      document.getElementById('srv-video').value = p ? (p.videoUrl || '') : '';
+      document.getElementById('srv-capa-url').value = p ? p.capa : '';
+      document.getElementById('service-modal').classList.remove('hidden');
+    };
+
+    window.closeServiceModal = () => document.getElementById('service-modal').classList.add('hidden');
+
+    window.saveService = async (e) => {
+      e.preventDefault();
+      const existingId = document.getElementById('srv-id').value;
+      const nome = document.getElementById('srv-nome').value.trim();
+      const slug = existingId || nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
+
+      const file = document.getElementById('srv-capa-file').files[0];
+      let capa = document.getElementById('srv-capa-url').value.trim();
+      if (file) capa = await compressImageToBase64(file);
+
+      const duracaoMin = Number(document.getElementById('srv-duracao').value);
+      const horas = Math.floor(duracaoMin / 60);
+      const mins = duracaoMin % 60;
+      const duracaoTexto = `${horas}h ${String(mins).padStart(2, '0')}min`;
+
+      const curiosidades = document.getElementById('srv-curiosidades').value
+        .split('\n').map(l => l.trim()).filter(Boolean);
+
+      const currentData = existingId ? state.procedimentos[existingId] : {};
+
+      await set(ref(db, `procedimentos/${slug}`), {
+        ...currentData,
+        id: slug,
+        nome,
+        preco: Number(document.getElementById('srv-preco').value),
+        duracaoMin,
+        duracaoTexto,
+        resumo: document.getElementById('srv-resumo').value.trim(),
+        explicacao: document.getElementById('srv-explicacao').value.trim(),
+        curiosidades,
+        videoUrl: document.getElementById('srv-video').value.trim(),
+        capa: capa || 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80',
+        galeria: currentData.galeria || [capa]
+      });
+
+      closeServiceModal();
+    };
+
+    window.deleteService = async (id) => {
+      if (confirm('Remover este procedimento?')) await remove(ref(db, `procedimentos/${id}`));
+    };
+
+    /* === CATÁLOGO DE UNHAS === */
+    window.saveNailIdea = async (e) => {
+      e.preventDefault();
+      const file = document.getElementById('idea-image-file').files[0];
+      let imagem = document.getElementById('idea-image-url').value.trim();
+      if (file) imagem = await compressImageToBase64(file, 600);
+      if (!imagem) return alert('Informe um link ou selecione uma imagem.');
+
+      await push(ref(db, 'catalogo_unhas'), {
+        titulo: document.getElementById('idea-title').value.trim(),
+        categoria: document.getElementById('idea-category').value,
+        tecnicaIndicada: document.getElementById('idea-service-link').value,
+        imagem
+      });
+      e.target.reset();
+    };
+
+    function renderAdminCatalog() {
+      const grid = document.getElementById('admin-catalog-grid');
+      grid.innerHTML = Object.entries(state.catalogoUnhas).map(([id, item]) => `
+        <div class="relative rounded-2xl overflow-hidden border border-brand-100 bg-white">
+          <img src="${item.imagem}" class="w-full h-36 object-cover" />
+          <button onclick="removeNailIdea('${id}')" class="absolute top-2 right-2 bg-white/90 text-rose-600 p-1.5 rounded-full shadow-xs">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+          <div class="p-2">
+            <span class="text-[10px] font-bold text-brand-500 uppercase">${item.categoria}</span>
+            <p class="text-xs font-semibold truncate">${item.titulo}</p>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    window.removeNailIdea = async (id) => remove(ref(db, `catalogo_unhas/${id}`));
+
+    /* === CARROSSEL & ESTÚDIO === */
+    window.saveCarouselSlide = async (e) => {
+      e.preventDefault();
+      const file = document.getElementById('slide-image-file').files[0];
+      let image = document.getElementById('slide-image-url').value.trim();
+      if (file) image = await compressImageToBase64(file, 900);
+      if (!image) return alert('Informe um link ou selecione uma foto.');
+
+      await push(ref(db, 'carrossel'), {
+        tag: document.getElementById('slide-tag').value.trim(),
+        title: document.getElementById('slide-title').value.trim(),
+        subtitle: document.getElementById('slide-subtitle').value.trim(),
+        image
+      });
+      e.target.reset();
+    };
+
+    function renderAdminSlides() {
+      const list = document.getElementById('admin-slides-list');
+      list.innerHTML = Object.entries(state.carrossel).map(([id, s]) => `
+        <div class="flex items-center justify-between bg-white border border-brand-100 rounded-2xl p-2.5 gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${s.image}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-bold truncate">${s.title}</p>
+              <p class="text-[11px] text-stone-500 truncate">${s.subtitle}</p>
+            </div>
+          </div>
+          <button onclick="removeSlide('${id}')" class="text-rose-500 p-2"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    window.removeSlide = async (id) => remove(ref(db, `carrossel/${id}`));
+
+    window.saveStudioInfo = async (e) => {
+      e.preventDefault();
+      await set(ref(db, 'estudio'), {
+        subtitulo: document.getElementById('studio-bio-title').value.trim(),
+        descricao: document.getElementById('studio-bio-text').value.trim(),
+        endereco: document.getElementById('studio-address').value.trim(),
+        horarios: document.getElementById('studio-hours').value.trim()
+      });
+      alert('Informações do estúdio atualizadas no site!');
+    };
+  </script>
+</body>
+</html>
