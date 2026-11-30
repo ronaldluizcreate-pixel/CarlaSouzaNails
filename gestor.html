@@ -267,19 +267,6 @@
 
     <!-- ABA 5: DOIS CARROSSÉIS & ESTÚDIO -->
     <section id="sec-vitrine" class="hidden p-4 space-y-6">
-      <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[10px] font-bold uppercase text-brand-500">Topo do Site (Promoções & Destaques)</span>
-            <h2 class="font-display font-bold text-lg text-stone-900">Slide Principal</h2>
-          </div>
-          <button onclick="openSlideEditor(null, 'carrossel_principal')" class="bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1 shadow-xs">
-            <i data-lucide="plus" class="w-4 h-4"></i> Novo Banner
-          </button>
-        </div>
-        <div id="admin-promo-slides-preview" class="space-y-3"></div>
-      </div>
-
       <div class="space-y-3 pt-4 border-t border-brand-100">
         <div class="flex items-center justify-between">
           <div>
@@ -450,7 +437,6 @@
     let state = {
       procedimentos: {},
       catalogoUnhas: {},
-      carrosselPrincipal: {},
       carrossel: {},
       estudio: {},
       expediente: { inicio: '08:00', fim: '20:00', tma: 60 },
@@ -525,11 +511,6 @@
       onValue(ref(db, 'catalogo_unhas'), (snap) => {
         state.catalogoUnhas = snap.val() || {};
         renderCatalogPreview();
-      });
-
-      onValue(ref(db, 'carrossel_principal'), (snap) => {
-        state.carrosselPrincipal = snap.val() || {};
-        renderSlidesPreview('carrossel_principal', 'admin-promo-slides-preview', state.carrosselPrincipal);
       });
 
       onValue(ref(db, 'carrossel'), (snap) => {
