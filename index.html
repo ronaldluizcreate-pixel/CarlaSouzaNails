@@ -9,12 +9,10 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Google Fonts & Mistrully -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.cdnfonts.com/css/veryberry" rel="stylesheet">
-<link href="https://fonts.cdnfonts.com/css/very-berry" rel="stylesheet">
   
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -26,7 +24,6 @@
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'Arial', 'sans-serif'],
             display: ['"Outfit"', 'Arial', 'sans-serif'],
-            signature: ['"VeryBerry"', '"Very Berry"', 'cursive'],
           },
           colors: {
             brand: {
@@ -81,22 +78,34 @@
   <!-- CONTAINER PRINCIPAL MOBILE-FIRST -->
   <div class="max-w-md mx-auto min-h-screen bg-white shadow-[0_0_40px_rgba(244,63,110,0.06)] relative overflow-x-hidden">
 
-    <!-- ================= HEADER LIMPO SÓ COM "CARLA SOUZA" E ACESSO À CONTA ================= -->
+    <!-- ================= HEADER COM ASSINATURA PNG + BORBOLETA ================= -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-100 px-4 py-2.5">
-      <div class="grid grid-cols-3 items-center">
+      <div class="grid grid-cols-[auto_1fr_auto] items-center gap-2">
+        <!-- Botão de Conta à Esquerda -->
         <div class="flex items-center">
           <button onclick="openAccountModal()" id="header-account-btn" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100 px-2.5 py-1.5 rounded-full transition-colors">
             <i data-lucide="user-circle" class="w-3.5 h-3.5 text-brand-500"></i>
-            <span id="header-user-label" class="truncate max-w-[75px]">Entrar</span>
+            <span id="header-user-label" class="truncate max-w-[68px]">Entrar</span>
           </button>
         </div>
 
-        <div onclick="switchTab('inicio')" class="text-center cursor-pointer select-none">
-<span style="font-family: 'VeryBerry', 'Very Berry', cursive; color: #e11d52;" class="text-[26px] leading-none tracking-normal block">
-  Carla Souza
-</span>
+        <!-- Título Centralizado: Nome em PNG Transparente + Borboleta Pequena -->
+        <div onclick="switchTab('inicio')" class="flex items-center justify-center gap-1 cursor-pointer select-none min-w-0">
+          <img 
+            src="./Logo%20Carla%20Souza%20(1).png" 
+            alt="Carla Souza Nail Design" 
+            class="h-9 sm:h-10 w-auto max-w-[165px] object-contain"
+            draggable="false"
+          />
+          <img 
+            src="./cs1.png" 
+            alt="" 
+            class="w-4 h-4 sm:w-5 sm:h-5 object-contain -mt-2.5 shrink-0"
+            draggable="false"
+          />
         </div>
 
+        <!-- Botão Rápido de Agenda à Direita -->
         <div class="flex justify-end">
           <button onclick="openBookingModal()" class="bg-brand-500 hover:bg-brand-600 active:scale-95 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm shadow-brand-500/25 transition-all flex items-center gap-1">
             <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i>
@@ -105,6 +114,7 @@
         </div>
       </div>
 
+      <!-- Abas Superiores de Navegação -->
       <nav class="flex gap-2 mt-2.5 pt-2 border-t border-brand-50">
         <button id="nav-inicio" onclick="switchTab('inicio')" class="flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold transition-all bg-brand-500 text-white shadow-sm">
           Início & Inspirações
