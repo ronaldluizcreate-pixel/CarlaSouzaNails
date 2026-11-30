@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Carla Souza — Nail Design</title>
+  <title>Carla Souza Nails</title>
+  <link id="circular-favicon" rel="icon" type="image/png" href="./cs.png" />
   
-  <!-- Tailwind SS -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Google Fonts: Outfit & Plus Jakarta Sans (Clean, moderna e delicada) -->
+  <!-- Google Fonts & Mistrully -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/mistrully" rel="stylesheet">
   
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -23,6 +25,7 @@
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'Arial', 'sans-serif'],
             display: ['"Outfit"', 'Arial', 'sans-serif'],
+            signature: ['"Mistrully"', 'cursive'],
           },
           colors: {
             brand: {
@@ -49,7 +52,6 @@
   </script>
 
   <style>
-    /* Esconder barra de rolagem mantendo funcionalidade de arrastar */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -58,7 +60,6 @@
       scrollbar-width: none;
     }
 
-    /* Smooth transitions estilo iOS */
     .view-transition {
       animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
@@ -74,7 +75,6 @@
       }
     }
 
-    /* Degradê escuro de baixo para cima no carrossel */
     .carousel-gradient {
       background: linear-gradient(
         to top,
@@ -91,18 +91,25 @@
   <!-- CONTAINER PRINCIPAL MOBILE-FIRST -->
   <div class="max-w-md mx-auto min-h-screen bg-white shadow-[0_0_40px_rgba(244,63,110,0.06)] relative overflow-x-hidden">
 
-    <!-- ================= HEADER FIXO COM O MONOGRAMA QUADRADO COMPLETO ================= -->
+    <!-- ================= HEADER FIXO COM LOGO, ASSINATURA MISTRULLY CENTRALIZADA E AGENDAR ================= -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-100 px-4 py-2">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-2">
         <!-- Monograma Quadrado Completo (cs.png) -->
-        <button onclick="switchTab('inicio')" aria-label="Início Carla Souza Nail Design" class="w-12 h-12 rounded-xl overflow-hidden flex items-center justify-center cursor-pointer focus:outline-none shrink-0">
+        <button onclick="switchTab('inicio')" aria-label="Início Carla Souza Nails" class="w-11 h-11 rounded-xl overflow-hidden flex items-center justify-center cursor-pointer focus:outline-none shrink-0">
           <img 
-            src="cs.png" 
+            src="./cs.png" 
             alt="CS Nail Design" 
             class="w-full h-full object-contain select-none"
             draggable="false"
           />
         </button>
+
+        <!-- Nome Centralizado com Fonte Mistrully na cor #e11d52 -->
+        <div onclick="switchTab('inicio')" class="flex-1 text-center cursor-pointer select-none px-1">
+          <span style="font-family: 'Mistrully', cursive; color: #e11d52;" class="text-3xl leading-none tracking-normal block">
+            Carla Souza
+          </span>
+        </div>
 
         <!-- Botão Rápido de Agenda -->
         <button onclick="openBookingModal()" class="bg-brand-500 hover:bg-brand-600 active:scale-95 text-white text-xs font-semibold px-3.5 py-2 rounded-full shadow-sm shadow-brand-500/25 transition-all flex items-center gap-1.5 shrink-0">
@@ -125,13 +132,13 @@
     <!-- ================= VIEW 1: INÍCIO ================= -->
     <main id="view-inicio" class="view-transition">
 
-      <!-- 0. IMAGEM DA LOGO COMPLETA ANTES DO CARROSSEL (SEM ESMAECIMENTO) -->
+      <!-- 0. IMAGEM DA LOGO COMPLETA ANTES DO CARROSSEL -->
       <section class="bg-white py-5 px-6 flex items-center justify-center">
-        <div class="w-full max-w-[900px] flex items-center justify-center">
+        <div class="w-full max-w-[300px] flex items-center justify-center">
           <img 
-            src="Logo Carla Souza (1).png" 
+            src="./logo-carla.png" 
             alt="Carla Souza Nail Design" 
-            class="w-full h-auto max-h-[360px] object-contain select-none"
+            class="w-full h-auto max-h-[160px] object-contain select-none"
             draggable="false"
           />
         </div>
@@ -154,7 +161,7 @@
         <div class="bg-gradient-to-br from-brand-50 via-white to-nude-100 border border-brand-100 rounded-3xl p-5 shadow-sm">
           <div class="flex items-center gap-3.5">
             <img 
-              src="https://scontent.cdninstagram.com/v/t51.82787-19/811236140_18107966078608060_38528147842609814_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&ig_cache_key=GCx7WjC8YrhlGVVAAJYyA3Yl4YgAbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=A1PEqXWg74wQ7kNvwEI59OF&_nc_oc=AdpiakqfFK4HmBmMye6kfEBk62321y44FV8-QmgmEKtcTXhqHxiZDzKmi8RnroVO97oPdowkaaoMl-ESnHUcBn_T&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=5fi-MbkfgQ2pyzSMyMoJpQ&_nc_ss=7b789&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQVS3r9y48cGIuLu0-aswfY46G5ENzdhZTZLpg8RWmqpww&oe=6B119B6D" 
+              src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" 
               alt="Foto de Carla Souza" 
               class="w-16 h-16 rounded-2xl object-cover border-2 border-white shadow-md shrink-0"
             />
@@ -163,11 +170,11 @@
               <h2 class="font-display font-bold text-xl text-stone-900 leading-tight mt-0.5">
                 Carla Souza
               </h2>
-              <p class="text-xs text-stone-500 font-medium mt-0.5">Nail Designer • Especialista em Naturalidade</p>
+              <p id="studio-display-subtitle" class="text-xs text-stone-500 font-medium mt-0.5">Nail Designer • Especialista em Naturalidade</p>
             </div>
           </div>
 
-          <p class="text-sm text-stone-600 leading-relaxed mt-3.5">
+          <p id="studio-display-desc" class="text-sm text-stone-600 leading-relaxed mt-3.5">
             Um espaço pensado para o seu autocuidado com hora marcada, zero espera e rigoroso padrão de biossegurança. Especialista em naturalidade, resistência e acabamento fino para valorizar a beleza das suas mãos.
           </p>
 
@@ -179,7 +186,7 @@
               </div>
               <div>
                 <p class="font-semibold text-stone-800">Localização do Estúdio</p>
-                <p class="text-stone-500">Av. Hermes da Fonseca, 1420 — Sala 304, Tirol</p>
+                <p id="studio-display-address" class="text-stone-500">Av. Hermes da Fonseca, 1420 — Sala 304, Tirol</p>
               </div>
             </div>
 
@@ -189,7 +196,7 @@
               </div>
               <div>
                 <p class="font-semibold text-stone-800">Horário de Funcionamento</p>
-                <p class="text-stone-500">Terça a Sábado • 08h30 às 19h00</p>
+                <p id="studio-display-hours" class="text-stone-500">Terça a Sábado • 08h30 às 19h00</p>
               </div>
             </div>
 
@@ -320,7 +327,7 @@
         <form onsubmit="handleQuickBooking(event)" class="mt-4 space-y-3.5">
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Procedimento desejado</label>
-            <select id="booking-service-select" class="w-full rounded-xl border border-brand-200 bg-brand-50/40 px-3 py-2.5 text-xs font-medium text-stone-800 focus:outline-none focus:border-brand-500">
+            <select id="booking-service-select" onchange="updateAvailableTimes()" class="w-full rounded-xl border border-brand-200 bg-brand-50/40 px-3 py-2.5 text-xs font-medium text-stone-800 focus:outline-none focus:border-brand-500">
               <!-- Preenchido via JS -->
             </select>
           </div>
@@ -336,15 +343,12 @@
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="block text-xs font-semibold text-stone-700 mb-1">Data</label>
-              <input type="date" id="booking-date" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs text-stone-800 focus:outline-none focus:border-brand-500" />
+              <input type="date" id="booking-date" onchange="updateAvailableTimes()" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs text-stone-800 focus:outline-none focus:border-brand-500" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-stone-700 mb-1">Horário livre</label>
-              <select id="booking-time" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs text-stone-800 focus:outline-none focus:border-brand-500">
-                <option value="09:00">09:00</option>
-                <option value="11:30">11:30</option>
-                <option value="14:00">14:00</option>
-                <option value="16:30">16:30</option>
+              <select id="booking-time" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs text-stone-800 focus:outline-none focus:border-brand-500">
+                <!-- Calculado dinamicamente via JS -->
               </select>
             </div>
           </div>
@@ -354,7 +358,7 @@
             <input type="text" id="booking-client-name" placeholder="Ex: Maria Clara - (84) 99999-9999" required class="w-full rounded-xl border border-brand-200 px-3 py-2.5 text-xs text-stone-800 focus:outline-none focus:border-brand-500" />
           </div>
 
-          <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs py-3.5 rounded-2xl shadow-md shadow-brand-500/25 transition-all">
+          <button type="submit" id="btn-submit-booking" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs py-3.5 rounded-2xl shadow-md shadow-brand-500/25 transition-all">
             Confirmar Agendamento
           </button>
         </form>
@@ -363,9 +367,66 @@
 
   </div>
 
-  <!-- ================= SCRIPT DA APLICAÇÃO ================= -->
-  <script>
-    const STUDIO_DATA = {
+  <!-- ================= SCRIPT UNIFICADO COM FIREBASE + CÁLCULO DINÂMICO DE HORÁRIOS ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // =========================================================================
+    // COLE AQUI AS CREDENCIAIS DO SEU PROJETO FIREBASE
+    // =========================================================================
+    const firebaseConfig = {
+  apiKey: "AIzaSyDXbZf0yos7rD_5043idaylUbJnfqHSfu0",
+  authDomain: "carlasouza-nails.firebaseapp.com",
+  projectId: "carlasouza-nails",
+  storageBucket: "carlasouza-nails.firebasestorage.app",
+  messagingSenderId: "289321536049",
+  appId: "1:289321536049:web:e650c85edcaae310a52310"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    /* ================= FAVICON CIRCULAR DINÂMICO (cs.png) ================= */
+    function generateCircularFavicon(imageUrl) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        const size = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2 - 2, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, size, size);
+
+        const padding = 12;
+        ctx.drawImage(img, padding, padding, size - padding * 2, size - padding * 2);
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2 - 2, 0, Math.PI * 2);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#FECDD8';
+        ctx.stroke();
+
+        const faviconLink = document.getElementById('circular-favicon');
+        if (faviconLink) {
+          faviconLink.href = canvas.toDataURL('image/png');
+        }
+      };
+      img.src = imageUrl;
+    }
+
+    // Dados iniciais padrão (exibidos automaticamente enquanto o banco estiver vazio)
+    const DEFAULT_DATA = {
       carrossel: [
         {
           id: 'slide-1',
@@ -389,7 +450,6 @@
           subtitle: 'Traços delicados feitos à mão livre para ocasiões especiais ou dia a dia.'
         }
       ],
-
       catalogoUnhas: [
         {
           id: 'idea-1',
@@ -420,7 +480,6 @@
           tecnicaIndicada: 'fibra-de-vidro'
         }
       ],
-
       procedimentos: [
         {
           id: 'fibra-de-vidro',
@@ -448,13 +507,6 @@
               nota: 5,
               comentario: 'Fiz pela primeira vez e parecem minhas unhas naturais! Durou 24 dias intacta sem descolar nada.',
               fotoResultado: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=400&q=80'
-            },
-            {
-              cliente: 'Beatriz Alves',
-              data: 'Há 1 semana',
-              nota: 5,
-              comentario: 'Acabamento impecável, super fininha na ponta e a Carla tem a mão muito leve.',
-              fotoResultado: ''
             }
           ]
         },
@@ -476,15 +528,7 @@
             'Manutenção recomendada a cada 21 dias.'
           ],
           videoUrl: '',
-          depoimentos: [
-            {
-              cliente: 'Larissa Costa',
-              data: 'Há 5 dias',
-              nota: 5,
-              comentario: 'Minhas unhas nunca cresceram tanto! O brilho dura até o dia da manutenção.',
-              fotoResultado: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=400&q=80'
-            }
-          ]
+          depoimentos: []
         },
         {
           id: 'esmaltacao-gel',
@@ -508,23 +552,112 @@
       ]
     };
 
+    let STUDIO_DATA = {
+      carrossel: [...DEFAULT_DATA.carrossel],
+      catalogoUnhas: [...DEFAULT_DATA.catalogoUnhas],
+      procedimentos: [...DEFAULT_DATA.procedimentos],
+      agendaConfig: {},
+      agendamentos: []
+    };
+
     let currentFilter = 'todos';
     let savedInspiration = null;
     let activeServiceId = null;
+    let deepLinkHandled = false;
 
-    document.addEventListener('DOMContentLoaded', () => {
-      renderCarousel();
-      renderCatalog();
-      renderServicesList();
-      populateBookingSelect();
-      lucide.createIcons();
+    /* ================= COMPRESSÃO DE IMAGEM PARA DEPOIMENTOS ================= */
+    function compressImageToBase64(file, maxWidth = 600) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(1, maxWidth / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.8));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
 
-      const params = new URLSearchParams(window.location.search);
-      const servicoParam = params.get('servico');
-      if (servicoParam) {
-        openServiceDetail(servicoParam);
-      }
-    });
+    /* ================= LISTENERS EM TEMPO REAL DO FIREBASE ================= */
+    function initFirebaseListeners() {
+      onValue(ref(db, 'carrossel'), (snap) => {
+        const val = snap.val();
+        STUDIO_DATA.carrossel = val
+          ? Object.entries(val).map(([id, item]) => ({ id, ...item }))
+          : [...DEFAULT_DATA.carrossel];
+        renderCarousel();
+      });
+
+      onValue(ref(db, 'catalogo_unhas'), (snap) => {
+        const val = snap.val();
+        STUDIO_DATA.catalogoUnhas = val
+          ? Object.entries(val).map(([id, item]) => ({ id, ...item }))
+          : [...DEFAULT_DATA.catalogoUnhas];
+        renderCatalog();
+      });
+
+      onValue(ref(db, 'estudio'), (snap) => {
+        const val = snap.val();
+        if (val) {
+          if (val.subtitulo) document.getElementById('studio-display-subtitle').textContent = val.subtitulo;
+          if (val.descricao) document.getElementById('studio-display-desc').textContent = val.descricao;
+          if (val.endereco) document.getElementById('studio-display-address').textContent = val.endereco;
+          if (val.horarios) document.getElementById('studio-display-hours').textContent = val.horarios;
+        }
+      });
+
+      onValue(ref(db, 'procedimentos'), (snap) => {
+        const val = snap.val();
+        STUDIO_DATA.procedimentos = val
+          ? Object.entries(val).map(([id, item]) => ({
+              id,
+              ...item,
+              preco: Number(item.preco || 0),
+              duracaoMin: Number(item.duracaoMin || 60),
+              curiosidades: item.curiosidades || [],
+              galeria: item.galeria || [item.capa],
+              depoimentos: item.depoimentos ? Object.values(item.depoimentos).reverse() : []
+            }))
+          : [...DEFAULT_DATA.procedimentos];
+
+        renderServicesList();
+        populateBookingSelect();
+
+        // Se a cliente estiver com a página de detalhe aberta, atualiza em tempo real (ex: novo depoimento)
+        if (activeServiceId && !document.getElementById('view-detalhe').classList.contains('hidden')) {
+          openServiceDetail(activeServiceId, false);
+        }
+
+        // Suporte a Deep Link vindo do WhatsApp (?servico=slug)
+        if (!deepLinkHandled) {
+          const params = new URLSearchParams(window.location.search);
+          const servicoParam = params.get('servico');
+          if (servicoParam) {
+            deepLinkHandled = true;
+            openServiceDetail(servicoParam);
+          }
+        }
+      });
+
+      onValue(ref(db, 'agenda_config'), (snap) => {
+        STUDIO_DATA.agendaConfig = snap.val() || {};
+        updateAvailableTimes();
+      });
+
+      onValue(ref(db, 'agendamentos'), (snap) => {
+        const val = snap.val();
+        STUDIO_DATA.agendamentos = val ? Object.values(val) : [];
+        updateAvailableTimes();
+      });
+    }
 
     /* ================= 1. CARROSSEL FULL-BLEED ================= */
     function renderCarousel() {
@@ -563,21 +696,21 @@
         </button>
       `).join('');
 
-      container.addEventListener('scroll', () => {
+      container.onscroll = () => {
         const slideWidth = container.offsetWidth;
         if (!slideWidth) return;
         const activeIndex = Math.round(container.scrollLeft / slideWidth);
         updateCarouselDots(activeIndex);
-      }, { passive: true });
+      };
     }
 
-    function goToSlide(index) {
+    window.goToSlide = (index) => {
       const container = document.getElementById('hero-carousel');
       container.scrollTo({
         left: index * container.offsetWidth,
         behavior: 'smooth'
       });
-    }
+    };
 
     function updateCarouselDots(activeIndex) {
       const dots = document.querySelectorAll('.carousel-dot');
@@ -622,7 +755,7 @@
       lucide.createIcons();
     }
 
-    function filterCatalog(categoria) {
+    window.filterCatalog = (categoria) => {
       currentFilter = categoria;
       document.querySelectorAll('.filter-btn').forEach(btn => {
         if (btn.dataset.filter === categoria) {
@@ -634,9 +767,9 @@
         }
       });
       renderCatalog();
-    }
+    };
 
-    function selectInspiration(id) {
+    window.selectInspiration = (id) => {
       const item = STUDIO_DATA.catalogoUnhas.find(i => i.id === id);
       if (!item) return;
 
@@ -646,7 +779,7 @@
         savedInspiration = item;
       }
       renderCatalog();
-    }
+    };
 
     /* ================= 3. ABA DE ATENDIMENTOS ================= */
     function renderServicesList() {
@@ -661,7 +794,7 @@
                 <i data-lucide="clock" class="w-3 h-3"></i> ${proc.duracaoTexto}
               </span>
               <span>•</span>
-              <span class="text-stone-700 font-bold">R$ ${proc.preco.toFixed(2).replace('.', ',')}</span>
+              <span class="text-stone-700 font-bold">R$ ${Number(proc.preco).toFixed(2).replace('.', ',')}</span>
             </div>
 
             <h3 class="font-display font-bold text-base text-stone-900 leading-snug mt-1 truncate">
@@ -684,7 +817,7 @@
     }
 
     /* ================= 4. PÁGINA DE DETALHAMENTO DO PROCEDIMENTO ================= */
-    function openServiceDetail(serviceId) {
+    window.openServiceDetail = (serviceId, scrollTop = true) => {
       const proc = STUDIO_DATA.procedimentos.find(p => p.id === serviceId);
       if (!proc) return;
       activeServiceId = serviceId;
@@ -703,7 +836,7 @@
           <div class="absolute bottom-4 left-4 right-4 text-white">
             <div class="flex items-center gap-2 mb-1">
               <span class="bg-brand-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-                R$ ${proc.preco.toFixed(2).replace('.', ',')}
+                R$ ${Number(proc.preco).toFixed(2).replace('.', ',')}
               </span>
               <span class="bg-white/20 backdrop-blur-xs text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1">
                 <i data-lucide="clock" class="w-3 h-3"></i> ${proc.duracaoTexto}
@@ -723,19 +856,21 @@
             </p>
           </div>
 
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-800 flex items-center gap-1.5 mb-2.5">
-              <i data-lucide="lightbulb" class="w-4 h-4 text-brand-500"></i> Curiosidades & Durabilidade
-            </h3>
-            <ul class="space-y-2">
-              ${proc.curiosidades.map(c => `
-                <li class="flex items-start gap-2.5 text-xs text-stone-600 bg-white border border-brand-100 p-3 rounded-xl">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i>
-                  <span>${c}</span>
-                </li>
-              `).join('')}
-            </ul>
-          </div>
+          ${proc.curiosidades && proc.curiosidades.length ? `
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-stone-800 flex items-center gap-1.5 mb-2.5">
+                <i data-lucide="lightbulb" class="w-4 h-4 text-brand-500"></i> Curiosidades & Durabilidade
+              </h3>
+              <ul class="space-y-2">
+                ${proc.curiosidades.map(c => `
+                  <li class="flex items-start gap-2.5 text-xs text-stone-600 bg-white border border-brand-100 p-3 rounded-xl">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i>
+                    <span>${c}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          ` : ''}
 
           <div>
             <h3 class="text-xs font-bold uppercase tracking-wider text-stone-800 mb-2.5">
@@ -746,13 +881,23 @@
                 <img src="${img}" class="w-full h-36 object-cover rounded-2xl border border-brand-100" />
               `).join('')}
               
-              <div class="w-full h-36 rounded-2xl border border-dashed border-brand-300 bg-brand-50/50 flex flex-col items-center justify-center p-3 text-center">
-                <div class="w-9 h-9 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center mb-1.5">
-                  <i data-lucide="play" class="w-4 h-4"></i>
+              ${proc.videoUrl ? `
+                <a href="${proc.videoUrl}" target="_blank" class="w-full h-36 rounded-2xl border border-brand-300 bg-brand-50 flex flex-col items-center justify-center p-3 text-center hover:bg-brand-100 transition-colors">
+                  <div class="w-10 h-10 rounded-full bg-brand-500 text-white flex items-center justify-center mb-1.5 shadow-sm">
+                    <i data-lucide="play" class="w-4 h-4 fill-white"></i>
+                  </div>
+                  <span class="text-[11px] font-bold text-brand-800">Assistir Vídeo</span>
+                  <span class="text-[10px] text-brand-600">Explicação prática</span>
+                </a>
+              ` : `
+                <div class="w-full h-36 rounded-2xl border border-dashed border-brand-300 bg-brand-50/50 flex flex-col items-center justify-center p-3 text-center">
+                  <div class="w-9 h-9 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center mb-1.5">
+                    <i data-lucide="play" class="w-4 h-4"></i>
+                  </div>
+                  <span class="text-[11px] font-bold text-brand-800">Vídeo Explicativo</span>
+                  <span class="text-[10px] text-brand-500">Em breve no estúdio</span>
                 </div>
-                <span class="text-[11px] font-bold text-brand-800">Vídeo Explicativo</span>
-                <span class="text-[10px] text-brand-500">Em breve no estúdio</span>
-              </div>
+              `}
             </div>
           </div>
 
@@ -806,7 +951,7 @@
                 </label>
                 <span id="review-file-label" class="text-[10px] text-stone-400 block mt-0.5"></span>
               </div>
-              <button type="submit" class="w-full bg-brand-100 hover:bg-brand-200 text-brand-800 font-bold text-xs py-2.5 rounded-xl transition-colors">
+              <button type="submit" id="btn-submit-review" class="w-full bg-brand-100 hover:bg-brand-200 text-brand-800 font-bold text-xs py-2.5 rounded-xl transition-colors">
                 Publicar Depoimento
               </button>
             </form>
@@ -817,48 +962,53 @@
       document.getElementById('view-inicio').classList.add('hidden');
       document.getElementById('view-atendimentos').classList.add('hidden');
       document.getElementById('view-detalhe').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
-    }
+    };
 
-    function previewReviewFileName(input) {
+    window.previewReviewFileName = (input) => {
       const label = document.getElementById('review-file-label');
       if (input.files && input.files[0]) {
         label.textContent = `Foto selecionada: ${input.files[0].name}`;
       }
-    }
+    };
 
-    function handleAddReview(event, serviceId) {
+    window.handleAddReview = async (event, serviceId) => {
       event.preventDefault();
-      const proc = STUDIO_DATA.procedimentos.find(p => p.id === serviceId);
-      if (!proc) return;
+      const btn = document.getElementById('btn-submit-review');
+      btn.disabled = true;
+      btn.textContent = 'Publicando...';
 
-      const name = document.getElementById('review-name').value.trim();
-      const text = document.getElementById('review-text').value.trim();
-      const fileInput = document.getElementById('review-photo');
+      try {
+        const name = document.getElementById('review-name').value.trim();
+        const text = document.getElementById('review-text').value.trim();
+        const fileInput = document.getElementById('review-photo');
 
-      const pushReview = (photoDataUrl) => {
-        proc.depoimentos.unshift({
+        let fotoResultado = '';
+        if (fileInput.files && fileInput.files[0]) {
+          fotoResultado = await compressImageToBase64(fileInput.files[0], 600);
+        }
+
+        await push(ref(db, `procedimentos/${serviceId}/depoimentos`), {
           cliente: name,
-          data: 'Agora mesmo',
+          data: new Date().toLocaleDateString('pt-BR'),
           nota: 5,
           comentario: text,
-          fotoResultado: photoDataUrl || ''
+          fotoResultado
         });
-        openServiceDetail(serviceId);
-      };
 
-      if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = (e) => pushReview(e.target.result);
-        reader.readAsDataURL(fileInput.files[0]);
-      } else {
-        pushReview('');
+        event.target.reset();
+        document.getElementById('review-file-label').textContent = '';
+      } catch (err) {
+        alert('Não foi possível publicar o depoimento agora. Verifique a conexão.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publicar Depoimento';
       }
-    }
+    };
 
     /* ================= NAVEGAÇÃO ENTRE ABAS ================= */
-    function switchTab(tab) {
+    window.switchTab = (tab) => {
       const viewInicio = document.getElementById('view-inicio');
       const viewAtendimentos = document.getElementById('view-atendimentos');
       const viewDetalhe = document.getElementById('view-detalhe');
@@ -868,6 +1018,7 @@
       const barInicio = document.getElementById('tab-bar-inicio');
       const barAtendimentos = document.getElementById('tab-bar-atendimentos');
 
+      activeServiceId = null;
       viewDetalhe.classList.add('hidden');
 
       if (tab === 'inicio') {
@@ -891,21 +1042,90 @@
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    /* ================= CÁLCULO DINÂMICO DE HORÁRIOS LIVRES & MODAL ================= */
+    function timeToMinutes(t) {
+      const [h, m] = t.split(':').map(Number);
+      return h * 60 + m;
     }
 
-    /* ================= MODAL DE AGENDAMENTO ================= */
+    function minutesToTime(mins) {
+      const h = String(Math.floor(mins / 60)).padStart(2, '0');
+      const m = String(mins % 60).padStart(2, '0');
+      return `${h}:${m}`;
+    }
+
+    window.updateAvailableTimes = () => {
+      const dateInput = document.getElementById('booking-date');
+      const srvSelect = document.getElementById('booking-service-select');
+      const timeSelect = document.getElementById('booking-time');
+      if (!dateInput || !srvSelect || !timeSelect) return;
+
+      const date = dateInput.value;
+      const proc = STUDIO_DATA.procedimentos.find(p => p.id === srvSelect.value);
+      const duration = proc ? Number(proc.duracaoMin) : 60;
+      const dayCfg = STUDIO_DATA.agendaConfig[date] || { folga: false, extras: [] };
+
+      if (dayCfg.folga) {
+        timeSelect.innerHTML = `<option value="">Estúdio fechado nesta data</option>`;
+        return;
+      }
+
+      // Grade padrão (08:30 às 18:30 a cada 30 min) + horários extras liberados pela gestora
+      let candidateSlots = [];
+      for (let m = 8 * 60 + 30; m <= 18 * 60 + 30; m += 30) {
+        candidateSlots.push(minutesToTime(m));
+      }
+      if (dayCfg.extras && dayCfg.extras.length) {
+        candidateSlots = Array.from(new Set([...candidateSlots, ...dayCfg.extras])).sort();
+      }
+
+      // Filtra horários passados caso a data selecionada seja hoje
+      const now = new Date();
+      const todayStr = now.toISOString().split('T')[0];
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+      const dayBookings = STUDIO_DATA.agendamentos.filter(b => b.data === date);
+
+      const freeSlots = candidateSlots.filter(slot => {
+        const start = timeToMinutes(slot);
+        if (date === todayStr && start <= currentMinutes + 30) return false;
+
+        const end = start + duration;
+        return !dayBookings.some(b => {
+          const bStart = timeToMinutes(b.horario);
+          const bEnd = bStart + Number(b.duracaoMin || 60);
+          return start < bEnd && end > bStart;
+        });
+      });
+
+      timeSelect.innerHTML = freeSlots.length
+        ? freeSlots.map(s => `<option value="${s}">${s}</option>`).join('')
+        : `<option value="">Sem horários livres neste dia</option>`;
+    };
+
     function populateBookingSelect() {
       const select = document.getElementById('booking-service-select');
+      const previousVal = select.value;
       select.innerHTML = STUDIO_DATA.procedimentos.map(p => `
-        <option value="${p.id}">${p.nome} — R$ ${p.preco.toFixed(2).replace('.', ',')} (${p.duracaoTexto})</option>
+        <option value="${p.id}">${p.nome} — R$ ${Number(p.preco).toFixed(2).replace('.', ',')} (${p.duracaoTexto})</option>
       `).join('');
 
-      const today = new Date().toISOString().split('T')[0];
-      document.getElementById('booking-date').value = today;
-      document.getElementById('booking-date').min = today;
+      if (previousVal && STUDIO_DATA.procedimentos.some(p => p.id === previousVal)) {
+        select.value = previousVal;
+      }
+
+      const dateInput = document.getElementById('booking-date');
+      if (!dateInput.value) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        dateInput.min = today;
+      }
+      updateAvailableTimes();
     }
 
-    function openBookingModal(preselectedServiceId = null) {
+    window.openBookingModal = (preselectedServiceId = null) => {
       const modal = document.getElementById('booking-modal');
       const select = document.getElementById('booking-service-select');
       const badge = document.getElementById('selected-inspiration-badge');
@@ -924,31 +1144,71 @@
         badge.classList.add('hidden');
       }
 
+      updateAvailableTimes();
       modal.classList.remove('hidden');
       lucide.createIcons();
-    }
+    };
 
-    function closeBookingModal() {
+    window.closeBookingModal = () => {
       document.getElementById('booking-modal').classList.add('hidden');
-    }
+    };
 
-    function clearSavedInspiration() {
+    window.clearSavedInspiration = () => {
       savedInspiration = null;
       document.getElementById('selected-inspiration-badge').classList.add('hidden');
       renderCatalog();
-    }
+    };
 
-    function handleQuickBooking(event) {
+    window.handleQuickBooking = async (event) => {
       event.preventDefault();
       const serviceId = document.getElementById('booking-service-select').value;
       const date = document.getElementById('booking-date').value;
       const time = document.getElementById('booking-time').value;
-      const client = document.getElementById('booking-client-name').value;
+      const client = document.getElementById('booking-client-name').value.trim();
       const proc = STUDIO_DATA.procedimentos.find(p => p.id === serviceId);
 
-      alert(`Agendamento pré-confirmado!\n\nCliente: ${client}\nServiço: ${proc.nome}\nData: ${date} às ${time}${savedInspiration ? `\nInspiração: ${savedInspiration.titulo}` : ''}`);
-      closeBookingModal();
-    }
+      if (!time) {
+        alert('Por favor, selecione uma data com horário disponível.');
+        return;
+      }
+
+      const btn = document.getElementById('btn-submit-booking');
+      btn.disabled = true;
+      btn.textContent = 'Confirmando...';
+
+      try {
+        await push(ref(db, 'agendamentos'), {
+          data: date,
+          horario: time,
+          cliente: client,
+          servicoId: proc.id,
+          servicoNome: proc.nome,
+          duracaoMin: Number(proc.duracaoMin),
+          inspiracao: savedInspiration ? savedInspiration.titulo : '',
+          origem: 'webapp',
+          criadoEm: new Date().toISOString()
+        });
+
+        alert(`Agendamento confirmado!\n\nCliente: ${client}\nProcedimento: ${proc.nome}\nData: ${date.split('-').reverse().join('/')} às ${time}${savedInspiration ? `\nModelo escolhido: ${savedInspiration.titulo}` : ''}`);
+        closeBookingModal();
+      } catch (err) {
+        alert('Erro ao salvar agendamento. Verifique sua conexão e tente novamente.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Confirmar Agendamento';
+      }
+    };
+
+    // Inicialização da Interface
+    document.addEventListener('DOMContentLoaded', () => {
+      generateCircularFavicon('./cs.png');
+      renderCarousel();
+      renderCatalog();
+      renderServicesList();
+      populateBookingSelect();
+      initFirebaseListeners();
+      lucide.createIcons();
+    });
   </script>
 </body>
 </html>
