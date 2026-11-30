@@ -6,16 +6,11 @@
   <title>Gestor — Carla Souza Nails</title>
   <link rel="icon" type="image/png" href="./cs.png" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts & Mistrully -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.cdnfonts.com/css/mistrully" rel="stylesheet">
-
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
@@ -39,10 +34,7 @@
               800: '#9F1239',
               900: '#881337',
             },
-            nude: {
-              50: '#FDFBFA',
-              100: '#F8F2F0',
-            }
+            nude: { 50: '#FDFBFA', 100: '#F8F2F0' }
           }
         }
       }
@@ -59,7 +51,7 @@
 </head>
 <body class="bg-nude-50 text-stone-800 antialiased pb-24">
 
-  <!-- TELA DE LOGIN DA GESTORA -->
+  <!-- LOGIN -->
   <div id="login-screen" class="fixed inset-0 z-50 bg-brand-50 flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-xl border border-brand-100 text-center">
       <img src="./cs.png" alt="Logo" class="w-16 h-16 mx-auto object-contain mb-2" />
@@ -79,10 +71,9 @@
     </div>
   </div>
 
-  <!-- PAINEL PRINCIPAL -->
+  <!-- PAINEL -->
   <div id="admin-app" class="hidden max-w-3xl mx-auto min-h-screen bg-white shadow-sm">
     
-    <!-- HEADER -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-100 px-4 py-3">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
@@ -103,7 +94,6 @@
         </div>
       </div>
 
-      <!-- MENU DE ABAS -->
       <nav class="flex gap-1.5 overflow-x-auto no-scrollbar mt-3 pt-2.5 border-t border-brand-50">
         <button onclick="switchAdminTab('atendimentos')" id="tab-atendimentos" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-500 text-white shrink-0">
           Atendimentos & Caixa
@@ -118,15 +108,13 @@
           Catálogo de Unhas
         </button>
         <button onclick="switchAdminTab('vitrine')" id="tab-vitrine" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 text-brand-700 shrink-0">
-          Carrossel & Estúdio
+          Slides & Estúdio
         </button>
       </nav>
     </header>
 
-    <!-- ================= ABA 1: ATENDIMENTOS EM ABERTO & FATURAMENTO MENSAL ================= -->
+    <!-- ABA 1: ATENDIMENTOS & CAIXA -->
     <main id="sec-atendimentos" class="p-4 space-y-5">
-      
-      <!-- PAINEL FINANCEIRO DO MÊS (ZERA AUTOMATICAMENTE AO VIRAR O MÊS) -->
       <div class="bg-gradient-to-br from-brand-600 via-brand-500 to-rose-500 rounded-3xl p-5 text-white shadow-lg shadow-brand-500/20">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -158,7 +146,6 @@
         </div>
       </div>
 
-      <!-- LISTA GLOBAL DE TODOS OS ATENDIMENTOS EM ABERTO (ATÉ A DATA/HORA MARCADOS) -->
       <div>
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -174,10 +161,8 @@
       </div>
     </main>
 
-    <!-- ================= ABA 2: CALENDÁRIO VISUAL & CONFIGURAÇÃO DE TMA ================= -->
+    <!-- ABA 2: CALENDÁRIO & TMA -->
     <section id="sec-calendario" class="hidden p-4 space-y-5">
-      
-      <!-- CONFIGURAÇÃO DE EXPEDIENTE E TMA -->
       <div class="bg-brand-50/70 border border-brand-100 rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -209,7 +194,6 @@
         </button>
       </div>
 
-      <!-- CALENDÁRIO VISUAL INTERATIVO -->
       <div class="bg-white border border-brand-100 rounded-3xl p-4 shadow-2xs">
         <div class="flex items-center justify-between mb-3">
           <button onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
@@ -228,7 +212,6 @@
         <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5"></div>
       </div>
 
-      <!-- DETALHE DO DIA SELECIONADO NO CALENDÁRIO -->
       <div class="bg-nude-50 border border-brand-100 rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div>
@@ -240,7 +223,6 @@
           </button>
         </div>
 
-        <!-- Adicionar Hora Extra no Dia -->
         <div class="flex items-center gap-2 pt-2 border-t border-brand-100">
           <input type="time" id="extra-hour-input" class="rounded-xl border border-brand-200 bg-white px-3 py-1.5 text-xs" />
           <button onclick="addExtraHour()" class="bg-brand-500 text-white text-xs font-semibold px-3 py-1.5 rounded-xl flex items-center gap-1">
@@ -249,13 +231,11 @@
         </div>
 
         <div id="extra-hours-badges" class="flex flex-wrap gap-1.5"></div>
-
-        <!-- Atendimentos do Dia Clicado -->
         <div id="calendar-day-bookings" class="space-y-2 pt-1"></div>
       </div>
     </section>
 
-    <!-- ================= ABA 3: PROCEDIMENTOS (PRÉ-VISUALIZAÇÃO DO SITE) ================= -->
+    <!-- ABA 3: PROCEDIMENTOS -->
     <section id="sec-procedimentos" class="hidden p-4 space-y-4">
       <div class="flex items-center justify-between">
         <div>
@@ -270,7 +250,7 @@
       <div id="admin-services-preview" class="space-y-3.5"></div>
     </section>
 
-    <!-- ================= ABA 4: CATÁLOGO DE UNHAS (PRÉ-VISUALIZAÇÃO DO SITE) ================= -->
+    <!-- ABA 4: CATÁLOGO DE UNHAS (COM CATEGORIA DIGITÁVEL QUE AGRUPA AUTOMATICAMENTE) -->
     <section id="sec-catalogo" class="hidden p-4 space-y-4">
       <div class="flex items-center justify-between">
         <div>
@@ -285,26 +265,40 @@
       <div id="admin-catalog-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
     </section>
 
-    <!-- ================= ABA 5: CARROSSEL & ESTÚDIO (PRÉ-VISUALIZAÇÃO DO SITE) ================= -->
+    <!-- ABA 5: DOIS CARROSSÉIS (PRINCIPAL/PROMOÇÕES + PROCEDIMENTOS) & ESTÚDIO -->
     <section id="sec-vitrine" class="hidden p-4 space-y-6">
+      <!-- Carrossel 1: Slide Principal / Promoções -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-[10px] font-bold uppercase text-brand-500">Prévia Real do Site</span>
-            <h2 class="font-display font-bold text-lg text-stone-900">Slides do Carrossel</h2>
+            <span class="text-[10px] font-bold uppercase text-brand-500">Topo do Site (Promoções & Destaques)</span>
+            <h2 class="font-display font-bold text-lg text-stone-900">Slide Principal</h2>
           </div>
-          <button onclick="openSlideEditor()" class="bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1 shadow-xs">
+          <button onclick="openSlideEditor(null, 'carrossel_principal')" class="bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1 shadow-xs">
+            <i data-lucide="plus" class="w-4 h-4"></i> Novo Banner
+          </button>
+        </div>
+        <div id="admin-promo-slides-preview" class="space-y-3"></div>
+      </div>
+
+      <!-- Carrossel 2: Procedimentos -->
+      <div class="space-y-3 pt-4 border-t border-brand-100">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase text-brand-500">Segundo Carrossel</span>
+            <h2 class="font-display font-bold text-lg text-stone-900">Slides de Procedimentos</h2>
+          </div>
+          <button onclick="openSlideEditor(null, 'carrossel')" class="bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1 shadow-xs">
             <i data-lucide="plus" class="w-4 h-4"></i> Novo Slide
           </button>
         </div>
-
         <div id="admin-slides-preview" class="space-y-3"></div>
       </div>
 
       <!-- Informações do Estúdio -->
       <form onsubmit="saveStudioInfo(event)" class="bg-brand-50/50 border border-brand-100 rounded-3xl p-4 space-y-3">
         <h2 class="font-display font-bold text-base text-stone-900">Sobre o Estúdio & Localização</h2>
-        <input type="text" id="studio-bio-title" placeholder="Subtítulo (ex: Nail Designer • Especialista em Naturalidade)" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
+        <input type="text" id="studio-bio-title" placeholder="Subtítulo" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
         <textarea id="studio-bio-text" rows="3" placeholder="Texto de apresentação da Carla Souza..." class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs"></textarea>
         <input type="text" id="studio-address" placeholder="Endereço completo do estúdio" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
         <input type="text" id="studio-hours" placeholder="Horário de funcionamento" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
@@ -316,7 +310,7 @@
 
   </div>
 
-  <!-- ================= MODAL 1: EDITAR/CRIAR PROCEDIMENTO (APENAS UPLOAD DO DISPOSITIVO) ================= -->
+  <!-- MODAL PROCEDIMENTO -->
   <div id="service-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-xl my-8">
       <div class="flex items-center justify-between pb-3 border-b border-brand-100">
@@ -327,40 +321,19 @@
       </div>
       <form onsubmit="saveService(event)" class="mt-3 space-y-3">
         <input type="hidden" id="srv-id" />
-        <div>
-          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Nome do Procedimento</label>
-          <input type="text" id="srv-nome" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
-        </div>
+        <input type="text" id="srv-nome" placeholder="Nome do Procedimento" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
         <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Valor (R$)</label>
-            <input type="number" step="0.01" id="srv-preco" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Duração (minutos)</label>
-            <input type="number" step="15" id="srv-duracao" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
-          </div>
+          <input type="number" step="0.01" id="srv-preco" placeholder="Valor (R$)" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+          <input type="number" step="15" id="srv-duracao" placeholder="Duração (min)" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
         </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Resumo curto</label>
-          <input type="text" id="srv-resumo" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Explicação completa (tira dúvidas)</label>
-          <textarea id="srv-explicacao" rows="3" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></textarea>
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Curiosidades & Durabilidade (1 por linha)</label>
-          <textarea id="srv-curiosidades" rows="2" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></textarea>
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Foto do Procedimento (Do dispositivo)</label>
-          <label class="flex items-center justify-center gap-2 border-2 border-dashed border-brand-200 bg-brand-50/40 rounded-2xl p-3 cursor-pointer hover:bg-brand-50">
-            <i data-lucide="image-plus" class="w-4 h-4 text-brand-500"></i>
-            <span id="srv-file-label" class="text-xs font-semibold text-brand-700">Escolher imagem da galeria</span>
-            <input type="file" id="srv-capa-file" accept="image/*" class="hidden" onchange="updateFileLabel(this, 'srv-file-label')" />
-          </label>
-        </div>
+        <input type="text" id="srv-resumo" placeholder="Resumo curto" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        <textarea id="srv-explicacao" rows="3" placeholder="Explicação completa..." required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></textarea>
+        <textarea id="srv-curiosidades" rows="2" placeholder="Curiosidades (1 por linha)" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></textarea>
+        <label class="flex items-center justify-center gap-2 border-2 border-dashed border-brand-200 bg-brand-50/40 rounded-2xl p-3 cursor-pointer hover:bg-brand-50">
+          <i data-lucide="image-plus" class="w-4 h-4 text-brand-500"></i>
+          <span id="srv-file-label" class="text-xs font-semibold text-brand-700">Escolher imagem da galeria</span>
+          <input type="file" id="srv-capa-file" accept="image/*" class="hidden" onchange="updateFileLabel(this, 'srv-file-label')" />
+        </label>
         <button type="submit" id="btn-save-srv" class="w-full bg-brand-500 text-white font-semibold text-xs py-3 rounded-2xl">
           Salvar Alterações
         </button>
@@ -368,7 +341,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 2: EDITAR/CRIAR MODELO DO CATÁLOGO ================= -->
+  <!-- MODAL MODELO DO CATÁLOGO (CATEGORIA DIGITÁVEL COM AUTOCOMPLETE DAS EXISTENTES) -->
   <div id="idea-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl">
       <div class="flex items-center justify-between pb-3 border-b border-brand-100">
@@ -379,13 +352,20 @@
       </div>
       <form onsubmit="saveNailIdea(event)" class="mt-3 space-y-3">
         <input type="hidden" id="idea-id" />
-        <input type="text" id="idea-title" placeholder="Nome do modelo (ex: Baby Boomer Rosé)" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
-        <select id="idea-category" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs">
-          <option value="Natural">Natural & Clean</option>
-          <option value="Decorada">Nail Art</option>
-          <option value="Francesinha">Francesinha</option>
-        </select>
-        <select id="idea-service-link" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></select>
+        <div>
+          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Nome do Modelo</label>
+          <input type="text" id="idea-title" placeholder="Ex: Baby Boomer Rosé" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Categoria (digite ou escolha existente)</label>
+          <input type="text" id="idea-category" list="existing-categories-list" placeholder="Ex: Francesinha, Nail Art, Natural..." required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+          <datalist id="existing-categories-list"></datalist>
+          <p class="text-[10px] text-stone-400 mt-1">Modelos com a mesma palavra formam automaticamente uma categoria no site.</p>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Procedimento recomendado</label>
+          <select id="idea-service-link" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></select>
+        </div>
         <label class="flex items-center justify-center gap-2 border-2 border-dashed border-brand-200 bg-brand-50/40 rounded-2xl p-3 cursor-pointer hover:bg-brand-50">
           <i data-lucide="image-plus" class="w-4 h-4 text-brand-500"></i>
           <span id="idea-file-label" class="text-xs font-semibold text-brand-700">Selecionar foto do dispositivo</span>
@@ -398,18 +378,19 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 3: EDITAR/CRIAR SLIDE DO CARROSSEL ================= -->
+  <!-- MODAL SLIDE (SERVE PARA SLIDE PRINCIPAL/PROMOÇÕES E SLIDE DE PROCEDIMENTOS) -->
   <div id="slide-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl">
       <div class="flex items-center justify-between pb-3 border-b border-brand-100">
-        <h3 class="font-display font-bold text-base text-stone-900">Slide do Carrossel</h3>
+        <h3 class="font-display font-bold text-base text-stone-900" id="slide-modal-heading">Editar Slide</h3>
         <button onclick="closeModal('slide-modal')" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <form onsubmit="saveCarouselSlide(event)" class="mt-3 space-y-3">
         <input type="hidden" id="slide-id" />
-        <input type="text" id="slide-tag" placeholder="Etiqueta (ex: Mais Pedido)" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        <input type="hidden" id="slide-target-node" value="carrossel" />
+        <input type="text" id="slide-tag" placeholder="Etiqueta (ex: Promoção / Mais Pedido)" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
         <input type="text" id="slide-title" placeholder="Título principal" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
         <input type="text" id="slide-subtitle" placeholder="Legenda explicativa curta" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
         <label class="flex items-center justify-center gap-2 border-2 border-dashed border-brand-200 bg-brand-50/40 rounded-2xl p-3 cursor-pointer hover:bg-brand-50">
@@ -424,7 +405,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 4: ENCAIXE MANUAL ================= -->
+  <!-- MODAL ENCAIXE MANUAL -->
   <div id="manual-booking-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl">
       <div class="flex items-center justify-between pb-3 border-b border-brand-100">
@@ -448,12 +429,11 @@
     </div>
   </div>
 
-  <!-- FIREBASE SDK & LÓGICA DO GESTOR -->
+  <!-- FIREBASE SDK & LÓGICA -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, set, push, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // COLE AQUI AS CREDENCIAIS DO SEU PROJETO FIREBASE
     const firebaseConfig = {
   apiKey: "AIzaSyDXbZf0yos7rD_5043idaylUbJnfqHSfu0",
   authDomain: "carlasouza-nails.firebaseapp.com",
@@ -461,7 +441,7 @@
   storageBucket: "carlasouza-nails.firebasestorage.app",
   messagingSenderId: "289321536049",
   appId: "1:289321536049:web:e650c85edcaae310a52310",
-  measurementId: "G-RNQL616DBJ"
+  measurementId: "G-RNQL616DBJ
     };
 
     const app = initializeApp(firebaseConfig);
@@ -472,6 +452,7 @@
     let state = {
       procedimentos: {},
       catalogoUnhas: {},
+      carrosselPrincipal: {},
       carrossel: {},
       estudio: {},
       expediente: { inicio: '08:00', fim: '20:00', tma: 60 },
@@ -482,7 +463,6 @@
       revenueDate: new Date()
     };
 
-    /* ================= COMPRESSÃO AUTOMÁTICA DE IMAGENS PESADAS ================= */
     function compressImageToBase64(file, maxWidth = 850, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -515,7 +495,6 @@
 
     window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
 
-    /* ================= AUTENTICAÇÃO ================= */
     window.handleLogin = (e) => {
       e.preventDefault();
       if (document.getElementById('admin-pass').value === 'carla2026') {
@@ -545,9 +524,14 @@
         renderCatalogPreview();
       });
 
+      onValue(ref(db, 'carrossel_principal'), (snap) => {
+        state.carrosselPrincipal = snap.val() || {};
+        renderSlidesPreview('carrossel_principal', 'admin-promo-slides-preview', state.carrosselPrincipal);
+      });
+
       onValue(ref(db, 'carrossel'), (snap) => {
         state.carrossel = snap.val() || {};
-        renderSlidesPreview();
+        renderSlidesPreview('carrossel', 'admin-slides-preview', state.carrossel);
       });
 
       onValue(ref(db, 'estudio'), (snap) => {
@@ -597,7 +581,7 @@
       });
     };
 
-    /* ================= 1. FATURAMENTO MENSAL (ZERA AO VIRAR O MÊS) ================= */
+    /* ================= CAIXA MENSAL ================= */
     window.changeRevenueMonth = (delta) => {
       state.revenueDate.setMonth(state.revenueDate.getMonth() + delta);
       renderMonthlyRevenue();
@@ -607,9 +591,7 @@
       const year = state.revenueDate.getFullYear();
       const month = state.revenueDate.getMonth();
       const ymPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
-
-      const monthName = state.revenueDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
-      document.getElementById('revenue-month-label').textContent = monthName;
+      document.getElementById('revenue-month-label').textContent = state.revenueDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
 
       let confirmedTotal = 0;
       let pendingTotal = 0;
@@ -618,28 +600,21 @@
         if (!b.data || !b.data.startsWith(ymPrefix)) return;
         const srv = state.procedimentos[b.servicoId];
         const val = Number(b.valor || (srv ? srv.preco : 0));
-        if (b.status === 'confirmado') {
-          confirmedTotal += val;
-        } else {
-          pendingTotal += val;
-        }
+        if (b.status === 'confirmado') confirmedTotal += val;
+        else pendingTotal += val;
       });
 
       document.getElementById('rev-confirmed').textContent = `R$ ${confirmedTotal.toFixed(2).replace('.', ',')}`;
       document.getElementById('rev-pending').textContent = `R$ ${pendingTotal.toFixed(2).replace('.', ',')}`;
     }
 
-    /* ================= 2. FILA DE TODOS OS ATENDIMENTOS EM ABERTO ================= */
+    /* ================= ATENDIMENTOS EM ABERTO ================= */
     function renderOpenBookings() {
       const now = new Date();
       const list = document.getElementById('open-bookings-list');
 
       const openItems = Object.entries(state.agendamentos)
-        .filter(([, b]) => {
-          if (!b.data || !b.horario) return false;
-          const dt = new Date(`${b.data}T${b.horario}:00`);
-          return dt >= now;
-        })
+        .filter(([, b]) => b.data && b.horario && new Date(`${b.data}T${b.horario}:00`) >= now)
         .sort((a, b) => `${a[1].data}T${a[1].horario}`.localeCompare(`${b[1].data}T${b[1].horario}`));
 
       if (!openItems.length) {
@@ -654,7 +629,7 @@
         const dataBR = b.data.split('-').reverse().join('/');
         const rawPhone = (b.whatsapp || b.cliente || '').replace(/\D/g, '');
         const waPhone = rawPhone.length >= 10 ? (rawPhone.startsWith('55') ? rawPhone : `55${rawPhone}`) : '';
-        const waMsg = encodeURIComponent(`Olá! Aqui é do estúdio Carla Souza Nails. Passando para falar sobre seu horário de ${b.servicoNome} no dia ${dataBR} às ${b.horario}.`);
+        const waMsg = encodeURIComponent(`Olá ${b.cliente}! Aqui é do estúdio Carla Souza Nails. Confirmando seu horário de ${b.servicoNome} no dia ${dataBR} às ${b.horario}.`);
 
         return `
           <div class="bg-white border ${isConfirmed ? 'border-emerald-200 bg-emerald-50/20' : 'border-brand-100'} rounded-3xl p-4 shadow-2xs space-y-3">
@@ -668,7 +643,12 @@
                 </div>
                 <h3 class="font-display font-bold text-base text-stone-900 mt-1.5">${b.cliente}</h3>
                 <p class="text-xs text-stone-600">${b.servicoNome} • <strong class="text-brand-600">R$ ${valor.toFixed(2).replace('.', ',')}</strong></p>
-                ${b.inspiracao ? `<span class="inline-block mt-1 text-[11px] bg-brand-50 text-brand-700 px-2.5 py-0.5 rounded-full">Modelo: ${b.inspiracao}</span>` : ''}
+                ${b.inspiracao ? `
+                  <div class="inline-flex items-center gap-1.5 mt-1.5 bg-brand-50 border border-brand-100 px-2.5 py-1 rounded-xl">
+                    ${b.inspiracaoImagem ? `<img src="${b.inspiracaoImagem}" class="w-5 h-5 rounded object-cover" />` : ''}
+                    <span class="text-[11px] font-medium text-brand-800">Inspiração: <strong>${b.inspiracao}</strong></span>
+                  </div>
+                ` : ''}
               </div>
             </div>
 
@@ -678,7 +658,7 @@
                 <span>${isConfirmed ? 'Confirmado' : 'Confirmar'}</span>
               </button>
 
-              <a href="${waPhone ? `https://wa.me/${waPhone}?text=${waMsg}` : '#'}" target="_blank" onclick="${!waPhone ? "alert('Telefone não informado neste agendamento.'); return false;" : ''}" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-green-50 hover:bg-green-100 text-green-700 flex items-center justify-center gap-1">
+              <a href="${waPhone ? `https://wa.me/${waPhone}?text=${waMsg}` : '#'}" target="_blank" onclick="${!waPhone ? "alert('Telefone não informado.'); return false;" : ''}" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-green-50 hover:bg-green-100 text-green-700 flex items-center justify-center gap-1">
                 <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                 <span>WhatsApp</span>
               </a>
@@ -703,12 +683,10 @@
     };
 
     window.cancelBooking = async (id) => {
-      if (confirm('Deseja realmente cancelar e remover este agendamento?')) {
-        await remove(ref(db, `agendamentos/${id}`));
-      }
+      if (confirm('Deseja cancelar este agendamento?')) await remove(ref(db, `agendamentos/${id}`));
     };
 
-    /* ================= 3. EXPEDIENTE, TMA & CALENDÁRIO VISUAL ================= */
+    /* ================= EXPEDIENTE, TMA & CALENDÁRIO ================= */
     function toMins(t) {
       const [h, m] = t.split(':').map(Number);
       return h * 60 + m;
@@ -724,11 +702,12 @@
     };
 
     window.saveWorkHoursConfig = async () => {
-      const inicio = document.getElementById('cfg-start-time').value;
-      const fim = document.getElementById('cfg-end-time').value;
-      const tma = Number(document.getElementById('cfg-tma').value);
-      await set(ref(db, 'expediente'), { inicio, fim, tma });
-      alert('Grade de horários e TMA salvos e sincronizados com o site!');
+      await set(ref(db, 'expediente'), {
+        inicio: document.getElementById('cfg-start-time').value,
+        fim: document.getElementById('cfg-end-time').value,
+        tma: Number(document.getElementById('cfg-tma').value)
+      });
+      alert('Grade de horários e TMA salvos!');
     };
 
     window.changeCalendarMonth = (delta) => {
@@ -829,7 +808,7 @@
       await set(ref(db, `agenda_config/${state.selectedDate}`), { ...current, extras });
     };
 
-    /* ================= 4. PRÉVIA REAL DOS PROCEDIMENTOS (EDITÁVEL) ================= */
+    /* ================= PROCEDIMENTOS ================= */
     function renderServicesPreview() {
       const container = document.getElementById('admin-services-preview');
       const entries = Object.entries(state.procedimentos);
@@ -838,7 +817,7 @@
         entries.map(([id, p]) => `<option value="${id}">${p.nome}</option>`).join('');
 
       container.innerHTML = entries.map(([id, p]) => `
-        <div class="bg-white border border-brand-100 rounded-3xl p-3.5 shadow-2xs flex gap-3.5 items-center relative">
+        <div class="bg-white border border-brand-100 rounded-3xl p-3.5 shadow-2xs flex gap-3.5 items-center">
           <img src="${p.capa}" class="w-24 h-24 rounded-2xl object-cover shrink-0" />
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 text-[11px] font-semibold text-brand-600">
@@ -878,7 +857,7 @@
       e.preventDefault();
       const btn = document.getElementById('btn-save-srv');
       btn.disabled = true;
-      btn.textContent = 'Otimizando e salvando...';
+      btn.textContent = 'Salvando...';
 
       try {
         const existingId = document.getElementById('srv-id').value;
@@ -916,12 +895,23 @@
     };
 
     window.deleteService = async (id) => {
-      if (confirm('Excluir este procedimento do site?')) await remove(ref(db, `procedimentos/${id}`));
+      if (confirm('Excluir este procedimento?')) await remove(ref(db, `procedimentos/${id}`));
     };
 
-    /* ================= 5. PRÉVIA REAL DO CATÁLOGO DE UNHAS ================= */
+    /* ================= CATÁLOGO DE UNHAS (CATEGORIAS DINÂMICAS) ================= */
     function renderCatalogPreview() {
       const grid = document.getElementById('admin-catalog-preview');
+      const datalist = document.getElementById('existing-categories-list');
+
+      // Popula datalist com todas as categorias únicas já criadas
+      const uniqueCats = new Map();
+      Object.values(state.catalogoUnhas).forEach(item => {
+        if (item.categoria) {
+          uniqueCats.set(item.categoria.trim().toLowerCase(), item.categoria.trim());
+        }
+      });
+      datalist.innerHTML = Array.from(uniqueCats.values()).map(cat => `<option value="${cat}">`).join('');
+
       grid.innerHTML = Object.entries(state.catalogoUnhas).map(([id, item]) => `
         <div class="rounded-2xl overflow-hidden bg-white border border-brand-100 shadow-2xs flex flex-col">
           <div class="aspect-[4/5] w-full overflow-hidden relative">
@@ -946,7 +936,7 @@
       const item = id ? state.catalogoUnhas[id] : null;
       document.getElementById('idea-id').value = id || '';
       document.getElementById('idea-title').value = item ? item.titulo : '';
-      document.getElementById('idea-category').value = item ? item.categoria : 'Natural';
+      document.getElementById('idea-category').value = item ? item.categoria : '';
       document.getElementById('idea-service-link').value = item ? (item.tecnicaIndicada || '') : '';
       document.getElementById('idea-image-file').value = '';
       document.getElementById('idea-file-label').textContent = item ? 'Trocar foto (opcional)' : 'Selecionar foto do dispositivo';
@@ -966,9 +956,13 @@
         if (file) imagem = await compressImageToBase64(file, 650, 0.78);
         if (!imagem) return alert('Selecione uma imagem do dispositivo.');
 
+        const rawCat = document.getElementById('idea-category').value.trim();
+        // Normaliza capitalização (ex: "francesinha" -> "Francesinha") para unificar categorias iguais
+        const normalizedCat = rawCat.charAt(0).toUpperCase() + rawCat.slice(1);
+
         const payload = {
           titulo: document.getElementById('idea-title').value.trim(),
-          categoria: document.getElementById('idea-category').value,
+          categoria: normalizedCat,
           tecnicaIndicada: document.getElementById('idea-service-link').value,
           imagem
         };
@@ -987,11 +981,11 @@
       if (confirm('Remover este modelo?')) await remove(ref(db, `catalogo_unhas/${id}`));
     };
 
-    /* ================= 6. PRÉVIA REAL DO CARROSSEL & ESTÚDIO ================= */
-    function renderSlidesPreview() {
-      const list = document.getElementById('admin-slides-preview');
-      list.innerHTML = Object.entries(state.carrossel).map(([id, s]) => `
-        <div class="relative rounded-3xl overflow-hidden h-48 border border-brand-100 shadow-2xs">
+    /* ================= DOIS CARROSSÉIS (PRINCIPAL & PROCEDIMENTOS) ================= */
+    function renderSlidesPreview(nodeName, containerId, collection) {
+      const list = document.getElementById(containerId);
+      list.innerHTML = Object.entries(collection).map(([id, s]) => `
+        <div class="relative rounded-3xl overflow-hidden h-44 border border-brand-100 shadow-2xs">
           <img src="${s.image}" class="w-full h-full object-cover" />
           <div class="absolute inset-0 carousel-gradient"></div>
           <div class="absolute bottom-3 left-4 right-4 text-white">
@@ -1000,17 +994,20 @@
             <p class="text-[11px] text-stone-200 line-clamp-1">${s.subtitle}</p>
           </div>
           <div class="absolute top-3 right-3 flex gap-1.5">
-            <button onclick="openSlideEditor('${id}')" class="bg-white/90 text-stone-800 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">Editar</button>
-            <button onclick="removeSlide('${id}')" class="bg-rose-500 text-white p-1.5 rounded-full shadow-xs"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            <button onclick="openSlideEditor('${id}', '${nodeName}')" class="bg-white/90 text-stone-800 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">Editar</button>
+            <button onclick="removeSlide('${id}', '${nodeName}')" class="bg-rose-500 text-white p-1.5 rounded-full shadow-xs"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
           </div>
         </div>
       `).join('');
       lucide.createIcons();
     }
 
-    window.openSlideEditor = (id = null) => {
-      const s = id ? state.carrossel[id] : null;
+    window.openSlideEditor = (id = null, nodeName = 'carrossel') => {
+      const collection = nodeName === 'carrossel_principal' ? state.carrosselPrincipal : state.carrossel;
+      const s = id ? collection[id] : null;
       document.getElementById('slide-id').value = id || '';
+      document.getElementById('slide-target-node').value = nodeName;
+      document.getElementById('slide-modal-heading').textContent = nodeName === 'carrossel_principal' ? 'Banner Principal / Promoção' : 'Slide de Procedimento';
       document.getElementById('slide-tag').value = s ? s.tag : '';
       document.getElementById('slide-title').value = s ? s.title : '';
       document.getElementById('slide-subtitle').value = s ? s.subtitle : '';
@@ -1027,8 +1024,11 @@
 
       try {
         const id = document.getElementById('slide-id').value;
+        const nodeName = document.getElementById('slide-target-node').value;
+        const collection = nodeName === 'carrossel_principal' ? state.carrosselPrincipal : state.carrossel;
+
         const file = document.getElementById('slide-image-file').files[0];
-        let image = id && state.carrossel[id] ? state.carrossel[id].image : '';
+        let image = id && collection[id] ? collection[id].image : '';
         if (file) image = await compressImageToBase64(file, 950, 0.80);
         if (!image) return alert('Selecione uma imagem do dispositivo.');
 
@@ -1039,8 +1039,8 @@
           image
         };
 
-        if (id) await set(ref(db, `carrossel/${id}`), payload);
-        else await push(ref(db, 'carrossel'), payload);
+        if (id) await set(ref(db, `${nodeName}/${id}`), payload);
+        else await push(ref(db, nodeName), payload);
 
         closeModal('slide-modal');
       } finally {
@@ -1049,8 +1049,8 @@
       }
     };
 
-    window.removeSlide = async (id) => {
-      if (confirm('Excluir este slide?')) await remove(ref(db, `carrossel/${id}`));
+    window.removeSlide = async (id, nodeName) => {
+      if (confirm('Excluir este slide?')) await remove(ref(db, `${nodeName}/${id}`));
     };
 
     window.saveStudioInfo = async (e) => {
