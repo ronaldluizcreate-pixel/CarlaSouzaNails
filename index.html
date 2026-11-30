@@ -353,9 +353,15 @@
             </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Seu Nome e WhatsApp</label>
-            <input type="text" id="booking-client-name" placeholder="Ex: Maria Clara - (84) 99999-9999" required class="w-full rounded-xl border border-brand-200 px-3 py-2.5 text-xs text-stone-800 focus:outline-none focus:border-brand-500" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Seu Nome</label>
+              <input type="text" id="booking-client-name" placeholder="Ex: Maria Clara" required class="w-full rounded-xl border border-brand-200 px-3 py-2.5 text-xs text-stone-800 focus:outline-none focus:border-brand-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Seu WhatsApp</label>
+              <input type="tel" id="booking-client-whatsapp" placeholder="(84) 99999-9999" required class="w-full rounded-xl border border-brand-200 px-3 py-2.5 text-xs text-stone-800 focus:outline-none focus:border-brand-500" />
+            </div>
           </div>
 
           <button type="submit" id="btn-submit-booking" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs py-3.5 rounded-2xl shadow-md shadow-brand-500/25 transition-all">
@@ -367,7 +373,7 @@
 
   </div>
 
-  <!-- ================= SCRIPT UNIFICADO COM FIREBASE + CÁLCULO DINÂMICO DE HORÁRIOS ================= -->
+  <!-- ================= SCRIPT UNIFICADO COM FIREBASE + EXPEDIENTE TMA ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, onValue, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -381,7 +387,8 @@
   projectId: "carlasouza-nails",
   storageBucket: "carlasouza-nails.firebasestorage.app",
   messagingSenderId: "289321536049",
-  appId: "1:289321536049:web:e650c85edcaae310a52310"
+  appId: "1:289321536049:web:e650c85edcaae310a52310",
+  measurementId: "G-RNQL616DBJ"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -556,6 +563,7 @@
       carrossel: [...DEFAULT_DATA.carrossel],
       catalogoUnhas: [...DEFAULT_DATA.catalogoUnhas],
       procedimentos: [...DEFAULT_DATA.procedimentos],
+      expediente: { inicio: '08:00', fim: '20:00', tma: 60 },
       agendaConfig: {},
       agendamentos: []
     };
@@ -614,6 +622,13 @@
         }
       });
 
+      onValue(ref(db, 'expediente'), (snap) => {
+        if (snap.val()) {
+          STUDIO_DATA.expediente = snap.val();
+          updateAvailableTimes();
+        }
+      });
+
       onValue(ref(db, 'procedimentos'), (snap) => {
         const val = snap.val();
         STUDIO_DATA.procedimentos = val
@@ -631,12 +646,10 @@
         renderServicesList();
         populateBookingSelect();
 
-        // Se a cliente estiver com a página de detalhe aberta, atualiza em tempo real (ex: novo depoimento)
         if (activeServiceId && !document.getElementById('view-detalhe').classList.contains('hidden')) {
           openServiceDetail(activeServiceId, false);
         }
 
-        // Suporte a Deep Link vindo do WhatsApp (?servico=slug)
         if (!deepLinkHandled) {
           const params = new URLSearchParams(window.location.search);
           const servicoParam = params.get('servico');
@@ -1044,7 +1057,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    /* ================= CÁLCULO DINÂMICO DE HORÁRIOS LIVRES & MODAL ================= */
+    /* ================= CÁLCULO DINÂMICO DE HORÁRIOS (SINCRONIZADO COM EXPEDIENTE & TMA) ================= */
     function timeToMinutes(t) {
       const [h, m] = t.split(':').map(Number);
       return h * 60 + m;
@@ -1072,16 +1085,20 @@
         return;
       }
 
-      // Grade padrão (08:30 às 18:30 a cada 30 min) + horários extras liberados pela gestora
+      // Gera os horários com base no Expediente (Início/Término) e TMA definidos pela gestora
+      const expStart = timeToMinutes(STUDIO_DATA.expediente.inicio || '08:00');
+      const expEnd = timeToMinutes(STUDIO_DATA.expediente.fim || '20:00');
+      const tmaStep = Math.max(15, Number(STUDIO_DATA.expediente.tma || 60));
+
       let candidateSlots = [];
-      for (let m = 8 * 60 + 30; m <= 18 * 60 + 30; m += 30) {
+      for (let m = expStart; m + duration <= expEnd; m += tmaStep) {
         candidateSlots.push(minutesToTime(m));
       }
+
       if (dayCfg.extras && dayCfg.extras.length) {
         candidateSlots = Array.from(new Set([...candidateSlots, ...dayCfg.extras])).sort();
       }
 
-      // Filtra horários passados caso a data selecionada seja hoje
       const now = new Date();
       const todayStr = now.toISOString().split('T')[0];
       const currentMinutes = now.getHours() * 60 + now.getMinutes();
@@ -1165,6 +1182,7 @@
       const date = document.getElementById('booking-date').value;
       const time = document.getElementById('booking-time').value;
       const client = document.getElementById('booking-client-name').value.trim();
+      const whatsapp = document.getElementById('booking-client-whatsapp').value.trim();
       const proc = STUDIO_DATA.procedimentos.find(p => p.id === serviceId);
 
       if (!time) {
@@ -1181,15 +1199,18 @@
           data: date,
           horario: time,
           cliente: client,
+          whatsapp: whatsapp,
           servicoId: proc.id,
           servicoNome: proc.nome,
+          valor: Number(proc.preco),
           duracaoMin: Number(proc.duracaoMin),
           inspiracao: savedInspiration ? savedInspiration.titulo : '',
+          status: 'pendente',
           origem: 'webapp',
           criadoEm: new Date().toISOString()
         });
 
-        alert(`Agendamento confirmado!\n\nCliente: ${client}\nProcedimento: ${proc.nome}\nData: ${date.split('-').reverse().join('/')} às ${time}${savedInspiration ? `\nModelo escolhido: ${savedInspiration.titulo}` : ''}`);
+        alert(`Agendamento enviado com sucesso!\n\nCliente: ${client}\nProcedimento: ${proc.nome}\nData: ${date.split('-').reverse().join('/')} às ${time}${savedInspiration ? `\nModelo escolhido: ${savedInspiration.titulo}` : ''}`);
         closeBookingModal();
       } catch (err) {
         alert('Erro ao salvar agendamento. Verifique sua conexão e tente novamente.');
