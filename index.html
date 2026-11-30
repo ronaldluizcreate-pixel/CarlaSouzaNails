@@ -52,36 +52,36 @@
   </script>
 
   <style>
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .view-transition {
       animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .carousel-gradient {
       background: linear-gradient(
         to top,
-        rgba(18, 8, 12, 0.92) 0%,
-        rgba(18, 8, 12, 0.55) 42%,
-        rgba(18, 8, 12, 0.08) 78%,
+        rgba(18, 8, 12, 0.90) 0%,
+        rgba(18, 8, 12, 0.45) 45%,
+        rgba(18, 8, 12, 0.05) 80%,
         rgba(18, 8, 12, 0) 100%
+      );
+    }
+
+    /* Transição suave entre o Slide Principal (Promoções) e o Slide de Procedimentos */
+    .slides-bridge {
+      background: linear-gradient(
+        180deg,
+        #180a0f 0%,
+        #4a1527 28%,
+        #ffe4ea 68%,
+        #ffffff 100%
       );
     }
   </style>
@@ -91,35 +91,35 @@
   <!-- CONTAINER PRINCIPAL MOBILE-FIRST -->
   <div class="max-w-md mx-auto min-h-screen bg-white shadow-[0_0_40px_rgba(244,63,110,0.06)] relative overflow-x-hidden">
 
-    <!-- ================= HEADER FIXO COM LOGO, ASSINATURA MISTRULLY CENTRALIZADA E AGENDAR ================= -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-100 px-4 py-2">
-      <div class="flex items-center justify-between gap-2">
-        <!-- Monograma Quadrado Completo (cs.png) -->
-        <button onclick="switchTab('inicio')" aria-label="Início Carla Souza Nails" class="w-11 h-11 rounded-xl overflow-hidden flex items-center justify-center cursor-pointer focus:outline-none shrink-0">
-          <img 
-            src="./cs.png" 
-            alt="CS Nail Design" 
-            class="w-full h-full object-contain select-none"
-            draggable="false"
-          />
-        </button>
+    <!-- ================= HEADER LIMPO SÓ COM "CARLA SOUZA" E ACESSO À CONTA ================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-100 px-4 py-2.5">
+      <div class="grid grid-cols-3 items-center">
+        <!-- Espaço esquerdo para manter Carla Souza exatamente no centro -->
+        <div class="flex items-center">
+          <button onclick="openAccountModal()" id="header-account-btn" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100 px-2.5 py-1.5 rounded-full transition-colors">
+            <i data-lucide="user-circle" class="w-3.5 h-3.5 text-brand-500"></i>
+            <span id="header-user-label" class="truncate max-w-[75px]">Entrar</span>
+          </button>
+        </div>
 
-        <!-- Nome Centralizado com Fonte Mistrully na cor #e11d52 -->
-        <div onclick="switchTab('inicio')" class="flex-1 text-center cursor-pointer select-none px-1">
-          <span style="font-family: 'Mistrully', cursive; color: #e11d52;" class="text-3xl leading-none tracking-normal block">
+        <!-- Nome Centralizado em Tamanho Delicado -->
+        <div onclick="switchTab('inicio')" class="text-center cursor-pointer select-none">
+          <span style="font-family: 'Mistrully', cursive; color: #e11d52;" class="text-[26px] leading-none tracking-normal block">
             Carla Souza
           </span>
         </div>
 
-        <!-- Botão Rápido de Agenda -->
-        <button onclick="openBookingModal()" class="bg-brand-500 hover:bg-brand-600 active:scale-95 text-white text-xs font-semibold px-3.5 py-2 rounded-full shadow-sm shadow-brand-500/25 transition-all flex items-center gap-1.5 shrink-0">
-          <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i>
-          <span>Agendar</span>
-        </button>
+        <!-- Botão Rápido de Agenda à direita -->
+        <div class="flex justify-end">
+          <button onclick="openBookingModal()" class="bg-brand-500 hover:bg-brand-600 active:scale-95 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm shadow-brand-500/25 transition-all flex items-center gap-1">
+            <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i>
+            <span>Agendar</span>
+          </button>
+        </div>
       </div>
 
       <!-- Abas Superiores de Navegação -->
-      <nav class="flex gap-2 mt-2 pt-2 border-t border-brand-50">
+      <nav class="flex gap-2 mt-2.5 pt-2 border-t border-brand-50">
         <button id="nav-inicio" onclick="switchTab('inicio')" class="flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold transition-all bg-brand-500 text-white shadow-sm">
           Início & Inspirações
         </button>
@@ -132,31 +132,30 @@
     <!-- ================= VIEW 1: INÍCIO ================= -->
     <main id="view-inicio" class="view-transition">
 
-      <!-- 0. IMAGEM DA LOGO COMPLETA ANTES DO CARROSSEL -->
-      <section class="bg-white py-5 px-6 flex items-center justify-center">
-        <div class="w-full max-w-[300px] flex items-center justify-center">
-          <img 
-            src="./logo-carla.png" 
-            alt="Carla Souza Nail Design" 
-            class="w-full h-auto max-h-[160px] object-contain select-none"
-            draggable="false"
-          />
+      <!-- 1. NOVO SLIDE PRINCIPAL (PROMOÇÕES / DESTAQUES EDITÁVEIS NO GESTOR) -->
+      <section class="relative w-full bg-[#180a0f]">
+        <div id="promo-carousel" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth w-full">
+          <!-- Slides principais injetados via JS -->
+        </div>
+        <div id="promo-dots" class="absolute bottom-3 right-4 z-20 flex items-center gap-1.5 bg-black/30 backdrop-blur-sm px-2.5 py-1 rounded-full"></div>
+      </section>
+
+      <!-- FAIXA DE TRANSIÇÃO SUAVE ENTRE OS DOIS CARROSSÉIS -->
+      <div class="slides-bridge h-10 w-full flex items-center justify-center relative">
+        <div class="w-12 h-1 rounded-full bg-white/40"></div>
+      </div>
+
+      <!-- 2. SEGUNDO CARROSSEL (PROCEDIMENTOS EM DESTAQUE) -->
+      <section class="relative w-full px-3 -mt-2">
+        <div class="relative rounded-3xl overflow-hidden shadow-md border border-brand-100">
+          <div id="hero-carousel" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth w-full">
+            <!-- Slides de procedimentos injetados via JS -->
+          </div>
+          <div id="carousel-dots" class="absolute bottom-3.5 right-4 z-20 flex items-center gap-1.5 bg-black/25 backdrop-blur-sm px-2.5 py-1.5 rounded-full"></div>
         </div>
       </section>
 
-      <!-- 1. CARROSSEL RENTE ÀS BORDAS LATERAIS (FULL-BLEED) -->
-      <section class="relative w-full">
-        <div id="hero-carousel" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth w-full">
-          <!-- Slides injetados via JS -->
-        </div>
-
-        <!-- Indicadores (Pontinhos) sobre o degradê -->
-        <div id="carousel-dots" class="absolute bottom-4 right-4 z-20 flex items-center gap-1.5 bg-black/25 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
-          <!-- Pontinhos injetados via JS -->
-        </div>
-      </section>
-
-      <!-- 2. SOBRE O ESTÚDIO & GESTORA -->
+      <!-- 3. SOBRE O ESTÚDIO & GESTORA -->
       <section class="px-4 pt-6 pb-4">
         <div class="bg-gradient-to-br from-brand-50 via-white to-nude-100 border border-brand-100 rounded-3xl p-5 shadow-sm">
           <div class="flex items-center gap-3.5">
@@ -178,7 +177,6 @@
             Um espaço pensado para o seu autocuidado com hora marcada, zero espera e rigoroso padrão de biossegurança. Especialista em naturalidade, resistência e acabamento fino para valorizar a beleza das suas mãos.
           </p>
 
-          <!-- Informações de Localidade e Horários -->
           <div class="mt-4 pt-3.5 border-t border-brand-100/80 space-y-2.5">
             <div class="flex items-start gap-2.5 text-xs text-stone-600">
               <div class="w-7 h-7 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
@@ -212,7 +210,7 @@
         </div>
       </section>
 
-      <!-- 3. CATÁLOGO DE UNHAS (IDEIAS / INSPIRAÇÕES DEFINIDAS NO GESTOR) -->
+      <!-- 4. CATÁLOGO DE UNHAS (COM CATEGORIAS DINÂMICAS DEFINIDAS PELA GESTORA) -->
       <section class="px-4 py-4">
         <div class="flex items-end justify-between mb-3">
           <div>
@@ -222,29 +220,14 @@
           <span class="text-[11px] text-stone-400 font-medium">Toque para salvar</span>
         </div>
 
-        <!-- Filtros de Estilo -->
-        <div id="catalog-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-3">
-          <button onclick="filterCatalog('todos')" data-filter="todos" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-500 text-white shrink-0 transition-all">
-            Todos
-          </button>
-          <button onclick="filterCatalog('Natural')" data-filter="Natural" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 shrink-0 transition-all">
-            Natural & Clean
-          </button>
-          <button onclick="filterCatalog('Decorada')" data-filter="Decorada" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 shrink-0 transition-all">
-            Nail Art
-          </button>
-          <button onclick="filterCatalog('Francesinha')" data-filter="Francesinha" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 shrink-0 transition-all">
-            Francesinha
-          </button>
-        </div>
+        <!-- Filtros Dinâmicos Gerados Automaticamente -->
+        <div id="catalog-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-3"></div>
 
         <!-- Grid de Modelos -->
-        <div id="nail-ideas-grid" class="grid grid-cols-2 gap-3">
-          <!-- Cards injetados via JS -->
-        </div>
+        <div id="nail-ideas-grid" class="grid grid-cols-2 gap-3"></div>
       </section>
 
-      <!-- 4. CONVITE ESTRATÉGICO PARA VER OS ATENDIMENTOS -->
+      <!-- 5. CONVITE ESTRATÉGICO PARA VER OS ATENDIMENTOS -->
       <section class="px-4 py-4">
         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 via-brand-500 to-rose-400 p-6 text-white shadow-lg shadow-brand-500/20">
           <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/15 blur-xl"></div>
@@ -280,10 +263,7 @@
         </p>
       </div>
 
-      <!-- Lista de Atendimentos -->
-      <div id="services-list" class="space-y-3.5">
-        <!-- Cards injetados via JS -->
-      </div>
+      <div id="services-list" class="space-y-3.5"></div>
     </section>
 
     <!-- ================= VIEW 3: PÁGINA DE DETALHAMENTO DO PROCEDIMENTO ================= -->
@@ -291,25 +271,127 @@
       <div id="service-detail-content"></div>
     </section>
 
-    <!-- ================= BARRA INFERIOR FIXA (ESTILO APP NATIVO) ================= -->
-    <footer class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-brand-100 px-6 py-2.5 flex items-center justify-around">
-      <button onclick="switchTab('inicio')" id="tab-bar-inicio" class="flex flex-col items-center gap-1 text-brand-600 transition-colors">
-        <i data-lucide="sparkles" class="w-5 h-5"></i>
-        <span class="text-[10px] font-bold">Início</span>
-      </button>
+    <!-- ================= BARRA INFERIOR FIXA PERFECTAMENTE CENTRALIZADA ================= -->
+    <footer class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-brand-100 py-2">
+      <div class="grid grid-cols-3 items-center w-full">
+        <button onclick="switchTab('inicio')" id="tab-bar-inicio" class="flex flex-col items-center justify-center gap-1 text-brand-600 transition-colors">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+          <span class="text-[10px] font-bold">Início</span>
+        </button>
 
-      <button onclick="openBookingModal()" class="flex flex-col items-center -mt-6">
-        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-600 to-brand-400 text-white shadow-lg shadow-brand-500/35 flex items-center justify-center active:scale-95 transition-transform border-4 border-white">
-          <i data-lucide="calendar-plus" class="w-5 h-5"></i>
-        </div>
-        <span class="text-[10px] font-semibold text-stone-600 mt-1">Agendar</span>
-      </button>
+        <button onclick="openBookingModal()" class="flex flex-col items-center justify-center -mt-6">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-600 to-brand-400 text-white shadow-lg shadow-brand-500/35 flex items-center justify-center active:scale-95 transition-transform border-4 border-white">
+            <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+          </div>
+          <span class="text-[10px] font-semibold text-stone-600 mt-1">Agendar</span>
+        </button>
 
-      <button onclick="switchTab('atendimentos')" id="tab-bar-atendimentos" class="flex flex-col items-center gap-1 text-stone-400 hover:text-brand-600 transition-colors">
-        <i data-lucide="list-checks" class="w-5 h-5"></i>
-        <span class="text-[10px] font-semibold">Procedimentos</span>
-      </button>
+        <button onclick="switchTab('atendimentos')" id="tab-bar-atendimentos" class="flex flex-col items-center justify-center gap-1 text-stone-400 hover:text-brand-600 transition-colors">
+          <i data-lucide="list-checks" class="w-5 h-5"></i>
+          <span class="text-[10px] font-semibold">Procedimentos</span>
+        </button>
+      </div>
     </footer>
+
+    <!-- ================= MODAL DE CONTA DA CLIENTE (GOOGLE / E-MAIL + PERFIL + PONTOS) ================= -->
+    <div id="account-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between pb-3 border-b border-brand-100">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Clube Carla Souza</span>
+            <h3 class="font-display font-bold text-lg text-stone-900" id="account-modal-title">Sua Conta</h3>
+          </div>
+          <button onclick="closeAccountModal()" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- TELA 1: NÃO LOGADO (GOOGLE OU CRIAR CONTA / ENTRAR) -->
+        <div id="auth-logged-out" class="mt-4 space-y-4">
+          <p class="text-xs text-stone-500 leading-relaxed">
+            Crie sua conta ou entre com o Google para salvar suas inspirações favoritas, agilizar seus agendamentos e acumular pontos de fidelidade!
+          </p>
+
+          <button type="button" onclick="loginWithGoogle()" class="w-full border border-stone-200 hover:bg-stone-50 text-stone-800 font-semibold text-xs py-3 rounded-2xl flex items-center justify-center gap-2.5 shadow-2xs transition-all">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-4 h-4" />
+            <span>Continuar com Google</span>
+          </button>
+
+          <div class="relative flex items-center justify-center">
+            <div class="border-t border-brand-100 w-full"></div>
+            <span class="bg-white px-3 text-[10px] font-semibold uppercase text-stone-400">ou com e-mail</span>
+            <div class="border-t border-brand-100 w-full"></div>
+          </div>
+
+          <form onsubmit="handleEmailAuth(event)" class="space-y-3">
+            <div id="signup-extra-fields" class="hidden space-y-2.5">
+              <input type="text" id="auth-name" placeholder="Seu nome completo" class="w-full rounded-xl border border-brand-200 px-3 py-2.5 text-xs" />
+              <div class="grid grid-cols-2 gap-2">
+                <input type="tel" id="auth-phone" placeholder="WhatsApp (84) 99999-9999" class="w-full rounded-xl border border-brand-200 px-3 py-2.5 text-xs" />
+                <input type="number" id="auth-age" placeholder="Sua idade" min="12" max="100" class="w-full rounded-xl border border-brand-200 px-3 py-2.5 text-xs" />
+              </div>
+            </div>
+
+            <input type="email" id="auth-email" placeholder="Seu e-mail" required class="w-full rounded-xl border border-brand-200 px-3 py-2.5 text-xs" />
+            <input type="password" id="auth-password" placeholder="Sua senha (mín. 6 caracteres)" required class="w-full rounded-xl border border-brand-200 px-3 py-2.5 text-xs" />
+
+            <button type="submit" id="auth-submit-btn" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs py-3 rounded-2xl shadow-sm">
+              Entrar na Conta
+            </button>
+          </form>
+
+          <p class="text-center text-xs text-stone-500">
+            <span id="auth-toggle-text">Ainda não tem conta?</span>
+            <button type="button" onclick="toggleAuthMode()" id="auth-toggle-btn" class="text-brand-600 font-bold underline ml-1">Criar conta agora</button>
+          </p>
+        </div>
+
+        <!-- TELA 2: LOGADO (COMPLETAR PERFIL + PONTOS + INSPIRAÇÃO SALVA) -->
+        <div id="auth-logged-in" class="hidden mt-4 space-y-4">
+          <!-- Cartão de Pontos de Fidelidade -->
+          <div class="bg-gradient-to-r from-brand-500 to-rose-400 rounded-2xl p-4 text-white flex items-center justify-between shadow-sm">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-100 block">Programa de Fidelidade</span>
+              <strong id="profile-points" class="font-display font-bold text-2xl">0 pontos</strong>
+              <p class="text-[11px] text-brand-50 mt-0.5">Ganhe pontos a cada procedimento realizado!</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+          </div>
+
+          <form onsubmit="saveUserProfile(event)" class="space-y-3">
+            <div id="complete-profile-alert" class="hidden bg-amber-50 border border-amber-200 text-amber-800 text-[11px] p-2.5 rounded-xl">
+              Complete seu WhatsApp e idade para finalizar seu cadastro!
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Nome Completo</label>
+              <input type="text" id="prof-name" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">WhatsApp</label>
+                <input type="tel" id="prof-phone" placeholder="(84) 99999-9999" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Idade</label>
+                <input type="number" id="prof-age" placeholder="Ex: 26" min="12" max="100" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-brand-500 text-white font-bold text-xs py-3 rounded-2xl">
+              Salvar Dados do Perfil
+            </button>
+          </form>
+
+          <button type="button" onclick="logoutClient()" class="w-full text-xs text-stone-400 hover:text-rose-600 font-semibold py-2">
+            Sair da conta
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- ================= MODAL RÁPIDO DE AGENDAMENTO ================= -->
     <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center">
@@ -327,15 +409,17 @@
         <form onsubmit="handleQuickBooking(event)" class="mt-4 space-y-3.5">
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Procedimento desejado</label>
-            <select id="booking-service-select" onchange="updateAvailableTimes()" class="w-full rounded-xl border border-brand-200 bg-brand-50/40 px-3 py-2.5 text-xs font-medium text-stone-800 focus:outline-none focus:border-brand-500">
-              <!-- Preenchido via JS -->
-            </select>
+            <select id="booking-service-select" onchange="updateAvailableTimes()" class="w-full rounded-xl border border-brand-200 bg-brand-50/40 px-3 py-2.5 text-xs font-medium text-stone-800 focus:outline-none focus:border-brand-500"></select>
           </div>
 
+          <!-- Inspiração de Unha Atrelada ao Agendamento -->
           <div id="selected-inspiration-badge" class="hidden bg-brand-50 border border-brand-200 rounded-xl p-2.5 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <i data-lucide="heart" class="w-4 h-4 text-brand-500 fill-brand-500"></i>
-              <span class="text-xs text-brand-900 font-medium">Modelo salvo: <strong id="selected-inspiration-name"></strong></span>
+            <div class="flex items-center gap-2.5">
+              <img id="selected-inspiration-img" src="" class="w-9 h-9 rounded-lg object-cover border border-brand-200" />
+              <div>
+                <span class="text-[10px] font-bold uppercase text-brand-500 block">Inspiração Atrelada</span>
+                <strong id="selected-inspiration-name" class="text-xs text-brand-900"></strong>
+              </div>
             </div>
             <button type="button" onclick="clearSavedInspiration()" class="text-[11px] text-brand-600 underline">Remover</button>
           </div>
@@ -347,9 +431,7 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-stone-700 mb-1">Horário livre</label>
-              <select id="booking-time" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs text-stone-800 focus:outline-none focus:border-brand-500">
-                <!-- Calculado dinamicamente via JS -->
-              </select>
+              <select id="booking-time" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs text-stone-800 focus:outline-none focus:border-brand-500"></select>
             </div>
           </div>
 
@@ -373,10 +455,19 @@
 
   </div>
 
-  <!-- ================= SCRIPT UNIFICADO COM FIREBASE + EXPEDIENTE TMA ================= -->
+  <!-- ================= SCRIPT UNIFICADO (FIREBASE DB + AUTH + CARROSSÉIS + CATEGORIAS) ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, onValue, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, onValue, push, set, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     // =========================================================================
     // COLE AQUI AS CREDENCIAIS DO SEU PROJETO FIREBASE
@@ -388,11 +479,13 @@
   storageBucket: "carlasouza-nails.firebasestorage.app",
   messagingSenderId: "289321536049",
   appId: "1:289321536049:web:e650c85edcaae310a52310",
-  measurementId: "G-RNQL616DBJ"
+  measurementId: "G-RNQL616DBJ
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
 
     /* ================= FAVICON CIRCULAR DINÂMICO (cs.png) ================= */
     function generateCircularFavicon(imageUrl) {
@@ -425,15 +518,21 @@
         ctx.stroke();
 
         const faviconLink = document.getElementById('circular-favicon');
-        if (faviconLink) {
-          faviconLink.href = canvas.toDataURL('image/png');
-        }
+        if (faviconLink) faviconLink.href = canvas.toDataURL('image/png');
       };
       img.src = imageUrl;
     }
 
-    // Dados iniciais padrão (exibidos automaticamente enquanto o banco estiver vazio)
     const DEFAULT_DATA = {
+      promocoes: [
+        {
+          id: 'promo-1',
+          image: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=900&q=85',
+          tag: 'Destaque do Mês',
+          title: 'Combo Aplicação + Spa das Mãos',
+          subtitle: 'Garanta seu horário com condições especiais para novas clientes.'
+        }
+      ],
       carrossel: [
         {
           id: 'slide-1',
@@ -448,13 +547,6 @@
           tag: 'Brilho Intenso',
           title: 'Esmaltação em Gel Blindada',
           subtitle: 'Secagem imediata na cabine sem borrar, mantendo o brilho intacto por semanas.'
-        },
-        {
-          id: 'slide-3',
-          image: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=900&q=85',
-          tag: 'Arte Exclusiva',
-          title: 'Nail Art & Francesinha Reversa',
-          subtitle: 'Traços delicados feitos à mão livre para ocasiões especiais ou dia a dia.'
         }
       ],
       catalogoUnhas: [
@@ -471,20 +563,6 @@
           categoria: 'Francesinha',
           imagem: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=500&q=80',
           tecnicaIndicada: 'esmaltacao-gel'
-        },
-        {
-          id: 'idea-3',
-          titulo: 'Glazed Donut Perolado',
-          categoria: 'Natural',
-          imagem: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=500&q=80',
-          tecnicaIndicada: 'banho-de-gel'
-        },
-        {
-          id: 'idea-4',
-          titulo: 'Minimalista com Ponto de Luz',
-          categoria: 'Decorada',
-          imagem: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=500&q=80',
-          tecnicaIndicada: 'fibra-de-vidro'
         }
       ],
       procedimentos: [
@@ -496,63 +574,9 @@
           duracaoTexto: '2h 30min',
           resumo: 'Ideal para quem deseja aumentar o comprimento com aspecto superfino e natural.',
           capa: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85',
-          galeria: [
-            'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80',
-            'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=600&q=80'
-          ],
-          explicacao: 'A técnica utiliza filamentos de fibra de vidro moldados sobre a unha natural e selados com gel construtor hipoalergênico. Permite escolher o formato (amendoada, quadrada, bailarina ou stiletto) sem degraus visíveis.',
-          curiosidades: [
-            'Não agride a unha natural quando aplicada e removida corretamente.',
-            'A manutenção deve ser feita entre 20 e 25 dias para manter o ponto de tensão seguro.',
-            'Já inclui cutilagem combinada e esmaltação em gel de cor única.'
-          ],
-          videoUrl: '',
-          depoimentos: [
-            {
-              cliente: 'Juliana Mendes',
-              data: 'Há 3 dias',
-              nota: 5,
-              comentario: 'Fiz pela primeira vez e parecem minhas unhas naturais! Durou 24 dias intacta sem descolar nada.',
-              fotoResultado: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=400&q=80'
-            }
-          ]
-        },
-        {
-          id: 'banho-de-gel',
-          nome: 'Banho de Gel (Blindagem)',
-          preco: 110.00,
-          duracaoMin: 90,
-          duracaoTexto: '1h 30min',
-          resumo: 'Camada protetora sobre o comprimento natural da sua unha para evitar quebras.',
-          capa: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=85',
-          galeria: [
-            'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=80'
-          ],
-          explicacao: 'O Banho de Gel aplica uma estrutura resistente diretamente sobre a lâmina natural sem alongar. É perfeito para quem quer deixar as próprias unhas crescerem fortes e sem descamar.',
-          curiosidades: [
-            'Ajuda quem tem unhas fracas ou quebradiças a atingir o comprimento desejado.',
-            'O esmalte não descasca ao lavar louça ou digitar no dia a dia.',
-            'Manutenção recomendada a cada 21 dias.'
-          ],
-          videoUrl: '',
-          depoimentos: []
-        },
-        {
-          id: 'esmaltacao-gel',
-          nome: 'Esmaltação em Gel + Cutícula',
-          preco: 75.00,
-          duracaoMin: 60,
-          duracaoTexto: '1h 00min',
-          resumo: 'Praticidade máxima: saia do estúdio com as unhas 100% secas e brilho espelhado.',
-          capa: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=85',
-          galeria: [
-            'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=600&q=80'
-          ],
-          explicacao: 'Procedimento completo de limpeza das cutículas combinado com esmaltes em gel polimerizados em cabine LED. Você pode mexer na bolsa ou dirigir imediatamente após terminar.',
-          curiosidades: [
-            'Dura de 15 a 20 dias sem perder o brilho ou lascar as pontas.',
-            'Ideal para viagens ou semanas corridas.'
-          ],
+          galeria: ['https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80'],
+          explicacao: 'A técnica utiliza filamentos de fibra de vidro moldados sobre a unha natural e selados com gel construtor hipoalergênico.',
+          curiosidades: ['Não agride a unha natural quando aplicada e removida corretamente.', 'Manutenção entre 20 e 25 dias.'],
           videoUrl: '',
           depoimentos: []
         }
@@ -560,6 +584,7 @@
     };
 
     let STUDIO_DATA = {
+      promocoes: [...DEFAULT_DATA.promocoes],
       carrossel: [...DEFAULT_DATA.carrossel],
       catalogoUnhas: [...DEFAULT_DATA.catalogoUnhas],
       procedimentos: [...DEFAULT_DATA.procedimentos],
@@ -572,8 +597,136 @@
     let savedInspiration = null;
     let activeServiceId = null;
     let deepLinkHandled = false;
+    let currentUser = null;
+    let currentUserProfile = null;
+    let isSignUpMode = false;
 
-    /* ================= COMPRESSÃO DE IMAGEM PARA DEPOIMENTOS ================= */
+    /* ================= AUTENTICAÇÃO E PERFIL DA CLIENTE ================= */
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        document.getElementById('auth-logged-out').classList.add('hidden');
+        document.getElementById('auth-logged-in').classList.remove('hidden');
+        document.getElementById('account-modal-title').textContent = 'Meu Perfil';
+
+        onValue(ref(db, `clientes/${user.uid}`), (snap) => {
+          const prof = snap.val() || {};
+          currentUserProfile = prof;
+
+          const displayName = prof.nome || user.displayName || user.email.split('@')[0];
+          document.getElementById('header-user-label').textContent = displayName.split(' ')[0];
+          document.getElementById('prof-name').value = prof.nome || user.displayName || '';
+          document.getElementById('prof-phone').value = prof.whatsapp || '';
+          document.getElementById('prof-age').value = prof.idade || '';
+          document.getElementById('profile-points').textContent = `${prof.pontos || 0} pontos`;
+
+          // Preenche automaticamente no modal de agendamento
+          document.getElementById('booking-client-name').value = prof.nome || user.displayName || '';
+          if (prof.whatsapp) document.getElementById('booking-client-whatsapp').value = prof.whatsapp;
+
+          // Se entrou com Google e ainda não preencheu WhatsApp/Idade, solicita completar
+          if (!prof.whatsapp || !prof.idade) {
+            document.getElementById('complete-profile-alert').classList.remove('hidden');
+            openAccountModal();
+          } else {
+            document.getElementById('complete-profile-alert').classList.add('hidden');
+          }
+
+          // Restaura inspiração salva na conta da cliente
+          if (prof.inspiracaoSalva) {
+            savedInspiration = prof.inspiracaoSalva;
+            renderCatalog();
+          }
+        });
+      } else {
+        currentUserProfile = null;
+        document.getElementById('header-user-label').textContent = 'Entrar';
+        document.getElementById('auth-logged-out').classList.remove('hidden');
+        document.getElementById('auth-logged-in').classList.add('hidden');
+        document.getElementById('account-modal-title').textContent = 'Sua Conta';
+      }
+    });
+
+    window.openAccountModal = () => {
+      document.getElementById('account-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.closeAccountModal = () => {
+      document.getElementById('account-modal').classList.add('hidden');
+    };
+
+    window.toggleAuthMode = () => {
+      isSignUpMode = !isSignUpMode;
+      document.getElementById('signup-extra-fields').classList.toggle('hidden', !isSignUpMode);
+      document.getElementById('auth-submit-btn').textContent = isSignUpMode ? 'Criar Conta' : 'Entrar na Conta';
+      document.getElementById('auth-toggle-text').textContent = isSignUpMode ? 'Já possui uma conta?' : 'Ainda não tem conta?';
+      document.getElementById('auth-toggle-btn').textContent = isSignUpMode ? 'Fazer login' : 'Criar conta agora';
+    };
+
+    window.loginWithGoogle = async () => {
+      try {
+        const result = await signInWithPopup(auth, googleProvider);
+        const user = result.user;
+        await update(ref(db, `clientes/${user.uid}`), {
+          nome: user.displayName || '',
+          email: user.email || '',
+          ultimoAcesso: new Date().toISOString()
+        });
+      } catch (err) {
+        alert('Não foi possível entrar com o Google: ' + err.message);
+      }
+    };
+
+    window.handleEmailAuth = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+
+      try {
+        if (isSignUpMode) {
+          const nome = document.getElementById('auth-name').value.trim();
+          const whatsapp = document.getElementById('auth-phone').value.trim();
+          const idade = Number(document.getElementById('auth-age').value);
+          if (!nome || !whatsapp || !idade) return alert('Preencha nome, WhatsApp e idade para criar a conta.');
+
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await set(ref(db, `clientes/${cred.user.uid}`), {
+            nome,
+            email,
+            whatsapp,
+            idade,
+            pontos: 10, // Bônus de boas-vindas
+            criadoEm: new Date().toISOString()
+          });
+          closeAccountModal();
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+          closeAccountModal();
+        }
+      } catch (err) {
+        alert('Erro na autenticação: ' + err.message);
+      }
+    };
+
+    window.saveUserProfile = async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      await update(ref(db, `clientes/${currentUser.uid}`), {
+        nome: document.getElementById('prof-name').value.trim(),
+        whatsapp: document.getElementById('prof-phone').value.trim(),
+        idade: Number(document.getElementById('prof-age').value)
+      });
+      document.getElementById('complete-profile-alert').classList.add('hidden');
+      closeAccountModal();
+    };
+
+    window.logoutClient = async () => {
+      await signOut(auth);
+      closeAccountModal();
+    };
+
+    /* ================= COMPRESSÃO DE IMAGEM ================= */
     function compressImageToBase64(file, maxWidth = 600) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -596,12 +749,20 @@
 
     /* ================= LISTENERS EM TEMPO REAL DO FIREBASE ================= */
     function initFirebaseListeners() {
+      onValue(ref(db, 'carrossel_principal'), (snap) => {
+        const val = snap.val();
+        STUDIO_DATA.promocoes = val
+          ? Object.entries(val).map(([id, item]) => ({ id, ...item }))
+          : [...DEFAULT_DATA.promocoes];
+        renderGenericCarousel('promo-carousel', 'promo-dots', STUDIO_DATA.promocoes, 'h-[260px] sm:h-[300px]');
+      });
+
       onValue(ref(db, 'carrossel'), (snap) => {
         const val = snap.val();
         STUDIO_DATA.carrossel = val
           ? Object.entries(val).map(([id, item]) => ({ id, ...item }))
           : [...DEFAULT_DATA.carrossel];
-        renderCarousel();
+        renderGenericCarousel('hero-carousel', 'carousel-dots', STUDIO_DATA.carrossel, 'h-[310px] sm:h-[350px]');
       });
 
       onValue(ref(db, 'catalogo_unhas'), (snap) => {
@@ -609,6 +770,7 @@
         STUDIO_DATA.catalogoUnhas = val
           ? Object.entries(val).map(([id, item]) => ({ id, ...item }))
           : [...DEFAULT_DATA.catalogoUnhas];
+        renderCatalogFilters();
         renderCatalog();
       });
 
@@ -672,26 +834,21 @@
       });
     }
 
-    /* ================= 1. CARROSSEL FULL-BLEED ================= */
-    function renderCarousel() {
-      const container = document.getElementById('hero-carousel');
-      const dotsContainer = document.getElementById('carousel-dots');
+    /* ================= RENDERIZADOR GENÉRICO PARA OS DOIS CARROSSÉIS ================= */
+    function renderGenericCarousel(containerId, dotsId, slides, heightClass) {
+      const container = document.getElementById(containerId);
+      const dotsContainer = document.getElementById(dotsId);
+      if (!container || !dotsContainer) return;
 
-      container.innerHTML = STUDIO_DATA.carrossel.map((slide) => `
-        <div class="w-full shrink-0 snap-center relative h-[350px] sm:h-[400px] select-none">
-          <img 
-            src="${slide.image}" 
-            alt="${slide.title}" 
-            class="w-full h-full object-cover"
-            draggable="false"
-          />
+      container.innerHTML = slides.map((slide) => `
+        <div class="w-full shrink-0 snap-center relative ${heightClass} select-none">
+          <img src="${slide.image}" alt="${slide.title}" class="w-full h-full object-cover" draggable="false" />
           <div class="absolute inset-0 carousel-gradient"></div>
-          
           <div class="absolute bottom-0 left-0 right-0 p-5 pr-20 text-white z-10">
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-500/90 text-[10px] font-bold uppercase tracking-wider mb-1.5 shadow-xs">
               ${slide.tag}
             </span>
-            <h2 class="font-display font-bold text-xl sm:text-2xl leading-tight text-white drop-shadow-xs">
+            <h2 class="font-display font-bold text-xl leading-tight text-white drop-shadow-xs">
               ${slide.title}
             </h2>
             <p class="text-xs text-stone-200 leading-relaxed mt-1 line-clamp-2">
@@ -701,11 +858,11 @@
         </div>
       `).join('');
 
-      dotsContainer.innerHTML = STUDIO_DATA.carrossel.map((_, idx) => `
+      dotsContainer.innerHTML = slides.map((_, idx) => `
         <button 
-          onclick="goToSlide(${idx})" 
-          aria-label="Ir para foto ${idx + 1}"
-          class="carousel-dot h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-5 bg-brand-400' : 'w-2 bg-white/60'}">
+          onclick="scrollCarouselTo('${containerId}', ${idx})" 
+          aria-label="Slide ${idx + 1}"
+          class="dot-${containerId} h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-5 bg-brand-400' : 'w-2 bg-white/60'}">
         </button>
       `).join('');
 
@@ -713,37 +870,58 @@
         const slideWidth = container.offsetWidth;
         if (!slideWidth) return;
         const activeIndex = Math.round(container.scrollLeft / slideWidth);
-        updateCarouselDots(activeIndex);
+        document.querySelectorAll(`.dot-${containerId}`).forEach((dot, idx) => {
+          if (idx === activeIndex) {
+            dot.classList.remove('w-2', 'bg-white/60');
+            dot.classList.add('w-5', 'bg-brand-400');
+          } else {
+            dot.classList.remove('w-5', 'bg-brand-400');
+            dot.classList.add('w-2', 'bg-white/60');
+          }
+        });
       };
     }
 
-    window.goToSlide = (index) => {
-      const container = document.getElementById('hero-carousel');
-      container.scrollTo({
-        left: index * container.offsetWidth,
-        behavior: 'smooth'
-      });
+    window.scrollCarouselTo = (containerId, index) => {
+      const container = document.getElementById(containerId);
+      container.scrollTo({ left: index * container.offsetWidth, behavior: 'smooth' });
     };
 
-    function updateCarouselDots(activeIndex) {
-      const dots = document.querySelectorAll('.carousel-dot');
-      dots.forEach((dot, idx) => {
-        if (idx === activeIndex) {
-          dot.classList.remove('w-2', 'bg-white/60');
-          dot.classList.add('w-5', 'bg-brand-400');
-        } else {
-          dot.classList.remove('w-5', 'bg-brand-400');
-          dot.classList.add('w-2', 'bg-white/60');
+    /* ================= 2. CATÁLOGO DE IDEIAS COM CATEGORIAS DINÂMICAS ================= */
+    function renderCatalogFilters() {
+      const container = document.getElementById('catalog-filters');
+      // Extrai automaticamente todas as categorias únicas cadastradas pela gestora
+      const categoriesMap = new Map();
+      STUDIO_DATA.catalogoUnhas.forEach(item => {
+        if (!item.categoria) return;
+        const key = item.categoria.trim().toLowerCase();
+        if (!categoriesMap.has(key)) {
+          categoriesMap.set(key, item.categoria.trim());
         }
       });
+
+      const buttons = [
+        { key: 'todos', label: 'Todos' },
+        ...Array.from(categoriesMap.entries()).map(([key, label]) => ({ key, label }))
+      ];
+
+      container.innerHTML = buttons.map(b => {
+        const isActive = currentFilter === b.key;
+        return `
+          <button onclick="filterCatalog('${b.key}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all ${
+            isActive ? 'bg-brand-500 text-white' : 'bg-brand-50 text-brand-700 hover:bg-brand-100'
+          }">
+            ${b.label}
+          </button>
+        `;
+      }).join('');
     }
 
-    /* ================= 2. CATÁLOGO DE IDEIAS DE UNHAS ================= */
     function renderCatalog() {
       const grid = document.getElementById('nail-ideas-grid');
       const items = currentFilter === 'todos'
         ? STUDIO_DATA.catalogoUnhas
-        : STUDIO_DATA.catalogoUnhas.filter(item => item.categoria === currentFilter);
+        : STUDIO_DATA.catalogoUnhas.filter(item => (item.categoria || '').trim().toLowerCase() === currentFilter);
 
       grid.innerHTML = items.map(item => {
         const isSelected = savedInspiration && savedInspiration.id === item.id;
@@ -768,21 +946,13 @@
       lucide.createIcons();
     }
 
-    window.filterCatalog = (categoria) => {
-      currentFilter = categoria;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.dataset.filter === categoria) {
-          btn.classList.remove('bg-brand-50', 'text-brand-700');
-          btn.classList.add('bg-brand-500', 'text-white');
-        } else {
-          btn.classList.remove('bg-brand-500', 'text-white');
-          btn.classList.add('bg-brand-50', 'text-brand-700');
-        }
-      });
+    window.filterCatalog = (categoriaKey) => {
+      currentFilter = categoriaKey;
+      renderCatalogFilters();
       renderCatalog();
     };
 
-    window.selectInspiration = (id) => {
+    window.selectInspiration = async (id) => {
       const item = STUDIO_DATA.catalogoUnhas.find(i => i.id === id);
       if (!item) return;
 
@@ -791,6 +961,14 @@
       } else {
         savedInspiration = item;
       }
+
+      // Se a cliente estiver logada, salva também na conta dela no Firebase
+      if (currentUser) {
+        await update(ref(db, `clientes/${currentUser.uid}`), {
+          inspiracaoSalva: savedInspiration || null
+        });
+      }
+
       renderCatalog();
     };
 
@@ -864,9 +1042,7 @@
             <h3 class="text-xs font-bold uppercase tracking-wider text-brand-700 flex items-center gap-1.5 mb-2">
               <i data-lucide="sparkles" class="w-4 h-4"></i> Como funciona o procedimento
             </h3>
-            <p class="text-sm text-stone-700 leading-relaxed">
-              ${proc.explicacao}
-            </p>
+            <p class="text-sm text-stone-700 leading-relaxed">${proc.explicacao}</p>
           </div>
 
           ${proc.curiosidades && proc.curiosidades.length ? `
@@ -886,31 +1062,11 @@
           ` : ''}
 
           <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-800 mb-2.5">
-              Galeria do Procedimento
-            </h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-800 mb-2.5">Galeria do Procedimento</h3>
             <div class="grid grid-cols-2 gap-2.5">
               ${proc.galeria.map(img => `
                 <img src="${img}" class="w-full h-36 object-cover rounded-2xl border border-brand-100" />
               `).join('')}
-              
-              ${proc.videoUrl ? `
-                <a href="${proc.videoUrl}" target="_blank" class="w-full h-36 rounded-2xl border border-brand-300 bg-brand-50 flex flex-col items-center justify-center p-3 text-center hover:bg-brand-100 transition-colors">
-                  <div class="w-10 h-10 rounded-full bg-brand-500 text-white flex items-center justify-center mb-1.5 shadow-sm">
-                    <i data-lucide="play" class="w-4 h-4 fill-white"></i>
-                  </div>
-                  <span class="text-[11px] font-bold text-brand-800">Assistir Vídeo</span>
-                  <span class="text-[10px] text-brand-600">Explicação prática</span>
-                </a>
-              ` : `
-                <div class="w-full h-36 rounded-2xl border border-dashed border-brand-300 bg-brand-50/50 flex flex-col items-center justify-center p-3 text-center">
-                  <div class="w-9 h-9 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center mb-1.5">
-                    <i data-lucide="play" class="w-4 h-4"></i>
-                  </div>
-                  <span class="text-[11px] font-bold text-brand-800">Vídeo Explicativo</span>
-                  <span class="text-[10px] text-brand-500">Em breve no estúdio</span>
-                </div>
-              `}
             </div>
           </div>
 
@@ -941,7 +1097,7 @@
                   <p class="text-xs text-stone-600 leading-relaxed">"${dep.comentario}"</p>
                   ${dep.fotoResultado ? `
                     <div class="mt-2.5">
-                      <img src="${dep.fotoResultado}" alt="Resultado da cliente ${dep.cliente}" class="w-24 h-24 object-cover rounded-xl border border-brand-200" />
+                      <img src="${dep.fotoResultado}" class="w-24 h-24 object-cover rounded-xl border border-brand-200" />
                     </div>
                   ` : ''}
                 </div>
@@ -954,8 +1110,8 @@
 
             <form onsubmit="handleAddReview(event, '${proc.id}')" class="bg-white border border-brand-200 rounded-2xl p-4 space-y-3">
               <h4 class="text-xs font-bold text-brand-800">Já fez esse procedimento? Conte sua experiência</h4>
-              <input type="text" id="review-name" placeholder="Seu nome" required class="w-full rounded-xl border border-brand-100 bg-nude-50 px-3 py-2 text-xs focus:outline-none focus:border-brand-500" />
-              <textarea id="review-text" rows="2" placeholder="O que achou do resultado e durabilidade?" required class="w-full rounded-xl border border-brand-100 bg-nude-50 px-3 py-2 text-xs focus:outline-none focus:border-brand-500"></textarea>
+              <input type="text" id="review-name" placeholder="Seu nome" required class="w-full rounded-xl border border-brand-100 bg-nude-50 px-3 py-2 text-xs" />
+              <textarea id="review-text" rows="2" placeholder="O que achou do resultado e durabilidade?" required class="w-full rounded-xl border border-brand-100 bg-nude-50 px-3 py-2 text-xs"></textarea>
               <div>
                 <label class="flex items-center gap-2 text-[11px] font-semibold text-brand-600 cursor-pointer">
                   <i data-lucide="camera" class="w-4 h-4"></i>
@@ -981,9 +1137,7 @@
 
     window.previewReviewFileName = (input) => {
       const label = document.getElementById('review-file-label');
-      if (input.files && input.files[0]) {
-        label.textContent = `Foto selecionada: ${input.files[0].name}`;
-      }
+      if (input.files && input.files[0]) label.textContent = `Foto selecionada: ${input.files[0].name}`;
     };
 
     window.handleAddReview = async (event, serviceId) => {
@@ -1012,8 +1166,6 @@
 
         event.target.reset();
         document.getElementById('review-file-label').textContent = '';
-      } catch (err) {
-        alert('Não foi possível publicar o depoimento agora. Verifique a conexão.');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Publicar Depoimento';
@@ -1057,7 +1209,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    /* ================= CÁLCULO DINÂMICO DE HORÁRIOS (SINCRONIZADO COM EXPEDIENTE & TMA) ================= */
+    /* ================= CÁLCULO DINÂMICO DE HORÁRIOS & MODAL DE AGENDAMENTO ================= */
     function timeToMinutes(t) {
       const [h, m] = t.split(':').map(Number);
       return h * 60 + m;
@@ -1085,7 +1237,6 @@
         return;
       }
 
-      // Gera os horários com base no Expediente (Início/Término) e TMA definidos pela gestora
       const expStart = timeToMinutes(STUDIO_DATA.expediente.inicio || '08:00');
       const expEnd = timeToMinutes(STUDIO_DATA.expediente.fim || '20:00');
       const tmaStep = Math.max(15, Number(STUDIO_DATA.expediente.tma || 60));
@@ -1147,6 +1298,7 @@
       const select = document.getElementById('booking-service-select');
       const badge = document.getElementById('selected-inspiration-badge');
       const badgeName = document.getElementById('selected-inspiration-name');
+      const badgeImg = document.getElementById('selected-inspiration-img');
 
       if (preselectedServiceId) {
         select.value = preselectedServiceId;
@@ -1157,6 +1309,7 @@
       if (savedInspiration) {
         badge.classList.remove('hidden');
         badgeName.textContent = savedInspiration.titulo;
+        badgeImg.src = savedInspiration.imagem;
       } else {
         badge.classList.add('hidden');
       }
@@ -1166,13 +1319,14 @@
       lucide.createIcons();
     };
 
-    window.closeBookingModal = () => {
-      document.getElementById('booking-modal').classList.add('hidden');
-    };
+    window.closeBookingModal = () => document.getElementById('booking-modal').classList.add('hidden');
 
-    window.clearSavedInspiration = () => {
+    window.clearSavedInspiration = async () => {
       savedInspiration = null;
       document.getElementById('selected-inspiration-badge').classList.add('hidden');
+      if (currentUser) {
+        await update(ref(db, `clientes/${currentUser.uid}`), { inspiracaoSalva: null });
+      }
       renderCatalog();
     };
 
@@ -1185,10 +1339,7 @@
       const whatsapp = document.getElementById('booking-client-whatsapp').value.trim();
       const proc = STUDIO_DATA.procedimentos.find(p => p.id === serviceId);
 
-      if (!time) {
-        alert('Por favor, selecione uma data com horário disponível.');
-        return;
-      }
+      if (!time) return alert('Por favor, selecione uma data com horário disponível.');
 
       const btn = document.getElementById('btn-submit-booking');
       btn.disabled = true;
@@ -1200,30 +1351,33 @@
           horario: time,
           cliente: client,
           whatsapp: whatsapp,
+          clienteUid: currentUser ? currentUser.uid : null,
           servicoId: proc.id,
           servicoNome: proc.nome,
           valor: Number(proc.preco),
           duracaoMin: Number(proc.duracaoMin),
           inspiracao: savedInspiration ? savedInspiration.titulo : '',
+          inspiracaoImagem: savedInspiration ? savedInspiration.imagem : '',
           status: 'pendente',
           origem: 'webapp',
           criadoEm: new Date().toISOString()
         });
 
-        alert(`Agendamento enviado com sucesso!\n\nCliente: ${client}\nProcedimento: ${proc.nome}\nData: ${date.split('-').reverse().join('/')} às ${time}${savedInspiration ? `\nModelo escolhido: ${savedInspiration.titulo}` : ''}`);
+        alert(`Agendamento enviado com sucesso!\n\nCliente: ${client}\nProcedimento: ${proc.nome}\nData: ${date.split('-').reverse().join('/')} às ${time}${savedInspiration ? `\nInspiração atrelada: ${savedInspiration.titulo}` : ''}`);
         closeBookingModal();
       } catch (err) {
-        alert('Erro ao salvar agendamento. Verifique sua conexão e tente novamente.');
+        alert('Erro ao salvar agendamento. Verifique sua conexão.');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Confirmar Agendamento';
       }
     };
 
-    // Inicialização da Interface
     document.addEventListener('DOMContentLoaded', () => {
       generateCircularFavicon('./cs.png');
-      renderCarousel();
+      renderGenericCarousel('promo-carousel', 'promo-dots', STUDIO_DATA.promocoes, 'h-[260px] sm:h-[300px]');
+      renderGenericCarousel('hero-carousel', 'carousel-dots', STUDIO_DATA.carrossel, 'h-[310px] sm:h-[350px]');
+      renderCatalogFilters();
       renderCatalog();
       renderServicesList();
       populateBookingSelect();
@@ -1232,4 +1386,10 @@
     });
   </script>
 </body>
-</html>
+</html>  apiKey: "AIzaSyDXbZf0yos7rD_5043idaylUbJnfqHSfu0",
+  authDomain: "carlasouza-nails.firebaseapp.com",
+  projectId: "carlasouza-nails",
+  storageBucket: "carlasouza-nails.firebasestorage.app",
+  messagingSenderId: "289321536049",
+  appId: "1:289321536049:web:e650c85edcaae310a52310",
+  measurementId: "G-RNQL616DBJ
