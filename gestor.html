@@ -47,6 +47,10 @@
     .carousel-gradient {
       background: linear-gradient(to top, rgba(18, 8, 12, 0.92) 0%, rgba(18, 8, 12, 0.45) 50%, rgba(18, 8, 12, 0) 100%);
     }
+    #clock-svg {
+      touch-action: none;
+      user-select: none;
+    }
   </style>
 </head>
 <body class="bg-nude-50 text-stone-800 antialiased pb-24">
@@ -123,7 +127,7 @@
               <button onclick="changeRevenueMonth(-1)" class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30">
                 <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
               </button>
-              <span id="revenue-month-label" class="font-display font-bold text-sm capitalize">Novembro 2026</span>
+              <span id="revenue-month-label" class="font-display font-bold text-sm capitalize">Dezembro 2026</span>
               <button onclick="changeRevenueMonth(1)" class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30">
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
               </button>
@@ -166,22 +170,22 @@
       <div class="bg-brand-50/70 border border-brand-100 rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Regra de Horários</span>
-            <h2 class="font-display font-bold text-base text-stone-900">Expediente & TMA</h2>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Expediente Padrão Diário</span>
+            <h2 class="font-display font-bold text-base text-stone-900">Horário Fixo & TMA</h2>
           </div>
           <span id="slots-preview-count" class="text-[11px] font-bold bg-white text-brand-600 px-2.5 py-1 rounded-full border border-brand-200">
-            12 horários/dia
+            10 horários/dia
           </span>
         </div>
 
         <div class="grid grid-cols-3 gap-2.5">
           <div>
-            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Início</label>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Início Padrão</label>
             <input type="time" id="cfg-start-time" value="08:00" onchange="previewTmaSlots()" class="w-full rounded-xl border border-brand-200 bg-white px-2.5 py-2 text-xs font-semibold" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Término</label>
-            <input type="time" id="cfg-end-time" value="20:00" onchange="previewTmaSlots()" class="w-full rounded-xl border border-brand-200 bg-white px-2.5 py-2 text-xs font-semibold" />
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Saída Padrão</label>
+            <input type="time" id="cfg-end-time" value="18:00" onchange="previewTmaSlots()" class="w-full rounded-xl border border-brand-200 bg-white px-2.5 py-2 text-xs font-semibold" />
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-stone-600 mb-1">TMA (min)</label>
@@ -190,20 +194,22 @@
         </div>
 
         <button onclick="saveWorkHoursConfig()" class="w-full bg-stone-800 hover:bg-stone-900 text-white font-semibold text-xs py-2.5 rounded-xl transition-colors">
-          Salvar Grade de Horários
+          Salvar Expediente Padrão
         </button>
       </div>
 
+      <!-- CALENDÁRIO INTERATIVO -->
       <div class="bg-white border border-brand-100 rounded-3xl p-4 shadow-2xs">
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center justify-between mb-1">
           <button onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
           </button>
-          <h3 id="calendar-month-title" class="font-display font-bold text-base text-stone-900 capitalize">Novembro 2026</h3>
+          <h3 id="calendar-month-title" class="font-display font-bold text-base text-stone-900 capitalize">Dezembro 2026</h3>
           <button onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
         </div>
+        <p class="text-[11px] text-stone-400 text-center mb-3">Toque em um dia para abrir o relógio de jornada</p>
 
         <div class="grid grid-cols-7 text-center text-[10px] font-bold text-stone-400 uppercase mb-1.5">
           <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
@@ -212,26 +218,26 @@
         <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5"></div>
       </div>
 
+      <!-- DETALHE DO DIA SELECIONADO -->
       <div class="bg-nude-50 border border-brand-100 rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div>
             <span class="text-[10px] font-bold uppercase text-brand-500">Dia Selecionado</span>
             <h4 id="selected-day-title" class="font-display font-bold text-base text-stone-900">Hoje</h4>
+            <p id="selected-day-shift-summary" class="text-xs font-semibold text-brand-700 mt-0.5">Jornada: 08:00 às 18:00</p>
           </div>
-          <button onclick="toggleDayOff()" id="btn-day-off" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-brand-200 bg-white text-stone-700">
-            Marcar Folga
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button onclick="openShiftClockModal()" class="bg-brand-500 hover:bg-brand-600 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 shadow-2xs">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+              <span>Ajustar Jornada</span>
+            </button>
+            <button onclick="toggleDayOff()" id="btn-day-off" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-brand-200 bg-white text-stone-700">
+              Folga
+            </button>
+          </div>
         </div>
 
-        <div class="flex items-center gap-2 pt-2 border-t border-brand-100">
-          <input type="time" id="extra-hour-input" class="rounded-xl border border-brand-200 bg-white px-3 py-1.5 text-xs" />
-          <button onclick="addExtraHour()" class="bg-brand-500 text-white text-xs font-semibold px-3 py-1.5 rounded-xl flex items-center gap-1">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Hora Extra
-          </button>
-        </div>
-
-        <div id="extra-hours-badges" class="flex flex-wrap gap-1.5"></div>
-        <div id="calendar-day-bookings" class="space-y-2 pt-1"></div>
+        <div id="calendar-day-bookings" class="space-y-2 pt-2 border-t border-brand-100"></div>
       </div>
     </section>
 
@@ -265,15 +271,15 @@
       <div id="admin-catalog-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
     </section>
 
-    <!-- ABA 5: DOIS CARROSSÉIS & ESTÚDIO -->
+    <!-- ABA 5: CARROSSEL & ESTÚDIO -->
     <section id="sec-vitrine" class="hidden p-4 space-y-6">
-      <div class="space-y-3 pt-4 border-t border-brand-100">
+      <div class="space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-[10px] font-bold uppercase text-brand-500">Segundo Carrossel</span>
+            <span class="text-[10px] font-bold uppercase text-brand-500">Carrossel da Página Inicial</span>
             <h2 class="font-display font-bold text-lg text-stone-900">Slides de Procedimentos</h2>
           </div>
-          <button onclick="openSlideEditor(null, 'carrossel')" class="bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1 shadow-xs">
+          <button onclick="openSlideEditor(null)" class="bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1 shadow-xs">
             <i data-lucide="plus" class="w-4 h-4"></i> Novo Slide
           </button>
         </div>
@@ -292,6 +298,74 @@
       </form>
     </section>
 
+  </div>
+
+  <!-- ================= MODAL DO RELÓGIO ANALÓGICO CIRCULAR DE JORNADA (24H) ================= -->
+  <div id="shift-clock-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-2.5 border-b border-brand-100">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-500">Ajuste de Expediente</span>
+          <h3 class="font-display font-bold text-base text-stone-900" id="clock-modal-date-title">Jornada do Dia</h3>
+        </div>
+        <button onclick="closeModal('shift-clock-modal')" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Visor Digital Sincronizado com o Arraste -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="bg-brand-50 border border-brand-200 rounded-2xl p-2.5 text-center">
+          <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase text-brand-600">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-500 inline-block"></span> Entrada
+          </span>
+          <strong id="clock-start-display" class="font-display font-bold text-xl text-stone-900 block mt-0.5">08:00</strong>
+        </div>
+        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-2.5 text-center">
+          <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase text-rose-800">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-900 inline-block"></span> Saída
+          </span>
+          <strong id="clock-end-display" class="font-display font-bold text-xl text-stone-900 block mt-0.5">18:00</strong>
+        </div>
+      </div>
+
+      <!-- Relógio Analógico 24h Sem Ponteiros com Arco Arrastável -->
+      <div class="flex flex-col items-center justify-center">
+        <svg id="clock-svg" viewBox="0 0 300 300" class="w-64 h-64 sm:w-72 sm:h-72">
+          <!-- Fundo do mostrador -->
+          <circle cx="150" cy="150" r="112" fill="#FDFBFA" stroke="#FFE4EA" stroke-width="18" />
+          <!-- Arco da jornada entre Entrada e Saída -->
+          <path id="clock-arc-path" d="" fill="none" stroke="#F43F6E" stroke-width="18" stroke-linecap="round" opacity="0.85" />
+          <!-- Números 0 a 23 ao redor -->
+          <g id="clock-numbers-group"></g>
+          <!-- Informação central (sem ponteiros) -->
+          <text x="150" y="144" text-anchor="middle" class="fill-stone-800 font-display font-bold text-sm" id="clock-center-hours">10h de trabalho</text>
+          <text x="150" y="163" text-anchor="middle" class="fill-brand-600 font-sans font-semibold text-[11px]" id="clock-center-slots">10 horários livres</text>
+
+          <!-- Ponto Arrastável: ENTRADA -->
+          <g id="handle-start" class="cursor-grab active:cursor-grabbing">
+            <circle cx="150" cy="38" r="15" fill="#F43F6E" stroke="#FFFFFF" stroke-width="3" />
+            <text x="150" y="42" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">IN</text>
+          </g>
+
+          <!-- Ponto Arrastável: SAÍDA -->
+          <g id="handle-end" class="cursor-grab active:cursor-grabbing">
+            <circle cx="150" cy="262" r="15" fill="#881337" stroke="#FFFFFF" stroke-width="3" />
+            <text x="150" y="266" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">OUT</text>
+          </g>
+        </svg>
+        <p class="text-[11px] text-stone-400 text-center">Arraste os botões <strong class="text-brand-600">IN</strong> (entrada) e <strong class="text-rose-900">OUT</strong> (saída) no círculo</p>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="resetDayShiftToDefault()" class="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-xs py-3 rounded-2xl">
+          Usar Padrão
+        </button>
+        <button type="button" onclick="saveDayShiftFromClock()" class="flex-[2] bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs py-3 rounded-2xl shadow-md shadow-brand-500/20">
+          Salvar Horários do Dia
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL PROCEDIMENTO -->
@@ -344,7 +418,6 @@
           <label class="block text-[11px] font-semibold text-stone-600 mb-1">Categoria (digite ou escolha existente)</label>
           <input type="text" id="idea-category" list="existing-categories-list" placeholder="Ex: Francesinha, Nail Art, Natural..." required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
           <datalist id="existing-categories-list"></datalist>
-          <p class="text-[10px] text-stone-400 mt-1">Modelos com a mesma palavra formam automaticamente uma categoria no site.</p>
         </div>
         <div>
           <label class="block text-[11px] font-semibold text-stone-600 mb-1">Procedimento recomendado</label>
@@ -366,15 +439,14 @@
   <div id="slide-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl">
       <div class="flex items-center justify-between pb-3 border-b border-brand-100">
-        <h3 class="font-display font-bold text-base text-stone-900" id="slide-modal-heading">Editar Slide</h3>
+        <h3 class="font-display font-bold text-base text-stone-900">Slide de Procedimento</h3>
         <button onclick="closeModal('slide-modal')" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <form onsubmit="saveCarouselSlide(event)" class="mt-3 space-y-3">
         <input type="hidden" id="slide-id" />
-        <input type="hidden" id="slide-target-node" value="carrossel" />
-        <input type="text" id="slide-tag" placeholder="Etiqueta (ex: Promoção / Mais Pedido)" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        <input type="text" id="slide-tag" placeholder="Etiqueta (ex: Mais Pedido)" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
         <input type="text" id="slide-title" placeholder="Título principal" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
         <input type="text" id="slide-subtitle" placeholder="Legenda explicativa curta" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
         <label class="flex items-center justify-center gap-2 border-2 border-dashed border-brand-200 bg-brand-50/40 rounded-2xl p-3 cursor-pointer hover:bg-brand-50">
@@ -439,12 +511,14 @@
       catalogoUnhas: {},
       carrossel: {},
       estudio: {},
-      expediente: { inicio: '08:00', fim: '20:00', tma: 60 },
+      expediente: { inicio: '08:00', fim: '18:00', tma: 60 },
       agendaConfig: {},
       agendamentos: {},
       selectedDate: todayStr,
       calendarDate: new Date(),
-      revenueDate: new Date()
+      revenueDate: new Date(),
+      clockStartMins: 480, // 08:00
+      clockEndMins: 1080   // 18:00
     };
 
     function compressImageToBase64(file, maxWidth = 850, quality = 0.78) {
@@ -479,7 +553,6 @@
 
     window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
 
-    // Vincula o formulário de login assim que o script carregar
     const loginForm = document.getElementById('gestor-login-form');
     if (loginForm) {
       loginForm.addEventListener('submit', (e) => {
@@ -503,6 +576,8 @@
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('admin-app').classList.remove('hidden');
 
+      initClockDial();
+
       onValue(ref(db, 'procedimentos'), (snap) => {
         state.procedimentos = snap.val() || {};
         renderServicesPreview();
@@ -515,7 +590,7 @@
 
       onValue(ref(db, 'carrossel'), (snap) => {
         state.carrossel = snap.val() || {};
-        renderSlidesPreview('carrossel', 'admin-slides-preview', state.carrossel);
+        renderSlidesPreview();
       });
 
       onValue(ref(db, 'estudio'), (snap) => {
@@ -530,10 +605,11 @@
         if (snap.val()) {
           state.expediente = snap.val();
           document.getElementById('cfg-start-time').value = state.expediente.inicio || '08:00';
-          document.getElementById('cfg-end-time').value = state.expediente.fim || '20:00';
+          document.getElementById('cfg-end-time').value = state.expediente.fim || '18:00';
           document.getElementById('cfg-tma').value = state.expediente.tma || 60;
         }
         window.previewTmaSlots();
+        renderSelectedDayPanel();
       });
 
       onValue(ref(db, 'agenda_config'), (snap) => {
@@ -567,6 +643,162 @@
       });
     };
 
+    /* ================= RELÓGIO ANALÓGICO CIRCULAR DE JORNADA (24H) ================= */
+    function toMins(t) {
+      const [h, m] = t.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function fromMins(mins) {
+      const clamped = Math.max(0, Math.min(23 * 60 + 30, mins));
+      const h = String(Math.floor(clamped / 60)).padStart(2, '0');
+      const m = String(clamped % 60).padStart(2, '0');
+      return `${h}:${m}`;
+    }
+
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      const rad = (angleDeg - 90) * Math.PI / 180;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad)
+      };
+    }
+
+    function initClockDial() {
+      const group = document.getElementById('clock-numbers-group');
+      if (!group || group.children.length > 0) return;
+
+      let html = '';
+      for (let h = 0; h < 24; h++) {
+        const angle = (h / 24) * 360;
+        const pos = polarToCartesian(150, 150, 88, angle);
+        const isMajor = h % 3 === 0;
+        html += `
+          <text x="${pos.x.toFixed(1)}" y="${(pos.y + 3.5).toFixed(1)}" text-anchor="middle"
+            font-size="${isMajor ? '10' : '8'}" font-weight="${isMajor ? '700' : '500'}"
+            fill="${isMajor ? '#44403c' : '#a8a29e'}">
+            ${String(h).padStart(2, '0')}
+          </text>
+        `;
+      }
+      group.innerHTML = html;
+
+      const svg = document.getElementById('clock-svg');
+      let dragging = null;
+
+      function updateFromPointer(clientX, clientY) {
+        const rect = svg.getBoundingClientRect();
+        const x = clientX - rect.left - rect.width / 2;
+        const y = clientY - rect.top - rect.height / 2;
+        let angle = Math.atan2(y, x) * (180 / Math.PI) + 90;
+        if (angle < 0) angle += 360;
+
+        // Converte ângulo (0..360) em minutos (0..1440) arredondando de 30 em 30 min
+        let mins = Math.round(((angle / 360) * 1440) / 30) * 30;
+        if (mins >= 1440) mins = 1410; // 23:30 máximo
+
+        if (dragging === 'start') {
+          if (mins < state.clockEndMins - 30) {
+            state.clockStartMins = mins;
+          }
+        } else if (dragging === 'end') {
+          if (mins > state.clockStartMins + 30) {
+            state.clockEndMins = mins;
+          }
+        }
+        renderClockDial();
+      }
+
+      document.getElementById('handle-start').addEventListener('pointerdown', (e) => {
+        dragging = 'start';
+        e.target.setPointerCapture(e.pointerId);
+      });
+
+      document.getElementById('handle-end').addEventListener('pointerdown', (e) => {
+        dragging = 'end';
+        e.target.setPointerCapture(e.pointerId);
+      });
+
+      svg.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        updateFromPointer(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('pointerup', () => {
+        dragging = null;
+      });
+    }
+
+    function renderClockDial() {
+      const startAngle = (state.clockStartMins / 1440) * 360;
+      const endAngle = (state.clockEndMins / 1440) * 360;
+
+      const pStart = polarToCartesian(150, 150, 112, startAngle);
+      const pEnd = polarToCartesian(150, 150, 112, endAngle);
+
+      const largeArcFlag = (endAngle - startAngle) > 180 ? 1 : 0;
+      const d = `M ${pStart.x.toFixed(1)} ${pStart.y.toFixed(1)} A 112 112 0 ${largeArcFlag} 1 ${pEnd.x.toFixed(1)} ${pEnd.y.toFixed(1)}`;
+      document.getElementById('clock-arc-path').setAttribute('d', d);
+
+      const hStart = document.getElementById('handle-start');
+      hStart.querySelector('circle').setAttribute('cx', pStart.x.toFixed(1));
+      hStart.querySelector('circle').setAttribute('cy', pStart.y.toFixed(1));
+      hStart.querySelector('text').setAttribute('x', pStart.x.toFixed(1));
+      hStart.querySelector('text').setAttribute('y', (pStart.y + 3).toFixed(1));
+
+      const hEnd = document.getElementById('handle-end');
+      hEnd.querySelector('circle').setAttribute('cx', pEnd.x.toFixed(1));
+      hEnd.querySelector('circle').setAttribute('cy', pEnd.y.toFixed(1));
+      hEnd.querySelector('text').setAttribute('x', pEnd.x.toFixed(1));
+      hEnd.querySelector('text').setAttribute('y', (pEnd.y + 3).toFixed(1));
+
+      document.getElementById('clock-start-display').textContent = fromMins(state.clockStartMins);
+      document.getElementById('clock-end-display').textContent = fromMins(state.clockEndMins);
+
+      const totalMins = state.clockEndMins - state.clockStartMins;
+      const hoursLabel = (totalMins / 60).toFixed(1).replace('.0', '');
+      const tma = Math.max(15, Number(state.expediente.tma || 60));
+      let slotsCount = 0;
+      for (let m = state.clockStartMins; m + tma <= state.clockEndMins; m += tma) slotsCount++;
+
+      document.getElementById('clock-center-hours').textContent = `${hoursLabel}h de jornada`;
+      document.getElementById('clock-center-slots').textContent = `${slotsCount} horários (TMA ${tma}m)`;
+    }
+
+    window.openShiftClockModal = () => {
+      const cfg = state.agendaConfig[state.selectedDate] || {};
+      const inicio = cfg.inicio || state.expediente.inicio || '08:00';
+      const fim = cfg.fim || state.expediente.fim || '18:00';
+
+      state.clockStartMins = toMins(inicio);
+      state.clockEndMins = toMins(fim);
+
+      document.getElementById('clock-modal-date-title').textContent = `Jornada • ${state.selectedDate.split('-').reverse().join('/')}`;
+      renderClockDial();
+      document.getElementById('shift-clock-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.saveDayShiftFromClock = async () => {
+      const current = state.agendaConfig[state.selectedDate] || {};
+      await set(ref(db, `agenda_config/${state.selectedDate}`), {
+        ...current,
+        folga: false,
+        inicio: fromMins(state.clockStartMins),
+        fim: fromMins(state.clockEndMins)
+      });
+      closeModal('shift-clock-modal');
+    };
+
+    window.resetDayShiftToDefault = async () => {
+      const current = state.agendaConfig[state.selectedDate] || {};
+      await set(ref(db, `agenda_config/${state.selectedDate}`), {
+        folga: current.folga || false
+      });
+      closeModal('shift-clock-modal');
+    };
+
+    /* ================= CAIXA MENSAL ================= */
     window.changeRevenueMonth = (delta) => {
       state.revenueDate.setMonth(state.revenueDate.getMonth() + delta);
       renderMonthlyRevenue();
@@ -593,6 +825,7 @@
       document.getElementById('rev-pending').textContent = `R$ ${pendingTotal.toFixed(2).replace('.', ',')}`;
     }
 
+    /* ================= ATENDIMENTOS EM ABERTO ================= */
     function renderOpenBookings() {
       const now = new Date();
       const list = document.getElementById('open-bookings-list');
@@ -670,14 +903,10 @@
       if (confirm('Deseja cancelar este agendamento?')) await remove(ref(db, `agendamentos/${id}`));
     };
 
-    function toMins(t) {
-      const [h, m] = t.split(':').map(Number);
-      return h * 60 + m;
-    }
-
+    /* ================= EXPEDIENTE PADRÃO & CALENDÁRIO ================= */
     window.previewTmaSlots = () => {
       const start = toMins(document.getElementById('cfg-start-time').value || '08:00');
-      const end = toMins(document.getElementById('cfg-end-time').value || '20:00');
+      const end = toMins(document.getElementById('cfg-end-time').value || '18:00');
       const tma = Math.max(15, Number(document.getElementById('cfg-tma').value || 60));
       let count = 0;
       for (let m = start; m + tma <= end; m += tma) count++;
@@ -690,7 +919,7 @@
         fim: document.getElementById('cfg-end-time').value,
         tma: Number(document.getElementById('cfg-tma').value)
       });
-      alert('Grade de horários e TMA salvos!');
+      alert('Expediente padrão salvo!');
     };
 
     window.changeCalendarMonth = (delta) => {
@@ -714,12 +943,15 @@
         const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const isSelected = state.selectedDate === dateStr;
         const cfg = state.agendaConfig[dateStr] || {};
+        const hasCustomShift = Boolean(cfg.inicio && cfg.fim && !cfg.folga);
         const count = Object.values(state.agendamentos).filter(b => b.data === dateStr).length;
 
         cells += `
           <button onclick="selectCalendarDay('${dateStr}')" class="h-11 rounded-2xl flex flex-col items-center justify-center relative text-xs font-bold transition-all ${
             isSelected ? 'bg-brand-500 text-white shadow-sm' :
-            cfg.folga ? 'bg-rose-100 text-rose-600' : 'bg-brand-50/50 text-stone-700 hover:bg-brand-100'
+            cfg.folga ? 'bg-rose-100 text-rose-600' :
+            hasCustomShift ? 'bg-amber-50 border border-amber-300 text-amber-900' :
+            'bg-brand-50/50 text-stone-700 hover:bg-brand-100'
           }">
             <span>${d}</span>
             ${count > 0 ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-brand-500'} mt-0.5"></span>` : ''}
@@ -733,24 +965,27 @@
       state.selectedDate = dateStr;
       renderCalendar();
       renderSelectedDayPanel();
+      openShiftClockModal();
     };
 
     function renderSelectedDayPanel() {
       const date = state.selectedDate;
       document.getElementById('selected-day-title').textContent = date.split('-').reverse().join('/');
-      const cfg = state.agendaConfig[date] || { folga: false, extras: [] };
+      const cfg = state.agendaConfig[date] || {};
+
+      const inicio = cfg.inicio || state.expediente.inicio || '08:00';
+      const fim = cfg.fim || state.expediente.fim || '18:00';
+      const isCustom = Boolean(cfg.inicio && cfg.fim);
+
+      document.getElementById('selected-day-shift-summary').textContent = cfg.folga
+        ? 'Estúdio fechado (Folga)'
+        : `Jornada: ${inicio} às ${fim} ${isCustom ? '(Ajustado)' : '(Padrão)'}`;
 
       const btnFolga = document.getElementById('btn-day-off');
-      btnFolga.textContent = cfg.folga ? 'Dia de Folga (Reabrir)' : 'Marcar Folga';
+      btnFolga.textContent = cfg.folga ? 'Reabrir Dia' : 'Folga';
       btnFolga.className = cfg.folga
         ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white'
         : 'px-3 py-1.5 rounded-xl text-xs font-semibold border border-brand-200 bg-white text-stone-700';
-
-      document.getElementById('extra-hours-badges').innerHTML = (cfg.extras || []).map(h => `
-        <span class="inline-flex items-center gap-1 bg-white border border-brand-200 text-brand-700 text-[11px] font-semibold px-2.5 py-1 rounded-full">
-          +${h} <button onclick="removeExtraHour('${h}')" class="text-rose-500 font-bold ml-1">×</button>
-        </span>
-      `).join('');
 
       const items = Object.entries(state.agendamentos)
         .filter(([, b]) => b.data === date)
@@ -773,24 +1008,11 @@
     }
 
     window.toggleDayOff = async () => {
-      const current = state.agendaConfig[state.selectedDate] || { folga: false, extras: [] };
+      const current = state.agendaConfig[state.selectedDate] || {};
       await set(ref(db, `agenda_config/${state.selectedDate}`), { ...current, folga: !current.folga });
     };
 
-    window.addExtraHour = async () => {
-      const hour = document.getElementById('extra-hour-input').value;
-      if (!hour) return;
-      const current = state.agendaConfig[state.selectedDate] || { folga: false, extras: [] };
-      const extras = Array.from(new Set([...(current.extras || []), hour])).sort();
-      await set(ref(db, `agenda_config/${state.selectedDate}`), { ...current, extras });
-    };
-
-    window.removeExtraHour = async (hour) => {
-      const current = state.agendaConfig[state.selectedDate] || { folga: false, extras: [] };
-      const extras = (current.extras || []).filter(h => h !== hour);
-      await set(ref(db, `agenda_config/${state.selectedDate}`), { ...current, extras });
-    };
-
+    /* ================= PROCEDIMENTOS ================= */
     function renderServicesPreview() {
       const container = document.getElementById('admin-services-preview');
       const entries = Object.entries(state.procedimentos);
@@ -880,15 +1102,14 @@
       if (confirm('Excluir este procedimento?')) await remove(ref(db, `procedimentos/${id}`));
     };
 
+    /* ================= CATÁLOGO DE UNHAS ================= */
     function renderCatalogPreview() {
       const grid = document.getElementById('admin-catalog-preview');
       const datalist = document.getElementById('existing-categories-list');
 
       const uniqueCats = new Map();
       Object.values(state.catalogoUnhas).forEach(item => {
-        if (item.categoria) {
-          uniqueCats.set(item.categoria.trim().toLowerCase(), item.categoria.trim());
-        }
+        if (item.categoria) uniqueCats.set(item.categoria.trim().toLowerCase(), item.categoria.trim());
       });
       datalist.innerHTML = Array.from(uniqueCats.values()).map(cat => `<option value="${cat}">`).join('');
 
@@ -960,9 +1181,10 @@
       if (confirm('Remover este modelo?')) await remove(ref(db, `catalogo_unhas/${id}`));
     };
 
-    function renderSlidesPreview(nodeName, containerId, collection) {
-      const list = document.getElementById(containerId);
-      list.innerHTML = Object.entries(collection).map(([id, s]) => `
+    /* ================= SLIDES & ESTÚDIO ================= */
+    function renderSlidesPreview() {
+      const list = document.getElementById('admin-slides-preview');
+      list.innerHTML = Object.entries(state.carrossel).map(([id, s]) => `
         <div class="relative rounded-3xl overflow-hidden h-44 border border-brand-100 shadow-2xs">
           <img src="${s.image}" class="w-full h-full object-cover" />
           <div class="absolute inset-0 carousel-gradient"></div>
@@ -972,20 +1194,17 @@
             <p class="text-[11px] text-stone-200 line-clamp-1">${s.subtitle}</p>
           </div>
           <div class="absolute top-3 right-3 flex gap-1.5">
-            <button onclick="openSlideEditor('${id}', '${nodeName}')" class="bg-white/90 text-stone-800 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">Editar</button>
-            <button onclick="removeSlide('${id}', '${nodeName}')" class="bg-rose-500 text-white p-1.5 rounded-full shadow-xs"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            <button onclick="openSlideEditor('${id}')" class="bg-white/90 text-stone-800 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">Editar</button>
+            <button onclick="removeSlide('${id}')" class="bg-rose-500 text-white p-1.5 rounded-full shadow-xs"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
           </div>
         </div>
       `).join('');
       lucide.createIcons();
     }
 
-    window.openSlideEditor = (id = null, nodeName = 'carrossel') => {
-      const collection = nodeName === 'carrossel_principal' ? state.carrosselPrincipal : state.carrossel;
-      const s = id ? collection[id] : null;
+    window.openSlideEditor = (id = null) => {
+      const s = id ? state.carrossel[id] : null;
       document.getElementById('slide-id').value = id || '';
-      document.getElementById('slide-target-node').value = nodeName;
-      document.getElementById('slide-modal-heading').textContent = nodeName === 'carrossel_principal' ? 'Banner Principal / Promoção' : 'Slide de Procedimento';
       document.getElementById('slide-tag').value = s ? s.tag : '';
       document.getElementById('slide-title').value = s ? s.title : '';
       document.getElementById('slide-subtitle').value = s ? s.subtitle : '';
@@ -1002,11 +1221,8 @@
 
       try {
         const id = document.getElementById('slide-id').value;
-        const nodeName = document.getElementById('slide-target-node').value;
-        const collection = nodeName === 'carrossel_principal' ? state.carrosselPrincipal : state.carrossel;
-
         const file = document.getElementById('slide-image-file').files[0];
-        let image = id && collection[id] ? collection[id].image : '';
+        let image = id && state.carrossel[id] ? state.carrossel[id].image : '';
         if (file) image = await compressImageToBase64(file, 950, 0.80);
         if (!image) return alert('Selecione uma imagem do dispositivo.');
 
@@ -1017,8 +1233,8 @@
           image
         };
 
-        if (id) await set(ref(db, `${nodeName}/${id}`), payload);
-        else await push(ref(db, nodeName), payload);
+        if (id) await set(ref(db, `carrossel/${id}`), payload);
+        else await push(ref(db, 'carrossel'), payload);
 
         closeModal('slide-modal');
       } finally {
@@ -1027,8 +1243,8 @@
       }
     };
 
-    window.removeSlide = async (id, nodeName) => {
-      if (confirm('Excluir este slide?')) await remove(ref(db, `${nodeName}/${id}`));
+    window.removeSlide = async (id) => {
+      if (confirm('Excluir este slide?')) await remove(ref(db, `carrossel/${id}`));
     };
 
     window.saveStudioInfo = async (e) => {
@@ -1042,6 +1258,7 @@
       alert('Dados do estúdio atualizados no site!');
     };
 
+    /* ================= ENCAIXE MANUAL ================= */
     window.openManualBookingModal = () => {
       document.getElementById('manual-srv').innerHTML = Object.entries(state.procedimentos).map(([id, p]) =>
         `<option value="${id}">${p.nome} — R$ ${Number(p.preco).toFixed(2).replace('.', ',')}</option>`
