@@ -1247,14 +1247,14 @@
         return;
       }
 
-      const expStart = timeToMinutes(STUDIO_DATA.expediente.inicio || '08:00');
-      const expEnd = timeToMinutes(STUDIO_DATA.expediente.fim || '20:00');
-      const tmaStep = Math.max(15, Number(STUDIO_DATA.expediente.tma || 60));
+     const expStart = timeToMinutes(dayCfg.inicio || STUDIO_DATA.expediente.inicio || '08:00');
+const expEnd = timeToMinutes(dayCfg.fim || STUDIO_DATA.expediente.fim || '18:00');
+const tmaStep = Math.max(15, Number(STUDIO_DATA.expediente.tma || 60));
 
-      let candidateSlots = [];
-      for (let m = expStart; m + duration <= expEnd; m += tmaStep) {
-        candidateSlots.push(minutesToTime(m));
-      }
+let candidateSlots = [];
+for (let m = expStart; m + duration <= expEnd; m += tmaStep) {
+  candidateSlots.push(minutesToTime(m));
+}
 
       if (dayCfg.extras && dayCfg.extras.length) {
         candidateSlots = Array.from(new Set([...candidateSlots, ...dayCfg.extras])).sort();
