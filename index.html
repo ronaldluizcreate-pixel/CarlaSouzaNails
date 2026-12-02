@@ -1525,7 +1525,7 @@
       }
 
       // Todos os agendamentos ativos no dia (pendentes ou confirmados) bloqueiam o horário
-      const dayBookings = STUDIO_DATA.agendamentos.filter(b => b.data === date && b.status !== 'finalizado');
+   const dayBookings = STUDIO_DATA.agendamentos.filter(b => b.data === date);
 
       let availableList = [];
       timeGrid.innerHTML = visibleSlots.map(s => {
