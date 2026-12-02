@@ -1,0 +1,13 @@
+{
+  "name": "Carla Souza Nails",
+  "short_name": "Carla Souza",
+  "description": "Agende seu horário e acompanhe seus atendimentos.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF6F9",
+  "theme_color": "#C93B6B",
+  "icons": [{ "src": "./cs.png", "sizes": "any", "type": "image/png", "purpose": "any" }]
+}
