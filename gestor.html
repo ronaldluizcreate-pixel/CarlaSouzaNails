@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.cdnfonts.com/css/mistrully" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
@@ -23,18 +22,18 @@
           },
           colors: {
             brand: {
-              50: '#FFF5F7',
-              100: '#FFE4EA',
-              200: '#FECDD8',
-              300: '#FDA4B8',
-              400: '#FB7192',
-              500: '#F43F6E',
-              600: '#E11D52',
-              700: '#BE1241',
-              800: '#9F1239',
-              900: '#881337',
+              50: '#FFF4F7',
+              100: '#FFDAE6',
+              200: '#FFB8CE',
+              300: '#FF8FB3',
+              400: '#F76393',
+              500: '#E83E75',
+              600: '#D1265D',
+              700: '#AD1A4A',
+              800: '#8F173E',
+              900: '#781637',
             },
-            nude: { 50: '#FDFBFA', 100: '#F8F2F0' }
+            nude: { 50: '#FFF9FB', 100: '#FCEEF3' }
           }
         }
       }
@@ -45,7 +44,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .carousel-gradient {
-      background: linear-gradient(to top, rgba(18, 8, 12, 0.92) 0%, rgba(18, 8, 12, 0.45) 50%, rgba(18, 8, 12, 0) 100%);
+      background: linear-gradient(to top, rgba(24, 8, 14, 0.92) 0%, rgba(24, 8, 14, 0.45) 50%, rgba(24, 8, 14, 0) 100%);
     }
     #clock-svg {
       touch-action: none;
@@ -53,65 +52,40 @@
     }
   </style>
 </head>
-<body class="bg-nude-50 text-stone-800 antialiased pb-24">
+<body class="bg-brand-50 text-stone-800 antialiased pb-24">
 
-  <!-- TELA DE LOGIN DA GESTORA -->
-  <div id="login-screen" class="fixed inset-0 z-50 bg-brand-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-xl border border-brand-100 text-center">
-      <img src="./cs.png" alt="Logo" class="w-16 h-16 mx-auto object-contain mb-2" />
-      <h1 style="font-family: 'Mistrully', cursive; color: #e11d52;" class="text-4xl">Carla Souza</h1>
-      <p class="text-xs text-stone-500 font-medium mt-1">Painel Administrativo do Estúdio</p>
-
-      <form id="gestor-login-form" class="mt-5 space-y-3 text-left">
-        <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-1">Senha de Acesso</label>
-          <input type="password" id="admin-pass" placeholder="Digite a senha (carla2026)" required
-            class="w-full rounded-xl border border-brand-200 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-500" />
-        </div>
-        <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-semibold text-xs py-3 rounded-2xl shadow-md shadow-brand-500/20 transition-all">
-          Entrar no Painel
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- PAINEL -->
-  <div id="admin-app" class="hidden max-w-3xl mx-auto min-h-screen bg-white shadow-sm">
+  <!-- PAINEL PRINCIPAL (ABERTURA DIRETA SEM SENHA) -->
+  <div id="admin-app" class="max-w-3xl mx-auto min-h-screen bg-white shadow-sm">
     
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-100 px-4 py-3">
+    <header class="sticky top-0 z-40 bg-brand-100/85 backdrop-blur-md border-b border-brand-200 px-4 py-3">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <img src="./cs.png" alt="CS" class="w-9 h-9 object-contain" />
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-500 block">Painel Gestora</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700 block">Painel Gestora</span>
             <h1 class="font-display font-bold text-base text-stone-900 leading-none">Carla Souza Nails</h1>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <a href="./index.html" target="_blank" class="text-xs font-semibold text-brand-600 bg-brand-50 hover:bg-brand-100 px-3 py-1.5 rounded-full flex items-center gap-1">
-            <span>Ver Site</span>
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          </a>
-          <button onclick="logout()" class="p-2 text-stone-400 hover:text-brand-600" title="Sair">
-            <i data-lucide="log-out" class="w-4 h-4"></i>
-          </button>
-        </div>
+        <a href="./index.html" target="_blank" class="text-xs font-semibold text-brand-800 bg-white/90 hover:bg-white px-3.5 py-1.5 rounded-full flex items-center gap-1 shadow-2xs">
+          <span>Ver Site</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
       </div>
 
-      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar mt-3 pt-2.5 border-t border-brand-50">
-        <button onclick="switchAdminTab('atendimentos')" id="tab-atendimentos" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-500 text-white shrink-0">
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar mt-3 pt-2.5 border-t border-brand-200/70">
+        <button onclick="switchAdminTab('atendimentos')" id="tab-atendimentos" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white shrink-0">
           Atendimentos & Caixa
         </button>
-        <button onclick="switchAdminTab('calendario')" id="tab-calendario" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 text-brand-700 shrink-0">
+        <button onclick="switchAdminTab('calendario')" id="tab-calendario" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/80 text-brand-800 shrink-0">
           Calendário & TMA
         </button>
-        <button onclick="switchAdminTab('procedimentos')" id="tab-procedimentos" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 text-brand-700 shrink-0">
+        <button onclick="switchAdminTab('procedimentos')" id="tab-procedimentos" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/80 text-brand-800 shrink-0">
           Procedimentos
         </button>
-        <button onclick="switchAdminTab('catalogo')" id="tab-catalogo" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 text-brand-700 shrink-0">
+        <button onclick="switchAdminTab('catalogo')" id="tab-catalogo" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/80 text-brand-800 shrink-0">
           Catálogo de Unhas
         </button>
-        <button onclick="switchAdminTab('vitrine')" id="tab-vitrine" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 text-brand-700 shrink-0">
+        <button onclick="switchAdminTab('vitrine')" id="tab-vitrine" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/80 text-brand-800 shrink-0">
           Slides & Estúdio
         </button>
       </nav>
@@ -119,7 +93,7 @@
 
     <!-- ABA 1: ATENDIMENTOS & CAIXA -->
     <main id="sec-atendimentos" class="p-4 space-y-5">
-      <div class="bg-gradient-to-br from-brand-600 via-brand-500 to-rose-500 rounded-3xl p-5 text-white shadow-lg shadow-brand-500/20">
+      <div class="bg-gradient-to-br from-brand-600 via-brand-500 to-brand-400 rounded-3xl p-5 text-white shadow-lg shadow-brand-500/20">
         <div class="flex items-center justify-between mb-3">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-brand-100 block">Faturamento do Mês</span>
@@ -138,12 +112,12 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/15">
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/20">
           <div>
             <span class="text-[11px] text-brand-100 block">Confirmado / Realizado</span>
             <strong id="rev-confirmed" class="font-display font-bold text-2xl tracking-tight">R$ 0,00</strong>
           </div>
-          <div class="border-l border-white/15 pl-3">
+          <div class="border-l border-white/20 pl-3">
             <span class="text-[11px] text-brand-100 block">Previsto (Pendentes)</span>
             <strong id="rev-pending" class="font-display font-bold text-xl text-brand-50">R$ 0,00</strong>
           </div>
@@ -156,7 +130,7 @@
             <h2 class="font-display font-bold text-lg text-stone-900">Atendimentos em Aberto</h2>
             <p class="text-xs text-stone-500">Todos os horários futuros aguardando atendimento</p>
           </div>
-          <button onclick="openManualBookingModal()" class="bg-brand-500 hover:bg-brand-600 text-white text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1 shadow-xs">
+          <button onclick="openManualBookingModal()" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1 shadow-xs">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i> Novo Encaixe
           </button>
         </div>
@@ -167,13 +141,13 @@
 
     <!-- ABA 2: CALENDÁRIO & TMA -->
     <section id="sec-calendario" class="hidden p-4 space-y-5">
-      <div class="bg-brand-50/70 border border-brand-100 rounded-3xl p-4 space-y-3">
+      <div class="bg-brand-100/50 border border-brand-200 rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Expediente Padrão Diário</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700">Expediente Padrão Diário</span>
             <h2 class="font-display font-bold text-base text-stone-900">Horário Fixo & TMA</h2>
           </div>
-          <span id="slots-preview-count" class="text-[11px] font-bold bg-white text-brand-600 px-2.5 py-1 rounded-full border border-brand-200">
+          <span id="slots-preview-count" class="text-[11px] font-bold bg-white text-brand-700 px-2.5 py-1 rounded-full border border-brand-200">
             10 horários/dia
           </span>
         </div>
@@ -199,17 +173,17 @@
       </div>
 
       <!-- CALENDÁRIO INTERATIVO -->
-      <div class="bg-white border border-brand-100 rounded-3xl p-4 shadow-2xs">
+      <div class="bg-white border border-brand-200 rounded-3xl p-4 shadow-2xs">
         <div class="flex items-center justify-between mb-1">
-          <button onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+          <button onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center">
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
           </button>
           <h3 id="calendar-month-title" class="font-display font-bold text-base text-stone-900 capitalize">Dezembro 2026</h3>
-          <button onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+          <button onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center">
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
         </div>
-        <p class="text-[11px] text-stone-400 text-center mb-3">Toque em um dia para abrir o relógio de jornada</p>
+        <p class="text-[11px] text-stone-400 text-center mb-3">Toque em um dia para ajustar a jornada no relógio</p>
 
         <div class="grid grid-cols-7 text-center text-[10px] font-bold text-stone-400 uppercase mb-1.5">
           <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
@@ -219,15 +193,15 @@
       </div>
 
       <!-- DETALHE DO DIA SELECIONADO -->
-      <div class="bg-nude-50 border border-brand-100 rounded-3xl p-4 space-y-3">
+      <div class="bg-brand-50 border border-brand-200 rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div>
-            <span class="text-[10px] font-bold uppercase text-brand-500">Dia Selecionado</span>
+            <span class="text-[10px] font-bold uppercase text-brand-700">Dia Selecionado</span>
             <h4 id="selected-day-title" class="font-display font-bold text-base text-stone-900">Hoje</h4>
             <p id="selected-day-shift-summary" class="text-xs font-semibold text-brand-700 mt-0.5">Jornada: 08:00 às 18:00</p>
           </div>
           <div class="flex items-center gap-1.5">
-            <button onclick="openShiftClockModal()" class="bg-brand-500 hover:bg-brand-600 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 shadow-2xs">
+            <button onclick="openShiftClockModal()" class="bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 shadow-2xs">
               <i data-lucide="clock" class="w-3.5 h-3.5"></i>
               <span>Ajustar Jornada</span>
             </button>
@@ -237,7 +211,7 @@
           </div>
         </div>
 
-        <div id="calendar-day-bookings" class="space-y-2 pt-2 border-t border-brand-100"></div>
+        <div id="calendar-day-bookings" class="space-y-2 pt-2 border-t border-brand-200/70"></div>
       </div>
     </section>
 
@@ -245,10 +219,10 @@
     <section id="sec-procedimentos" class="hidden p-4 space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold uppercase text-brand-500">Prévia Real do Site</span>
+          <span class="text-[10px] font-bold uppercase text-brand-700">Prévia Real do Site</span>
           <h2 class="font-display font-bold text-lg text-stone-900">Procedimentos</h2>
         </div>
-        <button onclick="openServiceEditor()" class="bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1 shadow-xs">
+        <button onclick="openServiceEditor()" class="bg-brand-600 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1 shadow-xs">
           <i data-lucide="plus" class="w-4 h-4"></i> Novo Procedimento
         </button>
       </div>
@@ -260,10 +234,10 @@
     <section id="sec-catalogo" class="hidden p-4 space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold uppercase text-brand-500">Prévia Real do Site</span>
+          <span class="text-[10px] font-bold uppercase text-brand-700">Prévia Real do Site</span>
           <h2 class="font-display font-bold text-lg text-stone-900">Catálogo de Inspirações</h2>
         </div>
-        <button onclick="openIdeaEditor()" class="bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1 shadow-xs">
+        <button onclick="openIdeaEditor()" class="bg-brand-600 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1 shadow-xs">
           <i data-lucide="plus" class="w-4 h-4"></i> Novo Modelo
         </button>
       </div>
@@ -276,17 +250,17 @@
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <span class="text-[10px] font-bold uppercase text-brand-500">Carrossel da Página Inicial</span>
+            <span class="text-[10px] font-bold uppercase text-brand-700">Carrossel da Página Inicial</span>
             <h2 class="font-display font-bold text-lg text-stone-900">Slides de Procedimentos</h2>
           </div>
-          <button onclick="openSlideEditor(null)" class="bg-brand-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1 shadow-xs">
+          <button onclick="openSlideEditor(null)" class="bg-brand-600 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1 shadow-xs">
             <i data-lucide="plus" class="w-4 h-4"></i> Novo Slide
           </button>
         </div>
         <div id="admin-slides-preview" class="space-y-3"></div>
       </div>
 
-      <form onsubmit="saveStudioInfo(event)" class="bg-brand-50/50 border border-brand-100 rounded-3xl p-4 space-y-3">
+      <form onsubmit="saveStudioInfo(event)" class="bg-brand-100/40 border border-brand-200 rounded-3xl p-4 space-y-3">
         <h2 class="font-display font-bold text-base text-stone-900">Sobre o Estúdio & Localização</h2>
         <input type="text" id="studio-bio-title" placeholder="Subtítulo" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
         <textarea id="studio-bio-text" rows="3" placeholder="Texto de apresentação da Carla Souza..." class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs"></textarea>
@@ -300,68 +274,77 @@
 
   </div>
 
-  <!-- ================= MODAL DO RELÓGIO ANALÓGICO CIRCULAR DE JORNADA (24H) ================= -->
+  <!-- ================= MODAL DO RELÓGIO ANALÓGICO TRADICIONAL (1 A 12) ================= -->
   <div id="shift-clock-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between pb-2.5 border-b border-brand-100">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-500">Ajuste de Expediente</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Ajuste de Expediente</span>
           <h3 class="font-display font-bold text-base text-stone-900" id="clock-modal-date-title">Jornada do Dia</h3>
         </div>
-        <button onclick="closeModal('shift-clock-modal')" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+        <button onclick="closeModal('shift-clock-modal')" class="w-8 h-8 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <!-- Visor Digital Sincronizado com o Arraste -->
+      <!-- Visores Digitais com Toggle Manhã/Tarde-Noite -->
       <div class="grid grid-cols-2 gap-2.5">
-        <div class="bg-brand-50 border border-brand-200 rounded-2xl p-2.5 text-center">
-          <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase text-brand-600">
+        <div class="bg-brand-100/60 border border-brand-200 rounded-2xl p-2.5 text-center">
+          <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase text-brand-700">
             <span class="w-2.5 h-2.5 rounded-full bg-brand-500 inline-block"></span> Entrada
           </span>
           <strong id="clock-start-display" class="font-display font-bold text-xl text-stone-900 block mt-0.5">08:00</strong>
+          <button type="button" onclick="toggleAmPm('start')" id="btn-start-period" class="mt-1 text-[10px] font-bold bg-white text-brand-700 px-2.5 py-0.5 rounded-full border border-brand-200">
+            Manhã (AM)
+          </button>
         </div>
+
         <div class="bg-rose-50 border border-rose-200 rounded-2xl p-2.5 text-center">
-          <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase text-rose-800">
+          <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase text-rose-900">
             <span class="w-2.5 h-2.5 rounded-full bg-rose-900 inline-block"></span> Saída
           </span>
           <strong id="clock-end-display" class="font-display font-bold text-xl text-stone-900 block mt-0.5">18:00</strong>
+          <button type="button" onclick="toggleAmPm('end')" id="btn-end-period" class="mt-1 text-[10px] font-bold bg-white text-rose-900 px-2.5 py-0.5 rounded-full border border-rose-200">
+            Tarde/Noite (PM)
+          </button>
         </div>
       </div>
 
-      <!-- Relógio Analógico 24h Sem Ponteiros com Arco Arrastável -->
+      <!-- Relógio Analógico Clássico (12 em cima, 3 direita, 6 baixo, 9 esquerda) -->
       <div class="flex flex-col items-center justify-center">
         <svg id="clock-svg" viewBox="0 0 300 300" class="w-64 h-64 sm:w-72 sm:h-72">
-          <!-- Fundo do mostrador -->
-          <circle cx="150" cy="150" r="112" fill="#FDFBFA" stroke="#FFE4EA" stroke-width="18" />
-          <!-- Arco da jornada entre Entrada e Saída -->
-          <path id="clock-arc-path" d="" fill="none" stroke="#F43F6E" stroke-width="18" stroke-linecap="round" opacity="0.85" />
-          <!-- Números 0 a 23 ao redor -->
+          <!-- Aro externo -->
+          <circle cx="150" cy="150" r="112" fill="#FFF9FB" stroke="#FFDAE6" stroke-width="18" />
+          <!-- Linha curva (arco) conectando Entrada e Saída pela circunferência -->
+          <path id="clock-arc-path" d="" fill="none" stroke="#E83E75" stroke-width="18" stroke-linecap="round" opacity="0.88" />
+          <!-- Números 1 a 12 -->
           <g id="clock-numbers-group"></g>
-          <!-- Informação central (sem ponteiros) -->
+          <!-- Centro informativo (sem ponteiros) -->
           <text x="150" y="144" text-anchor="middle" class="fill-stone-800 font-display font-bold text-sm" id="clock-center-hours">10h de trabalho</text>
           <text x="150" y="163" text-anchor="middle" class="fill-brand-600 font-sans font-semibold text-[11px]" id="clock-center-slots">10 horários livres</text>
 
           <!-- Ponto Arrastável: ENTRADA -->
           <g id="handle-start" class="cursor-grab active:cursor-grabbing">
-            <circle cx="150" cy="38" r="15" fill="#F43F6E" stroke="#FFFFFF" stroke-width="3" />
+            <circle cx="150" cy="38" r="15" fill="#E83E75" stroke="#FFFFFF" stroke-width="3" />
             <text x="150" y="42" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">IN</text>
           </g>
 
           <!-- Ponto Arrastável: SAÍDA -->
           <g id="handle-end" class="cursor-grab active:cursor-grabbing">
-            <circle cx="150" cy="262" r="15" fill="#881337" stroke="#FFFFFF" stroke-width="3" />
+            <circle cx="150" cy="262" r="15" fill="#781637" stroke="#FFFFFF" stroke-width="3" />
             <text x="150" y="266" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">OUT</text>
           </g>
         </svg>
-        <p class="text-[11px] text-stone-400 text-center">Arraste os botões <strong class="text-brand-600">IN</strong> (entrada) e <strong class="text-rose-900">OUT</strong> (saída) no círculo</p>
+        <p class="text-[11px] text-stone-400 text-center">
+          Arraste <strong class="text-brand-600">IN</strong> e <strong class="text-brand-900">OUT</strong> no relógio (passar pelo 12 alterna Manhã/Noite)
+        </p>
       </div>
 
       <div class="flex gap-2 pt-1">
         <button type="button" onclick="resetDayShiftToDefault()" class="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-xs py-3 rounded-2xl">
           Usar Padrão
         </button>
-        <button type="button" onclick="saveDayShiftFromClock()" class="flex-[2] bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs py-3 rounded-2xl shadow-md shadow-brand-500/20">
+        <button type="button" onclick="saveDayShiftFromClock()" class="flex-[2] bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs py-3 rounded-2xl shadow-md shadow-brand-500/20">
           Salvar Horários do Dia
         </button>
       </div>
@@ -373,7 +356,7 @@
     <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-xl my-8">
       <div class="flex items-center justify-between pb-3 border-b border-brand-100">
         <h3 class="font-display font-bold text-base text-stone-900">Editar Procedimento</h3>
-        <button onclick="closeModal('service-modal')" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+        <button onclick="closeModal('service-modal')" class="w-8 h-8 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -387,12 +370,12 @@
         <input type="text" id="srv-resumo" placeholder="Resumo curto" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
         <textarea id="srv-explicacao" rows="3" placeholder="Explicação completa..." required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></textarea>
         <textarea id="srv-curiosidades" rows="2" placeholder="Curiosidades (1 por linha)" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></textarea>
-        <label class="flex items-center justify-center gap-2 border-2 border-dashed border-brand-200 bg-brand-50/40 rounded-2xl p-3 cursor-pointer hover:bg-brand-50">
-          <i data-lucide="image-plus" class="w-4 h-4 text-brand-500"></i>
-          <span id="srv-file-label" class="text-xs font-semibold text-brand-700">Escolher imagem da galeria</span>
+        <label class="flex items-center justify-center gap-2 border-2 border-dashed border-brand-200 bg-brand-50/40 rounded-2xl p-3 cursor-pointer hover:bg-brand-100/40">
+          <i data-lucide="image-plus" class="w-4 h-4 text-brand-600"></i>
+          <span id="srv-file-label" class="text-xs font-semibold text-brand-800">Escolher imagem da galeria</span>
           <input type="file" id="srv-capa-file" accept="image/*" class="hidden" onchange="updateFileLabel(this, 'srv-file-label')" />
         </label>
-        <button type="submit" id="btn-save-srv" class="w-full bg-brand-500 text-white font-semibold text-xs py-3 rounded-2xl">
+        <button type="submit" id="btn-save-srv" class="w-full bg-brand-600 text-white font-semibold text-xs py-3 rounded-2xl">
           Salvar Alterações
         </button>
       </form>
@@ -404,7 +387,7 @@
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl">
       <div class="flex items-center justify-between pb-3 border-b border-brand-100">
         <h3 class="font-display font-bold text-base text-stone-900">Modelo de Unha</h3>
-        <button onclick="closeModal('idea-modal')" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+        <button onclick="closeModal('idea-modal')" class="w-8 h-8 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -423,12 +406,12 @@
           <label class="block text-[11px] font-semibold text-stone-600 mb-1">Procedimento recomendado</label>
           <select id="idea-service-link" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></select>
         </div>
-        <label class="flex items-center justify-center gap-2 border-2 border-dashed border-brand-200 bg-brand-50/40 rounded-2xl p-3 cursor-pointer hover:bg-brand-50">
-          <i data-lucide="image-plus" class="w-4 h-4 text-brand-500"></i>
-          <span id="idea-file-label" class="text-xs font-semibold text-brand-700">Selecionar foto do dispositivo</span>
+        <label class="flex items-center justify-center gap-2 border-2 border-dashed border-brand-200 bg-brand-50/40 rounded-2xl p-3 cursor-pointer hover:bg-brand-100/40">
+          <i data-lucide="image-plus" class="w-4 h-4 text-brand-600"></i>
+          <span id="idea-file-label" class="text-xs font-semibold text-brand-800">Selecionar foto do dispositivo</span>
           <input type="file" id="idea-image-file" accept="image/*" class="hidden" onchange="updateFileLabel(this, 'idea-file-label')" />
         </label>
-        <button type="submit" id="btn-save-idea" class="w-full bg-brand-500 text-white font-semibold text-xs py-3 rounded-2xl">
+        <button type="submit" id="btn-save-idea" class="w-full bg-brand-600 text-white font-semibold text-xs py-3 rounded-2xl">
           Salvar Modelo
         </button>
       </form>
@@ -440,7 +423,7 @@
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl">
       <div class="flex items-center justify-between pb-3 border-b border-brand-100">
         <h3 class="font-display font-bold text-base text-stone-900">Slide de Procedimento</h3>
-        <button onclick="closeModal('slide-modal')" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+        <button onclick="closeModal('slide-modal')" class="w-8 h-8 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -449,12 +432,12 @@
         <input type="text" id="slide-tag" placeholder="Etiqueta (ex: Mais Pedido)" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
         <input type="text" id="slide-title" placeholder="Título principal" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
         <input type="text" id="slide-subtitle" placeholder="Legenda explicativa curta" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
-        <label class="flex items-center justify-center gap-2 border-2 border-dashed border-brand-200 bg-brand-50/40 rounded-2xl p-3 cursor-pointer hover:bg-brand-50">
-          <i data-lucide="image-plus" class="w-4 h-4 text-brand-500"></i>
-          <span id="slide-file-label" class="text-xs font-semibold text-brand-700">Selecionar foto do dispositivo</span>
+        <label class="flex items-center justify-center gap-2 border-2 border-dashed border-brand-200 bg-brand-50/40 rounded-2xl p-3 cursor-pointer hover:bg-brand-100/40">
+          <i data-lucide="image-plus" class="w-4 h-4 text-brand-600"></i>
+          <span id="slide-file-label" class="text-xs font-semibold text-brand-800">Selecionar foto do dispositivo</span>
           <input type="file" id="slide-image-file" accept="image/*" class="hidden" onchange="updateFileLabel(this, 'slide-file-label')" />
         </label>
-        <button type="submit" id="btn-save-slide" class="w-full bg-brand-500 text-white font-semibold text-xs py-3 rounded-2xl">
+        <button type="submit" id="btn-save-slide" class="w-full bg-brand-600 text-white font-semibold text-xs py-3 rounded-2xl">
           Salvar Slide
         </button>
       </form>
@@ -466,7 +449,7 @@
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-xl">
       <div class="flex items-center justify-between pb-3 border-b border-brand-100">
         <h3 class="font-display font-bold text-base text-stone-900">Novo Agendamento Manual</h3>
-        <button onclick="closeModal('manual-booking-modal')" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+        <button onclick="closeModal('manual-booking-modal')" class="w-8 h-8 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -478,7 +461,7 @@
         </div>
         <input type="text" id="manual-client" placeholder="Nome da cliente" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
         <input type="tel" id="manual-phone" placeholder="WhatsApp (ex: 84999999999)" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
-        <button type="submit" class="w-full bg-brand-500 text-white font-semibold text-xs py-3 rounded-2xl">
+        <button type="submit" class="w-full bg-brand-600 text-white font-semibold text-xs py-3 rounded-2xl">
           Confirmar Agendamento
         </button>
       </form>
@@ -553,29 +536,7 @@
 
     window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
 
-    const loginForm = document.getElementById('gestor-login-form');
-    if (loginForm) {
-      loginForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const pass = document.getElementById('admin-pass').value.trim();
-        if (pass === 'carla2026') {
-          sessionStorage.setItem('carla_gestor_session', 'ok');
-          initAdmin();
-        } else {
-          alert('Senha incorreta.');
-        }
-      });
-    }
-
-    window.logout = () => {
-      sessionStorage.removeItem('carla_gestor_session');
-      location.reload();
-    };
-
     function initAdmin() {
-      document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('admin-app').classList.remove('hidden');
-
       initClockDial();
 
       onValue(ref(db, 'procedimentos'), (snap) => {
@@ -629,21 +590,17 @@
       lucide.createIcons();
     }
 
-    if (sessionStorage.getItem('carla_gestor_session') === 'ok') {
-      initAdmin();
-    }
-
     window.switchAdminTab = (tab) => {
       ['atendimentos', 'calendario', 'procedimentos', 'catalogo', 'vitrine'].forEach(t => {
         document.getElementById(`sec-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`tab-${t}`);
         btn.className = t === tab
-          ? 'admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-500 text-white shrink-0'
-          : 'admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-50 text-brand-700 shrink-0';
+          ? 'admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white shrink-0'
+          : 'admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/80 text-brand-800 shrink-0';
       });
     };
 
-    /* ================= RELÓGIO ANALÓGICO CIRCULAR DE JORNADA (24H) ================= */
+    /* ================= RELÓGIO ANALÓGICO CLÁSSICO (1 A 12) ================= */
     function toMins(t) {
       const [h, m] = t.split(':').map(Number);
       return h * 60 + m;
@@ -668,16 +625,17 @@
       const group = document.getElementById('clock-numbers-group');
       if (!group || group.children.length > 0) return;
 
+      // Posiciona os números de 1 a 12 igual a um relógio real (12 no topo, 3 direita, 6 baixo, 9 esquerda)
       let html = '';
-      for (let h = 0; h < 24; h++) {
-        const angle = (h / 24) * 360;
-        const pos = polarToCartesian(150, 150, 88, angle);
-        const isMajor = h % 3 === 0;
+      for (let h = 1; h <= 12; h++) {
+        const angle = (h % 12) * 30;
+        const pos = polarToCartesian(150, 150, 86, angle);
+        const isCardinal = h % 3 === 0;
         html += `
-          <text x="${pos.x.toFixed(1)}" y="${(pos.y + 3.5).toFixed(1)}" text-anchor="middle"
-            font-size="${isMajor ? '10' : '8'}" font-weight="${isMajor ? '700' : '500'}"
-            fill="${isMajor ? '#44403c' : '#a8a29e'}">
-            ${String(h).padStart(2, '0')}
+          <text x="${pos.x.toFixed(1)}" y="${(pos.y + 4).toFixed(1)}" text-anchor="middle"
+            font-size="${isCardinal ? '13' : '11'}" font-weight="${isCardinal ? '700' : '600'}"
+            fill="${isCardinal ? '#1c1917' : '#78716c'}">
+            ${h}
           </text>
         `;
       }
@@ -693,17 +651,31 @@
         let angle = Math.atan2(y, x) * (180 / Math.PI) + 90;
         if (angle < 0) angle += 360;
 
-        // Converte ângulo (0..360) em minutos (0..1440) arredondando de 30 em 30 min
-        let mins = Math.round(((angle / 360) * 1440) / 30) * 30;
-        if (mins >= 1440) mins = 1410; // 23:30 máximo
+        // Converte o ângulo (0..360) para minutos dentro do ciclo de 12h (0..720) arredondado de 30 em 30 min
+        let minsIn12h = Math.round(((angle / 360) * 720) / 30) * 30;
+        if (minsIn12h >= 720) minsIn12h = 0;
+
+        const currentTotal = dragging === 'start' ? state.clockStartMins : state.clockEndMins;
+        const prevIn12h = currentTotal % 720;
+        let isPM = currentTotal >= 720;
+
+        // Se o usuário cruzou o topo (12) durante o arraste, alterna automaticamente entre AM (manhã) e PM (tarde/noite)
+        if (prevIn12h >= 540 && minsIn12h <= 180) {
+          isPM = !isPM;
+        } else if (prevIn12h <= 180 && minsIn12h >= 540) {
+          isPM = !isPM;
+        }
+
+        let newMins = (isPM ? 720 : 0) + minsIn12h;
+        if (newMins > 23 * 60 + 30) newMins = 23 * 60 + 30;
 
         if (dragging === 'start') {
-          if (mins < state.clockEndMins - 30) {
-            state.clockStartMins = mins;
+          if (newMins < state.clockEndMins - 30) {
+            state.clockStartMins = newMins;
           }
         } else if (dragging === 'end') {
-          if (mins > state.clockStartMins + 30) {
-            state.clockEndMins = mins;
+          if (newMins > state.clockStartMins + 30) {
+            state.clockEndMins = newMins;
           }
         }
         renderClockDial();
@@ -729,14 +701,29 @@
       });
     }
 
+    window.toggleAmPm = (which) => {
+      if (which === 'start') {
+        const toggled = state.clockStartMins >= 720 ? state.clockStartMins - 720 : state.clockStartMins + 720;
+        if (toggled < state.clockEndMins - 30) state.clockStartMins = toggled;
+      } else {
+        const toggled = state.clockEndMins >= 720 ? state.clockEndMins - 720 : state.clockEndMins + 720;
+        if (toggled > state.clockStartMins + 30 && toggled <= 23 * 60 + 30) state.clockEndMins = toggled;
+      }
+      renderClockDial();
+    };
+
     function renderClockDial() {
-      const startAngle = (state.clockStartMins / 1440) * 360;
-      const endAngle = (state.clockEndMins / 1440) * 360;
+      // Mapeia o horário 24h no mostrador tradicional de 12h
+      const startAngle = ((state.clockStartMins % 720) / 720) * 360;
+      const endAngle = ((state.clockEndMins % 720) / 720) * 360;
 
       const pStart = polarToCartesian(150, 150, 112, startAngle);
       const pEnd = polarToCartesian(150, 150, 112, endAngle);
 
-      const largeArcFlag = (endAngle - startAngle) > 180 ? 1 : 0;
+      let sweepAngle = (endAngle - startAngle + 360) % 360;
+      if (sweepAngle === 0) sweepAngle = 359.9;
+      const largeArcFlag = sweepAngle > 180 ? 1 : 0;
+
       const d = `M ${pStart.x.toFixed(1)} ${pStart.y.toFixed(1)} A 112 112 0 ${largeArcFlag} 1 ${pEnd.x.toFixed(1)} ${pEnd.y.toFixed(1)}`;
       document.getElementById('clock-arc-path').setAttribute('d', d);
 
@@ -754,6 +741,9 @@
 
       document.getElementById('clock-start-display').textContent = fromMins(state.clockStartMins);
       document.getElementById('clock-end-display').textContent = fromMins(state.clockEndMins);
+
+      document.getElementById('btn-start-period').textContent = state.clockStartMins >= 720 ? 'Tarde/Noite (PM)' : 'Manhã (AM)';
+      document.getElementById('btn-end-period').textContent = state.clockEndMins >= 720 ? 'Tarde/Noite (PM)' : 'Manhã (AM)';
 
       const totalMins = state.clockEndMins - state.clockStartMins;
       const hoursLabel = (totalMins / 60).toFixed(1).replace('.0', '');
@@ -835,7 +825,7 @@
         .sort((a, b) => `${a[1].data}T${a[1].horario}`.localeCompare(`${b[1].data}T${b[1].horario}`));
 
       if (!openItems.length) {
-        list.innerHTML = `<p class="text-xs text-stone-400 text-center py-8 bg-nude-50 rounded-3xl border border-brand-100">Nenhum atendimento em aberto no momento.</p>`;
+        list.innerHTML = `<p class="text-xs text-stone-400 text-center py-8 bg-brand-50 rounded-3xl border border-brand-200">Nenhum atendimento em aberto no momento.</p>`;
         return;
       }
 
@@ -849,11 +839,11 @@
         const waMsg = encodeURIComponent(`Olá ${b.cliente}! Aqui é do estúdio Carla Souza Nails. Confirmando seu horário de ${b.servicoNome} no dia ${dataBR} às ${b.horario}.`);
 
         return `
-          <div class="bg-white border ${isConfirmed ? 'border-emerald-200 bg-emerald-50/20' : 'border-brand-100'} rounded-3xl p-4 shadow-2xs space-y-3">
+          <div class="bg-white border ${isConfirmed ? 'border-emerald-200 bg-emerald-50/20' : 'border-brand-200'} rounded-3xl p-4 shadow-2xs space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="bg-brand-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">${dataBR} • ${b.horario}</span>
+                  <span class="bg-brand-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">${dataBR} • ${b.horario}</span>
                   <span class="text-[11px] font-bold ${isConfirmed ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'} px-2 py-0.5 rounded-full">
                     ${isConfirmed ? 'Confirmado' : 'Aguardando'}
                   </span>
@@ -861,15 +851,15 @@
                 <h3 class="font-display font-bold text-base text-stone-900 mt-1.5">${b.cliente}</h3>
                 <p class="text-xs text-stone-600">${b.servicoNome} • <strong class="text-brand-600">R$ ${valor.toFixed(2).replace('.', ',')}</strong></p>
                 ${b.inspiracao ? `
-                  <div class="inline-flex items-center gap-1.5 mt-1.5 bg-brand-50 border border-brand-100 px-2.5 py-1 rounded-xl">
+                  <div class="inline-flex items-center gap-1.5 mt-1.5 bg-brand-100/70 border border-brand-200 px-2.5 py-1 rounded-xl">
                     ${b.inspiracaoImagem ? `<img src="${b.inspiracaoImagem}" class="w-5 h-5 rounded object-cover" />` : ''}
-                    <span class="text-[11px] font-medium text-brand-800">Inspiração: <strong>${b.inspiracao}</strong></span>
+                    <span class="text-[11px] font-medium text-brand-900">Inspiração: <strong>${b.inspiracao}</strong></span>
                   </div>
                 ` : ''}
               </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brand-100/70">
+            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brand-100">
               <button onclick="confirmBooking('${id}')" ${isConfirmed ? 'disabled' : ''} class="py-2 px-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition-all ${isConfirmed ? 'bg-emerald-100 text-emerald-700 opacity-70' : 'bg-emerald-500 hover:bg-emerald-600 text-white'}">
                 <i data-lucide="check" class="w-3.5 h-3.5"></i>
                 <span>${isConfirmed ? 'Confirmado' : 'Confirmar'}</span>
@@ -948,13 +938,13 @@
 
         cells += `
           <button onclick="selectCalendarDay('${dateStr}')" class="h-11 rounded-2xl flex flex-col items-center justify-center relative text-xs font-bold transition-all ${
-            isSelected ? 'bg-brand-500 text-white shadow-sm' :
+            isSelected ? 'bg-brand-600 text-white shadow-sm' :
             cfg.folga ? 'bg-rose-100 text-rose-600' :
-            hasCustomShift ? 'bg-amber-50 border border-amber-300 text-amber-900' :
-            'bg-brand-50/50 text-stone-700 hover:bg-brand-100'
+            hasCustomShift ? 'bg-brand-100 border border-brand-300 text-brand-900' :
+            'bg-brand-50 text-stone-700 hover:bg-brand-100'
           }">
             <span>${d}</span>
-            ${count > 0 ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-brand-500'} mt-0.5"></span>` : ''}
+            ${count > 0 ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-brand-600'} mt-0.5"></span>` : ''}
           </button>
         `;
       }
@@ -993,7 +983,7 @@
 
       document.getElementById('calendar-day-bookings').innerHTML = items.length
         ? items.map(([id, b]) => `
-            <div class="bg-white border border-brand-100 rounded-2xl p-3 flex items-center justify-between">
+            <div class="bg-white border border-brand-200 rounded-2xl p-3 flex items-center justify-between">
               <div>
                 <span class="text-xs font-bold text-brand-600">${b.horario}</span>
                 <span class="text-xs font-bold text-stone-800 ml-1.5">${b.cliente}</span>
@@ -1021,18 +1011,18 @@
         entries.map(([id, p]) => `<option value="${id}">${p.nome}</option>`).join('');
 
       container.innerHTML = entries.map(([id, p]) => `
-        <div class="bg-white border border-brand-100 rounded-3xl p-3.5 shadow-2xs flex gap-3.5 items-center">
+        <div class="bg-white border border-brand-200 rounded-3xl p-3.5 shadow-2xs flex gap-3.5 items-center">
           <img src="${p.capa}" class="w-24 h-24 rounded-2xl object-cover shrink-0" />
           <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 text-[11px] font-semibold text-brand-600">
-              <span class="bg-brand-50 px-2 py-0.5 rounded-full">${p.duracaoTexto || p.duracaoMin + ' min'}</span>
+            <div class="flex items-center gap-2 text-[11px] font-semibold text-brand-700">
+              <span class="bg-brand-100 px-2 py-0.5 rounded-full">${p.duracaoTexto || p.duracaoMin + ' min'}</span>
               <span>•</span>
               <span class="text-stone-800 font-bold">R$ ${Number(p.preco).toFixed(2).replace('.', ',')}</span>
             </div>
             <h3 class="font-display font-bold text-base text-stone-900 truncate mt-1">${p.nome}</h3>
             <p class="text-xs text-stone-500 line-clamp-2 mt-0.5">${p.resumo}</p>
             <div class="flex items-center gap-2 mt-2">
-              <button onclick="openServiceEditor('${id}')" class="bg-brand-500 text-white text-[11px] font-semibold px-3 py-1 rounded-full flex items-center gap-1">
+              <button onclick="openServiceEditor('${id}')" class="bg-brand-600 text-white text-[11px] font-semibold px-3 py-1 rounded-full flex items-center gap-1">
                 <i data-lucide="pencil" class="w-3 h-3"></i> Editar no Site
               </button>
               <button onclick="deleteService('${id}')" class="text-[11px] text-rose-500 font-semibold px-2 py-1">Excluir</button>
@@ -1114,17 +1104,17 @@
       datalist.innerHTML = Array.from(uniqueCats.values()).map(cat => `<option value="${cat}">`).join('');
 
       grid.innerHTML = Object.entries(state.catalogoUnhas).map(([id, item]) => `
-        <div class="rounded-2xl overflow-hidden bg-white border border-brand-100 shadow-2xs flex flex-col">
+        <div class="rounded-2xl overflow-hidden bg-white border border-brand-200 shadow-2xs flex flex-col">
           <div class="aspect-[4/5] w-full overflow-hidden relative">
             <img src="${item.imagem}" class="w-full h-full object-cover" />
           </div>
           <div class="p-2.5 flex-1 flex flex-col justify-between">
             <div>
-              <span class="text-[10px] font-semibold text-brand-500 uppercase">${item.categoria}</span>
+              <span class="text-[10px] font-semibold text-brand-600 uppercase">${item.categoria}</span>
               <h3 class="text-xs font-bold text-stone-800 truncate">${item.titulo}</h3>
             </div>
-            <div class="flex items-center gap-1.5 mt-2 pt-2 border-t border-brand-50">
-              <button onclick="openIdeaEditor('${id}')" class="flex-1 bg-brand-50 text-brand-700 text-[11px] font-semibold py-1 rounded-lg">Editar</button>
+            <div class="flex items-center gap-1.5 mt-2 pt-2 border-t border-brand-100">
+              <button onclick="openIdeaEditor('${id}')" class="flex-1 bg-brand-100 text-brand-800 text-[11px] font-semibold py-1 rounded-lg">Editar</button>
               <button onclick="removeNailIdea('${id}')" class="text-rose-500 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
             </div>
           </div>
@@ -1185,7 +1175,7 @@
     function renderSlidesPreview() {
       const list = document.getElementById('admin-slides-preview');
       list.innerHTML = Object.entries(state.carrossel).map(([id, s]) => `
-        <div class="relative rounded-3xl overflow-hidden h-44 border border-brand-100 shadow-2xs">
+        <div class="relative rounded-3xl overflow-hidden h-44 border border-brand-200 shadow-2xs">
           <img src="${s.image}" class="w-full h-full object-cover" />
           <div class="absolute inset-0 carousel-gradient"></div>
           <div class="absolute bottom-3 left-4 right-4 text-white">
@@ -1287,6 +1277,9 @@
       });
       closeModal('manual-booking-modal');
     };
+
+    // Inicia automaticamente ao carregar a página
+    initAdmin();
   </script>
 </body>
 </html>
