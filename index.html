@@ -88,7 +88,7 @@
     header.sticky{padding-top:calc(.625rem + env(safe-area-inset-top,0px));transition:box-shadow .3s}
     header.scrolled{box-shadow:0 10px 28px -14px rgba(201,59,107,.35)}
     button,[onclick]{-webkit-user-select:none;user-select:none}
-    button:active,article:active,.group:active{transform:scale(.97)}
+    button:not(:disabled):active,article:active,.group:active{transform:scale(.97)}
     button,article,.group{transition:transform .18s cubic-bezier(.16,1,.3,1),background-color .2s,box-shadow .25s,color .2s}
     #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(160deg,#FFF6F9,#FFDAE6);transition:opacity .6s,visibility .6s}
     #splash.out{opacity:0;visibility:hidden}
@@ -224,7 +224,6 @@
       <!-- 3. SOBRE O ESTÚDIO & GESTORA -->
       <section class="px-4 pt-5 pb-4">
         <div class="bg-white border border-brand-100 rounded-3xl p-5 shadow-xs relative overflow-hidden">
-          <!-- Detalhe decorativo sutil no canto em #ffdae6 -->
           <div class="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-brand-100/50 pointer-events-none"></div>
 
           <div class="flex items-center gap-3.5 relative z-10">
@@ -492,7 +491,7 @@
       </div>
     </div>
 
-    <!-- ================= MODAL RÁPIDO DE AGENDAMENTO (COM DESCONTO FIDELIDADE) ================= -->
+    <!-- ================= MODAL RÁPIDO DE AGENDAMENTO (COM DESCONTO FIDELIDADE E HORÁRIOS BLOQUEADOS) ================= -->
     <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
       <div class="bg-white w-full max-w-[390px] rounded-3xl p-4 sm:p-5 shadow-2xl max-h-[90vh] overflow-y-auto my-auto box-border">
         <div class="flex items-center justify-between gap-2 pb-3 border-b border-brand-100">
@@ -522,7 +521,6 @@
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Procedimento desejado</label>
             <select id="booking-service-select" onchange="updateAvailableTimes(); updateBookingPriceSummary();" class="w-full max-w-full min-w-0 rounded-xl border border-brand-200 bg-white px-3 py-2.5 text-xs font-medium text-stone-800 focus:outline-none focus:border-brand-500 truncate"></select>
-            <!-- Resumo de Preço (destaca o valor com 30% de desconto quando ativo) -->
             <div id="booking-price-preview" class="mt-1.5 flex items-center justify-between text-xs px-1"></div>
           </div>
 
@@ -544,11 +542,15 @@
 
           <div>
             <div class="flex items-center justify-between gap-2 mb-1.5">
-              <label class="block text-xs font-semibold text-stone-700">Horários Disponíveis</label>
+              <label class="block text-xs font-semibold text-stone-700">Horários do Dia</label>
               <span id="selected-slot-indicator" class="text-[11px] font-bold text-brand-600 truncate">Selecione um horário</span>
             </div>
             <input type="hidden" id="booking-time" required />
             <div id="booking-time-grid" class="grid grid-cols-3 gap-2 max-h-40 overflow-y-auto p-0.5"></div>
+            <div class="flex items-center gap-3 mt-1.5 px-1 text-[10px] text-stone-400">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-brand-100 border border-brand-200 inline-block"></span> Livre</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-stone-300 inline-block"></span> Ocupado</span>
+            </div>
           </div>
 
           <div class="space-y-2.5 pt-2 border-t border-brand-100">
@@ -574,7 +576,7 @@
   <!-- ================= SCRIPT UNIFICADO ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, onValue, push, remove, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, onValue, push, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDXbZf0yos7rD_5043idaylUbJnfqHSfu0",
@@ -720,18 +722,26 @@
       const phoneKey = normalizePhone(phoneOverride !== null ? phoneOverride : mem.phone);
       if (!phoneKey) return 0;
 
-      // Lê o saldo oficial de carimbos gravado em fidelidade/{telefone}
-      const record = STUDIO_DATA.fidelidadeMap[phoneKey];
-      if (record !== undefined && record !== null) {
-        const count = typeof record === 'object' ? Number(record.carimbos || 0) : Number(record || 0);
-        return Math.max(0, count);
-      }
+      const clientAllBookings = Object.values(STUDIO_DATA.agendamentosMap).filter(
+        b => normalizePhone(b.whatsapp) === phoneKey
+      );
 
-      // Fallback: conta atendimentos finalizados para aquele número caso o nó fidelidade ainda não exista
-      const finishedCount = Object.values(STUDIO_DATA.agendamentosMap).filter(
-        b => b.status === 'finalizado' && normalizePhone(b.whatsapp) === phoneKey
-      ).length;
-      return finishedCount;
+      // Total de carimbos ganhos (atendimentos finalizados pela gestora)
+      const finishedCount = clientAllBookings.filter(b => b.status === 'finalizado').length;
+
+      // Total de resgates de 30% OFF já utilizados (agendamentos marcados com descontoFidelidade: true)
+      const redeemedCycles = clientAllBookings.filter(b => b.descontoFidelidade === true).length;
+
+      // Também considera eventual saldo manual no nó fidelidade/{phoneKey} se maior que finishedCount
+      const record = STUDIO_DATA.fidelidadeMap[phoneKey];
+      const remoteCount = record !== undefined && record !== null
+        ? (typeof record === 'object' ? Number(record.carimbos || 0) : Number(record || 0))
+        : 0;
+
+      const earnedTotal = Math.max(finishedCount, remoteCount);
+      const availableStamps = earnedTotal - (redeemedCycles * 10);
+
+      return Math.max(0, availableStamps);
     }
 
     function hasFullLoyaltyCard(phoneOverride = null) {
@@ -926,6 +936,7 @@
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-[11px] font-bold text-stone-500">${dataBR} às ${b.horario}</span>
                   ${isFinished ? `<span class="text-[10px] font-bold bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">+1 carimbo</span>` : ''}
+                  ${b.descontoFidelidade ? `<span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">30% OFF</span>` : ''}
                 </div>
                 <h4 class="font-display font-bold text-sm text-stone-800 truncate mt-0.5">${esc(b.servicoNome)}</h4>
                 <p class="text-[11px] text-stone-500 truncate">R$ ${valorFormatado} ${b.inspiracao ? `• ${esc(b.inspiracao)}` : ''}</p>
@@ -1049,6 +1060,7 @@
         STUDIO_DATA.agendamentos = Object.values(val);
         updateAvailableTimes();
         renderClientLiveStatus();
+        populateBookingSelect();
       });
 
       onValue(ref(db, 'fidelidade'), (snap) => {
@@ -1457,7 +1469,7 @@
       document.getElementById('booking-time').value = slot;
       document.getElementById('selected-slot-indicator').textContent = `Selecionado: ${slot}`;
 
-      document.querySelectorAll('.slot-pill').forEach(btn => {
+      document.querySelectorAll('.slot-pill[data-available="1"]').forEach(btn => {
         if (btn.dataset.slot === slot) {
           btn.className = 'slot-pill w-full py-2.5 px-1 rounded-xl text-xs font-bold bg-brand-500 text-white shadow-sm ring-2 ring-brand-500/25 transition-all text-center';
         } else {
@@ -1501,33 +1513,49 @@
       const todayStr = localISO(now);
       const currentMinutes = now.getHours() * 60 + now.getMinutes();
 
+      // Filtra horários que já passaram hoje
+      const visibleSlots = candidateSlots.filter(slot => {
+        const start = timeToMinutes(slot);
+        return !(date === todayStr && start <= currentMinutes + 30);
+      });
+
+      if (!visibleSlots.length) {
+        timeGrid.innerHTML = `<p class="col-span-full text-xs text-stone-400 bg-brand-50 p-3 rounded-xl text-center">Sem horários neste dia.</p>`;
+        return;
+      }
+
+      // Todos os agendamentos ativos no dia (pendentes ou confirmados) bloqueiam o horário
       const dayBookings = STUDIO_DATA.agendamentos.filter(b => b.data === date && b.status !== 'finalizado');
 
-      const freeSlots = candidateSlots.filter(slot => {
-        const start = timeToMinutes(slot);
-        if (date === todayStr && start <= currentMinutes + 30) return false;
-
+      let availableList = [];
+      timeGrid.innerHTML = visibleSlots.map(s => {
+        const start = timeToMinutes(s);
         const end = start + duration;
-        return !dayBookings.some(b => {
+        const isOccupied = dayBookings.some(b => {
           const bStart = timeToMinutes(b.horario);
           const bEnd = bStart + Number(b.duracaoMin || 60);
           return start < bEnd && end > bStart;
         });
-      });
 
-      if (!freeSlots.length) {
-        timeGrid.innerHTML = `<p class="col-span-full text-xs text-stone-400 bg-brand-50 p-3 rounded-xl text-center">Sem horários livres neste dia.</p>`;
-        return;
-      }
+        if (isOccupied) {
+          return `
+            <button type="button" disabled title="Horário indisponível"
+              class="slot-pill w-full py-2.5 px-1 rounded-xl text-xs font-semibold bg-stone-200 text-stone-400 border border-stone-300/70 line-through cursor-not-allowed text-center">
+              ${s}
+            </button>
+          `;
+        }
 
-      timeGrid.innerHTML = freeSlots.map(s => `
-        <button type="button" data-slot="${s}" onclick="selectTimeSlot('${s}')"
-          class="slot-pill w-full py-2.5 px-1 rounded-xl text-xs font-semibold bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-100 transition-all text-center">
-          ${s}
-        </button>
-      `).join('');
+        availableList.push(s);
+        return `
+          <button type="button" data-available="1" data-slot="${s}" onclick="selectTimeSlot('${s}')"
+            class="slot-pill w-full py-2.5 px-1 rounded-xl text-xs font-semibold bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-100 transition-all text-center">
+            ${s}
+          </button>
+        `;
+      }).join('');
 
-      if (previousSelected && freeSlots.includes(previousSelected)) {
+      if (previousSelected && availableList.includes(previousSelected)) {
         window.selectTimeSlot(previousSelected);
       }
     };
@@ -1659,14 +1687,13 @@
       const whatsapp = document.getElementById('booking-client-whatsapp').value.trim();
       const proc = STUDIO_DATA.procedimentos.find(p => p.id === serviceId);
 
-      if (!time) return alert('Por favor, toque em um dos horários disponíveis na grade.');
+      if (!time) return alert('Por favor, toque em um dos horários livres na grade.');
 
       const btn = document.getElementById('btn-submit-booking');
       btn.disabled = true;
       btn.textContent = 'Confirmando...';
 
       try {
-        const phoneKey = normalizePhone(whatsapp);
         const currentStamps = getClientStampCount(whatsapp);
         const applyLoyaltyDiscount = currentStamps >= 10;
         const originalPrice = Number(proc.preco);
@@ -1689,17 +1716,6 @@
           origem: 'webapp',
           criadoEm: new Date().toISOString()
         });
-
-        // Se usou os 10 carimbos para ganhar 30% de desconto, reseta o cartão para iniciar um novo ciclo
-        if (applyLoyaltyDiscount && phoneKey) {
-          const remaining = Math.max(0, currentStamps - 10);
-          await set(ref(db, `fidelidade/${phoneKey}`), {
-            carimbos: remaining,
-            cliente: client,
-            whatsapp: whatsapp,
-            atualizadoEm: new Date().toISOString()
-          });
-        }
 
         const mem = getSavedClientMemory();
         mem.name = client;
@@ -1772,7 +1788,7 @@
 
     /* Ripple */
     document.addEventListener('pointerdown', (e) => {
-      const b = e.target.closest('button'); if (!b || RM) return;
+      const b = e.target.closest('button'); if (!b || b.disabled || RM) return;
       if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
       b.style.overflow = 'hidden';
       const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height), sp = document.createElement('span');
