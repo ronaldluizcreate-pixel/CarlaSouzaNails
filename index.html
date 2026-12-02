@@ -111,7 +111,9 @@
     .toast.ok::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#10b981;font-size:11px;flex:none}
     .toast.err::before{content:"!";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f43f5e;font-size:12px;flex:none}
     #confetti{position:fixed;inset:0;width:100%;height:100%;z-index:95;pointer-events:none}
+    #confirm-box{position:fixed;inset:0;z-index:96;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(28,12,18,.55);backdrop-filter:blur(4px)}
     .step-line{position:absolute;left:19px;top:40px;bottom:-14px;width:2px;background:repeating-linear-gradient(#FFC2D6 0 5px,transparent 5px 10px)}
+    #booking-modal input[type="date"]{-webkit-appearance:none;appearance:none;min-height:40px}
     @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
@@ -125,6 +127,18 @@
   <div id="scroll-progress"></div>
   <div id="toasts" role="status" aria-live="polite"></div>
   <canvas id="confetti"></canvas>
+
+  <!-- MODAL DE CONFIRMAÇÃO PARA CANCELAR AGENDAMENTO -->
+  <div id="confirm-box">
+    <div class="bg-white rounded-3xl p-5 w-full max-w-xs shadow-2xl text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-full bg-rose-50 text-rose-500 grid place-items-center text-xl font-bold">!</div>
+      <p id="confirm-msg" class="text-sm font-semibold text-stone-800 leading-snug"></p>
+      <div class="flex gap-2">
+        <button id="confirm-no" class="flex-1 bg-stone-100 text-stone-700 font-semibold text-xs py-3 rounded-2xl">Voltar</button>
+        <button id="confirm-yes" class="flex-1 bg-rose-500 text-white font-bold text-xs py-3 rounded-2xl">Sim, cancelar</button>
+      </div>
+    </div>
+  </div>
 
   <!-- CONTAINER PRINCIPAL MOBILE-FIRST (BASE BRANCA LIMPA) -->
   <div class="max-w-md mx-auto min-h-screen bg-white shadow-[0_0_40px_rgba(201,59,107,0.06)] relative overflow-x-hidden">
@@ -267,15 +281,7 @@
         </div>
       </section>
 
-      <section class="px-4 pb-2" data-reveal>
-        <div class="grid grid-cols-3 gap-2.5">
-          <div class="rounded-2xl bg-white border border-brand-100 p-3 text-center shadow-xs"><div class="font-display font-bold text-2xl text-brand-600" data-metric="proc">0</div><div class="text-[10px] font-semibold text-stone-500 uppercase tracking-wide mt-0.5">Procedimentos</div></div>
-          <div class="rounded-2xl bg-white border border-brand-100 p-3 text-center shadow-xs"><div class="font-display font-bold text-2xl text-brand-600" data-metric="cat">0</div><div class="text-[10px] font-semibold text-stone-500 uppercase tracking-wide mt-0.5">Modelos</div></div>
-          <div class="rounded-2xl bg-white border border-brand-100 p-3 text-center shadow-xs"><div class="font-display font-bold text-2xl text-brand-600" data-metric="rev">0</div><div class="text-[10px] font-semibold text-stone-500 uppercase tracking-wide mt-0.5">Avaliações</div></div>
-        </div>
-      </section>
-
-      <section class="px-4 pt-4 pb-2" data-reveal>
+      <section class="px-4 pt-3 pb-2" data-reveal>
         <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Simples e rápido</span>
         <h2 class="font-display font-bold text-xl text-brand-800 mt-0.5 mb-3">Agende em 3 passos</h2>
         <div class="space-y-3.5">
@@ -358,8 +364,8 @@
           Usando outro celular? Digite seu WhatsApp para localizar seus horários:
         </label>
         <div class="flex gap-2">
-          <input type="tel" id="lookup-phone-input" placeholder="(84) 99999-9999" required class="flex-1 rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs focus:outline-none focus:border-brand-500" />
-          <button type="submit" class="bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold px-4 py-2 rounded-xl transition-colors">
+          <input type="tel" id="lookup-phone-input" placeholder="(84) 99999-9999" required class="flex-1 min-w-0 rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs focus:outline-none focus:border-brand-500" />
+          <button type="submit" class="bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold px-4 py-2 rounded-xl transition-colors shrink-0">
             Buscar
           </button>
         </div>
@@ -411,27 +417,27 @@
     </footer>
 
     <!-- ================= MODAL DE DETALHE DA INSPIRAÇÃO ================= -->
-    <div id="inspiration-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] overflow-y-auto animate-[fadeSlideIn_0.25s_ease-out]">
+    <div id="inspiration-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+      <div class="bg-white w-full max-w-[390px] rounded-3xl overflow-hidden shadow-2xl max-h-[88vh] overflow-y-auto">
         <div class="relative">
-          <img id="insp-modal-img" src="" alt="" class="w-full h-64 object-cover" />
+          <img id="insp-modal-img" src="" alt="" class="w-full h-60 object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
-          <button onclick="closeInspirationModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/95 text-stone-800 flex items-center justify-center shadow-sm">
+          <button onclick="closeInspirationModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/95 text-stone-800 flex items-center justify-center shadow-sm">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
-          <div class="absolute bottom-4 left-4 right-4 text-white">
+          <div class="absolute bottom-3.5 left-4 right-4 text-white">
             <span id="insp-modal-cat" class="inline-block px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-800 text-[10px] font-bold uppercase tracking-wider mb-1"></span>
-            <h3 id="insp-modal-title" class="font-display font-bold text-xl leading-tight"></h3>
+            <h3 id="insp-modal-title" class="font-display font-bold text-lg leading-tight"></h3>
           </div>
         </div>
 
-        <div class="p-5 space-y-4">
-          <div id="insp-linked-service-box" class="bg-brand-50 border border-brand-100 rounded-2xl p-4 space-y-2">
-            <div class="flex items-center justify-between">
+        <div class="p-4 space-y-3.5">
+          <div id="insp-linked-service-box" class="bg-brand-50 border border-brand-100 rounded-2xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Procedimento Indicado</span>
-              <span id="insp-srv-meta" class="text-xs font-bold text-stone-800"></span>
+              <span id="insp-srv-meta" class="text-[11px] font-bold text-stone-800"></span>
             </div>
-            <h4 id="insp-srv-name" class="font-display font-bold text-base text-stone-900"></h4>
+            <h4 id="insp-srv-name" class="font-display font-bold text-sm text-stone-900"></h4>
             <p id="insp-srv-desc" class="text-xs text-stone-600 leading-relaxed"></p>
           </div>
 
@@ -443,58 +449,58 @@
       </div>
     </div>
 
-    <!-- ================= MODAL RÁPIDO DE AGENDAMENTO ================= -->
-    <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center">
-      <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[92vh] overflow-y-auto animate-[fadeSlideIn_0.25s_ease-out]">
-        <div class="flex items-center justify-between pb-3 border-b border-brand-100">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Autoatendimento</span>
-            <h3 class="font-display font-bold text-lg text-brand-800">Agendar Horário</h3>
+    <!-- ================= MODAL RÁPIDO DE AGENDAMENTO (CENTRALIZADO E RESPONSIVO) ================= -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div class="bg-white w-full max-w-[390px] rounded-3xl p-4 sm:p-5 shadow-2xl max-h-[90vh] overflow-y-auto my-auto box-border">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-brand-100">
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600 block">Autoatendimento</span>
+            <h3 class="font-display font-bold text-lg text-brand-800 leading-tight">Agendar Horário</h3>
           </div>
-          <button onclick="closeBookingModal()" class="w-8 h-8 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center">
+          <button onclick="closeBookingModal()" class="w-8 h-8 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <form onsubmit="handleQuickBooking(event)" class="mt-4 space-y-4">
+        <form onsubmit="handleQuickBooking(event)" class="mt-3.5 space-y-3.5">
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Procedimento desejado</label>
-            <select id="booking-service-select" onchange="updateAvailableTimes()" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2.5 text-xs font-medium text-stone-800 focus:outline-none focus:border-brand-500"></select>
+            <select id="booking-service-select" onchange="updateAvailableTimes()" class="w-full max-w-full min-w-0 rounded-xl border border-brand-200 bg-white px-3 py-2.5 text-xs font-medium text-stone-800 focus:outline-none focus:border-brand-500 truncate"></select>
           </div>
 
-          <div id="selected-inspiration-badge" class="hidden bg-brand-50 border border-brand-100 rounded-xl p-2.5 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <img id="selected-inspiration-img" src="" class="w-9 h-9 rounded-lg object-cover border border-brand-200" />
-              <div>
+          <div id="selected-inspiration-badge" class="hidden bg-brand-50 border border-brand-100 rounded-xl p-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img id="selected-inspiration-img" src="" class="w-9 h-9 rounded-lg object-cover border border-brand-200 shrink-0" />
+              <div class="min-w-0">
                 <span class="text-[10px] font-bold uppercase text-brand-600 block">Modelo Escolhido</span>
-                <strong id="selected-inspiration-name" class="text-xs text-stone-900"></strong>
+                <strong id="selected-inspiration-name" class="text-xs text-stone-900 block truncate"></strong>
               </div>
             </div>
-            <button type="button" onclick="clearSavedInspiration()" class="text-[11px] text-brand-600 underline">Remover</button>
+            <button type="button" onclick="clearSavedInspiration()" class="text-[11px] font-semibold text-brand-600 underline shrink-0">Remover</button>
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Escolha a Data</label>
-            <input type="date" id="booking-date" onchange="updateAvailableTimes()" required class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2.5 text-xs font-semibold text-stone-800 focus:outline-none focus:border-brand-500" />
+            <input type="date" id="booking-date" onchange="updateAvailableTimes()" required class="w-full max-w-full min-w-0 box-border rounded-xl border border-brand-200 bg-white px-3 py-2.5 text-xs font-semibold text-stone-800 focus:outline-none focus:border-brand-500" />
           </div>
 
           <div>
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
               <label class="block text-xs font-semibold text-stone-700">Horários Disponíveis</label>
-              <span id="selected-slot-indicator" class="text-[11px] font-bold text-brand-600">Selecione um horário</span>
+              <span id="selected-slot-indicator" class="text-[11px] font-bold text-brand-600 truncate">Selecione um horário</span>
             </div>
             <input type="hidden" id="booking-time" required />
-            <div id="booking-time-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-44 overflow-y-auto p-1"></div>
+            <div id="booking-time-grid" class="grid grid-cols-3 gap-2 max-h-40 overflow-y-auto p-0.5"></div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-brand-100">
+          <div class="space-y-2.5 pt-2 border-t border-brand-100">
             <div>
               <label class="block text-xs font-semibold text-stone-700 mb-1">Seu Nome</label>
-              <input type="text" id="booking-client-name" placeholder="Ex: Isabelle" required class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2.5 text-xs text-stone-800 focus:outline-none focus:border-brand-500" />
+              <input type="text" id="booking-client-name" placeholder="Ex: Isabelle" required class="w-full max-w-full min-w-0 box-border rounded-xl border border-brand-200 bg-white px-3 py-2.5 text-xs text-stone-800 focus:outline-none focus:border-brand-500" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-stone-700 mb-1">Seu WhatsApp</label>
-              <input type="tel" id="booking-client-whatsapp" placeholder="(84) 99999-9999" required class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2.5 text-xs text-stone-800 focus:outline-none focus:border-brand-500" />
+              <input type="tel" id="booking-client-whatsapp" placeholder="(84) 99999-9999" required class="w-full max-w-full min-w-0 box-border rounded-xl border border-brand-200 bg-white px-3 py-2.5 text-xs text-stone-800 focus:outline-none focus:border-brand-500" />
             </div>
           </div>
 
@@ -510,7 +516,7 @@
   <!-- ================= SCRIPT UNIFICADO ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, onValue, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, onValue, push, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDXbZf0yos7rD_5043idaylUbJnfqHSfu0",
@@ -663,6 +669,21 @@
         .sort((a, b) => `${a.data}T${a.horario}`.localeCompare(`${b.data}T${b.horario}`));
     }
 
+    window.cancelClientBooking = async (id, servicoNome, dataBR, horario) => {
+      const ok = await window.askConfirm(`Deseja realmente cancelar o agendamento de ${servicoNome} no dia ${dataBR} às ${horario}?`);
+      if (!ok) return;
+
+      try {
+        await remove(ref(db, `agendamentos/${id}`));
+        const mem = getSavedClientMemory();
+        mem.bookingIds = (mem.bookingIds || []).filter(bid => bid !== id);
+        saveClientMemory(mem);
+        window.toast('Agendamento cancelado com sucesso.');
+      } catch {
+        window.toast('Não foi possível cancelar agora. Tente novamente.', 'err');
+      }
+    };
+
     function renderClientLiveStatus() {
       const mem = getSavedClientMemory();
       if (mem.phone) {
@@ -702,19 +723,22 @@
             </p>
             ${next.inspiracao ? `<span class="inline-block mt-1.5 text-[11px] bg-brand-100 text-brand-700 px-2.5 py-0.5 rounded-full">Modelo: ${esc(next.inspiracao)}</span>` : ''}
           </div>
-          <div class="pt-2.5 border-t border-brand-100 flex items-center justify-between">
+          <div class="pt-2.5 border-t border-brand-100 flex items-center justify-between gap-2">
             ${isConfirmed ? `
-              <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-full">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-                Horário Confirmado
+              <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-1.5 rounded-full">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                Confirmado
               </span>
             ` : `
-              <span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1.5 rounded-full">
-                <i data-lucide="hourglass" class="w-4 h-4 text-amber-600"></i>
-                Aguardando Confirmação
+              <span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-1.5 rounded-full">
+                <i data-lucide="hourglass" class="w-3.5 h-3.5 text-amber-600"></i>
+                Aguardando
               </span>
             `}
-            <span class="text-[10px] text-stone-400">Status ao vivo</span>
+            <button type="button" onclick="cancelClientBooking('${next.id}', '${esc(next.servicoNome)}', '${dataBR}', '${next.horario}')" class="inline-flex items-center gap-1 text-[11px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-full transition-colors">
+              <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+              <span>Cancelar</span>
+            </button>
           </div>
         `;
       } else {
@@ -728,7 +752,7 @@
           const isConfirmed = b.status === 'confirmado';
           return `
             <div class="bg-white border ${isConfirmed ? 'border-emerald-200 bg-emerald-50/20' : 'border-brand-100'} rounded-3xl p-4 shadow-2xs space-y-2.5">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <span class="bg-brand-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">${dataBR} • ${b.horario}</span>
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isConfirmed ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
                   ${isConfirmed ? 'Confirmado' : 'Aguardando Confirmação'}
@@ -743,6 +767,12 @@
                     <span class="text-[11px] text-brand-800 font-medium">Modelo: <strong>${esc(b.inspiracao)}</strong></span>
                   </div>
                 ` : ''}
+              </div>
+              <div class="pt-2 border-t border-brand-100/70 flex justify-end">
+                <button type="button" onclick="cancelClientBooking('${b.id}', '${esc(b.servicoNome)}', '${dataBR}', '${b.horario}')" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-3.5 py-1.5 rounded-full transition-colors">
+                  <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+                  <span>Cancelar agendamento</span>
+                </button>
               </div>
             </div>
           `;
@@ -762,10 +792,10 @@
           const valorFormatado = Number(b.valor || 0).toFixed(2).replace('.', ',');
           return `
             <div class="bg-white border border-brand-100 rounded-2xl p-3.5 flex items-center justify-between gap-2 opacity-90">
-              <div>
+              <div class="min-w-0">
                 <span class="text-[11px] font-bold text-stone-500">${dataBR} às ${b.horario}</span>
-                <h4 class="font-display font-bold text-sm text-stone-800">${esc(b.servicoNome)}</h4>
-                <p class="text-[11px] text-stone-500">R$ ${valorFormatado} ${b.inspiracao ? `• ${esc(b.inspiracao)}` : ''}</p>
+                <h4 class="font-display font-bold text-sm text-stone-800 truncate">${esc(b.servicoNome)}</h4>
+                <p class="text-[11px] text-stone-500 truncate">R$ ${valorFormatado} ${b.inspiracao ? `• ${esc(b.inspiracao)}` : ''}</p>
               </div>
               <button onclick="openBookingModal('${b.servicoId}')" class="text-[11px] font-bold text-brand-700 bg-brand-100 hover:bg-brand-200 px-3 py-1.5 rounded-full shrink-0">
                 Agendar de novo
@@ -1290,9 +1320,9 @@
 
       document.querySelectorAll('.slot-pill').forEach(btn => {
         if (btn.dataset.slot === slot) {
-          btn.className = 'slot-pill py-2.5 px-2 rounded-xl text-xs font-bold bg-brand-500 text-white shadow-sm ring-2 ring-brand-500/25 transition-all';
+          btn.className = 'slot-pill w-full py-2.5 px-1 rounded-xl text-xs font-bold bg-brand-500 text-white shadow-sm ring-2 ring-brand-500/25 transition-all text-center';
         } else {
-          btn.className = 'slot-pill py-2.5 px-2 rounded-xl text-xs font-semibold bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-100 transition-all';
+          btn.className = 'slot-pill w-full py-2.5 px-1 rounded-xl text-xs font-semibold bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-100 transition-all text-center';
         }
       });
     };
@@ -1353,7 +1383,7 @@
 
       timeGrid.innerHTML = freeSlots.map(s => `
         <button type="button" data-slot="${s}" onclick="selectTimeSlot('${s}')"
-          class="slot-pill py-2.5 px-2 rounded-xl text-xs font-semibold bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-100 transition-all">
+          class="slot-pill w-full py-2.5 px-1 rounded-xl text-xs font-semibold bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-100 transition-all text-center">
           ${s}
         </button>
       `).join('');
@@ -1525,19 +1555,6 @@
       return $$('.space-y-5 > *', n); });
     watch('#catalog-filters', n => [...n.children].map(c => c));
 
-    /* Count-up metrics (live from Firebase data) */
-    const shown = {};
-    const countTo = (el, to) => { const from = shown[el.dataset.metric] || 0; shown[el.dataset.metric] = to;
-      if (RM || from === to) return void (el.textContent = to);
-      const t = performance.now(), d = 1100;
-      const tick = (n) => { const k = Math.min(1, (n - t) / d); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick); };
-    let metricsSeen = false;
-    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { metricsSeen = true; o.disconnect(); } }).observe($('[data-metric]').parentElement.parentElement);
-    setInterval(() => { const s = window.__STUDIO; if (!s || !metricsSeen) return;
-      const m = { proc: s.procedimentos.length, cat: s.catalogoUnhas.length, rev: s.procedimentos.reduce((a, p) => a + (p.depoimentos || []).length, 0) };
-      $$('[data-metric]').forEach(el => { if (shown[el.dataset.metric] !== m[el.dataset.metric]) countTo(el, m[el.dataset.metric]); }); }, 700);
-
     /* Ripple */
     document.addEventListener('pointerdown', (e) => {
       const b = e.target.closest('button'); if (!b || RM) return;
@@ -1557,14 +1574,34 @@
     setInterval(() => { const c = $('#hero-carousel'); if (!c || RM || document.hidden || Date.now() < pausedUntil || $('#view-inicio').classList.contains('hidden') || c.children.length < 2) return;
       window.goToSlide((Math.round(c.scrollLeft / c.offsetWidth) + 1) % c.children.length); }, 5200);
 
+    /* Confirm modal */
+    window.askConfirm = msg => new Promise(res => {
+      const b = $('#confirm-box');
+      $('#confirm-msg').textContent = msg;
+      b.style.display = 'flex';
+      if (!RM) {
+        b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+        b.firstElementChild.animate([{ transform: 'scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 350, easing: EASE });
+      }
+      const done = v => { b.style.display = 'none'; res(v); };
+      $('#confirm-yes').onclick = () => done(true);
+      $('#confirm-no').onclick = () => done(false);
+      b.onclick = e => { if (e.target === b) done(false); };
+    });
+
     /* Modals: backdrop fade, scroll lock, outside-click + Esc */
     ['booking-modal', 'inspiration-modal'].forEach(id => { const m = document.getElementById(id);
       new MutationObserver(() => { const open = !m.classList.contains('hidden');
         document.body.style.overflow = $$('#booking-modal,#inspiration-modal').some(x => !x.classList.contains('hidden')) ? 'hidden' : '';
         if (open && !RM) { m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
-          m.firstElementChild.animate([{ transform: 'translateY(60px)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 450, easing: EASE }); } }).observe(m, { attributes: true, attributeFilter: ['class'] });
+          m.firstElementChild.animate([{ transform: 'scale(.95)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 350, easing: EASE }); } }).observe(m, { attributes: true, attributeFilter: ['class'] });
       m.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hidden'); }); });
-    addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('#booking-modal,#inspiration-modal').forEach(m => m.classList.add('hidden')); });
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        $$('#booking-modal,#inspiration-modal').forEach(m => m.classList.add('hidden'));
+        if ($('#confirm-box').style.display === 'flex') $('#confirm-no').click();
+      }
+    });
 
     /* Toasts (replaces alert) */
     window.toast = (msg, type = 'ok') => { const t = document.createElement('div'); t.className = 'toast ' + type; t.textContent = msg; $('#toasts').appendChild(t);
