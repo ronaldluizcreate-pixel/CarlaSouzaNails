@@ -27,21 +27,21 @@
           },
           colors: {
             brand: {
-              50: '#FFF5F7',
-              100: '#FFE4EA',
-              200: '#FECDD8',
-              300: '#FDA4B8',
-              400: '#FB7192',
-              500: '#F43F6E',
-              600: '#E11D52',
-              700: '#BE1241',
-              800: '#9F1239',
-              900: '#881337',
+              50: '#FFF4F7',
+              100: '#FFDAE6',
+              200: '#FFB8CE',
+              300: '#FF8FB3',
+              400: '#F76393',
+              500: '#E83E75',
+              600: '#D1265D',
+              700: '#AD1A4A',
+              800: '#8F173E',
+              900: '#781637',
             },
             nude: {
-              50: '#FDFBFA',
-              100: '#F8F2F0',
-              200: '#EFE3DF',
+              50: '#FFF9FB',
+              100: '#FCEEF3',
+              200: '#F7DCE6',
             }
           }
         }
@@ -65,21 +65,21 @@
     .carousel-gradient {
       background: linear-gradient(
         to top,
-        rgba(18, 8, 12, 0.90) 0%,
-        rgba(18, 8, 12, 0.45) 45%,
-        rgba(18, 8, 12, 0.05) 80%,
-        rgba(18, 8, 12, 0) 100%
+        rgba(24, 8, 14, 0.90) 0%,
+        rgba(24, 8, 14, 0.45) 45%,
+        rgba(24, 8, 14, 0.05) 80%,
+        rgba(24, 8, 14, 0) 100%
       );
     }
   </style>
 </head>
-<body class="bg-nude-50 text-stone-800 antialiased selection:bg-brand-200 selection:text-brand-900 pb-24">
+<body class="bg-brand-50 text-stone-800 antialiased selection:bg-brand-200 selection:text-brand-900 pb-24">
 
   <!-- CONTAINER PRINCIPAL MOBILE-FIRST -->
-  <div class="max-w-md mx-auto min-h-screen bg-white shadow-[0_0_40px_rgba(244,63,110,0.06)] relative overflow-x-hidden">
+  <div class="max-w-md mx-auto min-h-screen bg-white shadow-[0_0_40px_rgba(232,62,117,0.08)] relative overflow-x-hidden">
 
-    <!-- ================= HEADER COM ASSINATURA PNG + BORBOLETA ================= -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-100 px-4 py-2.5">
+    <!-- ================= HEADER COM FUNDO SUAVE #FFDAE6 E ASSINATURA ================= -->
+    <header class="sticky top-0 z-40 bg-brand-100/85 backdrop-blur-md border-b border-brand-200 px-4 py-2.5">
       <div class="flex items-center justify-between gap-2">
         <!-- Título com Nome em PNG Transparente + Borboleta Pequena -->
         <div onclick="switchTab('inicio')" class="flex items-center gap-1.5 cursor-pointer select-none min-w-0">
@@ -98,23 +98,23 @@
         </div>
 
         <!-- Botão Rápido de Agenda à Direita -->
-        <button onclick="openBookingModal()" class="bg-brand-500 hover:bg-brand-600 active:scale-95 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-sm shadow-brand-500/25 transition-all flex items-center gap-1.5 shrink-0">
+        <button onclick="openBookingModal()" class="bg-brand-600 hover:bg-brand-700 active:scale-95 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-sm shadow-brand-600/25 transition-all flex items-center gap-1.5 shrink-0">
           <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i>
           <span>Agendar</span>
         </button>
       </div>
 
       <!-- Abas Superiores de Navegação -->
-      <nav class="grid grid-cols-3 gap-1.5 mt-2.5 pt-2 border-t border-brand-50">
-        <button id="nav-inicio" onclick="switchTab('inicio')" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition-all bg-brand-500 text-white shadow-sm truncate">
+      <nav class="grid grid-cols-3 gap-1.5 mt-2.5 pt-2 border-t border-brand-200/70">
+        <button id="nav-inicio" onclick="switchTab('inicio')" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition-all bg-brand-600 text-white shadow-sm truncate">
           Início & Ideias
         </button>
-        <button id="nav-atendimentos" onclick="switchTab('atendimentos')" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition-all bg-brand-50 text-brand-700 hover:bg-brand-100 truncate">
+        <button id="nav-atendimentos" onclick="switchTab('atendimentos')" class="py-1.5 px-2 rounded-xl text-[11px] font-semibold transition-all bg-white/80 text-brand-800 hover:bg-white truncate">
           Procedimentos
         </button>
-        <button id="nav-agendamentos" onclick="switchTab('agendamentos')" class="relative py-1.5 px-2 rounded-xl text-[11px] font-semibold transition-all bg-brand-50 text-brand-700 hover:bg-brand-100 flex items-center justify-center gap-1 truncate">
+        <button id="nav-agendamentos" onclick="switchTab('agendamentos')" class="relative py-1.5 px-2 rounded-xl text-[11px] font-semibold transition-all bg-white/80 text-brand-800 hover:bg-white flex items-center justify-center gap-1 truncate">
           <span>Meus Horários</span>
-          <span id="nav-bookings-dot" class="hidden w-2 h-2 rounded-full bg-brand-500 animate-pulse shrink-0"></span>
+          <span id="nav-bookings-dot" class="hidden w-2 h-2 rounded-full bg-brand-600 animate-pulse shrink-0"></span>
         </button>
       </nav>
     </header>
@@ -128,15 +128,15 @@
         <div id="carousel-dots" class="absolute bottom-4 right-4 z-20 flex items-center gap-1.5 bg-black/25 backdrop-blur-sm px-2.5 py-1.5 rounded-full"></div>
       </section>
 
-      <!-- 2. CARD DE STATUS EM TEMPO REAL NA TELA INICIAL (SE TIVER HORÁRIO MARCADO) -->
+      <!-- 2. CARD DE STATUS EM TEMPO REAL NA TELA INICIAL -->
       <section id="live-client-booking-banner" class="hidden px-4 pt-5">
-        <div class="bg-white border-2 border-brand-200 rounded-3xl p-4 shadow-md shadow-brand-500/10 space-y-3">
+        <div class="bg-brand-50 border-2 border-brand-200 rounded-3xl p-4 shadow-md shadow-brand-500/10 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-600">
-              <span class="w-2 h-2 rounded-full bg-brand-500 animate-ping"></span>
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-700">
+              <span class="w-2 h-2 rounded-full bg-brand-600 animate-ping"></span>
               Seu Próximo Atendimento
             </span>
-            <button onclick="switchTab('agendamentos')" class="text-[11px] font-semibold text-brand-600 hover:underline">
+            <button onclick="switchTab('agendamentos')" class="text-[11px] font-semibold text-brand-700 hover:underline">
               Ver histórico completo
             </button>
           </div>
@@ -146,7 +146,7 @@
 
       <!-- 3. SOBRE O ESTÚDIO & GESTORA -->
       <section class="px-4 pt-5 pb-4">
-        <div class="bg-gradient-to-br from-brand-50 via-white to-nude-100 border border-brand-100 rounded-3xl p-5 shadow-sm">
+        <div class="bg-gradient-to-br from-brand-100/70 via-white to-brand-50 border border-brand-200 rounded-3xl p-5 shadow-sm">
           <div class="flex items-center gap-3.5">
             <img 
               src="https://instagram.fnat16-1.fna.fbcdn.net/v/t51.82787-19/811236140_18107966078608060_38528147842609814_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GCx7WjC8YrhlGVVAAJYyA3Yl4YgAbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=A1PEqXWg74wQ7kNvwHYaq55&_nc_oc=AdrJfBjUfHVgmjBgyz2-kp7wrDu-y3Pa5vYm-49EmA83FlLapfUbM1RXDlTLJq6FUTiLGLIQFGWMg4rF-DiMck0x&_nc_zt=24&_nc_ht=instagram.fnat16-1.fna&_nc_gid=pwh5LaAfY-zDd5EZP4jf2A&_nc_ss=7b7a8&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQUytixxRo_RKrtDb70aAC0Y2j6Hvvmmjdc-wmZlGBWcaQ&oe=6B13CDED" 
@@ -154,7 +154,7 @@
               class="w-16 h-16 rounded-2xl object-cover border-2 border-white shadow-md shrink-0"
             />
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Sobre o Estúdio</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Sobre o Estúdio</span>
               <h2 class="font-display font-bold text-xl text-stone-900 leading-tight mt-0.5">
                 Carla Souza
               </h2>
@@ -166,9 +166,9 @@
             Um espaço pensado para o seu autocuidado com hora marcada, zero espera e rigoroso padrão de biossegurança. Especialista em naturalidade, resistência e acabamento fino para valorizar a beleza das suas mãos.
           </p>
 
-          <div class="mt-4 pt-3.5 border-t border-brand-100/80 space-y-2.5">
+          <div class="mt-4 pt-3.5 border-t border-brand-200/80 space-y-2.5">
             <div class="flex items-start gap-2.5 text-xs text-stone-600">
-              <div class="w-7 h-7 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
+              <div class="w-7 h-7 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
                 <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
               </div>
               <div>
@@ -178,7 +178,7 @@
             </div>
 
             <div class="flex items-start gap-2.5 text-xs text-stone-600">
-              <div class="w-7 h-7 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
+              <div class="w-7 h-7 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
                 <i data-lucide="clock" class="w-3.5 h-3.5"></i>
               </div>
               <div>
@@ -188,22 +188,22 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2 pt-1">
-              <span class="inline-flex items-center gap-1 text-[11px] font-medium bg-white border border-brand-100 text-stone-600 px-2.5 py-1 rounded-full">
-                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-500"></i> Material 100% Esterilizado
+              <span class="inline-flex items-center gap-1 text-[11px] font-medium bg-white border border-brand-200 text-stone-600 px-2.5 py-1 rounded-full">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-600"></i> Material 100% Esterilizado
               </span>
-              <span class="inline-flex items-center gap-1 text-[11px] font-medium bg-white border border-brand-100 text-stone-600 px-2.5 py-1 rounded-full">
-                <i data-lucide="coffee" class="w-3.5 h-3.5 text-brand-500"></i> Ambiente Climatizado
+              <span class="inline-flex items-center gap-1 text-[11px] font-medium bg-white border border-brand-200 text-stone-600 px-2.5 py-1 rounded-full">
+                <i data-lucide="coffee" class="w-3.5 h-3.5 text-brand-600"></i> Ambiente Climatizado
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 4. CATÁLOGO DE UNHAS (COM BOTÃO "QUERO ESTE MODELO") -->
+      <!-- 4. CATÁLOGO DE UNHAS -->
       <section class="px-4 py-4">
         <div class="flex items-end justify-between mb-3">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Catálogo de Inspirações</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Catálogo de Inspirações</span>
             <h2 class="font-display font-bold text-xl text-stone-900 mt-0.5">Ideias para suas unhas</h2>
           </div>
           <span class="text-[11px] text-stone-400 font-medium">Escolha seu modelo</span>
@@ -215,7 +215,7 @@
 
       <!-- 5. CONVITE PARA VER OS ATENDIMENTOS -->
       <section class="px-4 py-4">
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 via-brand-500 to-rose-400 p-6 text-white shadow-lg shadow-brand-500/20">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 via-brand-500 to-brand-400 p-6 text-white shadow-lg shadow-brand-500/20">
           <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/15 blur-xl"></div>
           <div class="absolute -left-6 -bottom-8 w-24 h-24 rounded-full bg-brand-900/20 blur-lg"></div>
 
@@ -229,7 +229,7 @@
             <p class="text-xs text-brand-50 leading-relaxed mt-1.5">
               Veja cada procedimento explicado em detalhes, durabilidade, fotos reais de clientes e agende sozinha em menos de 1 minuto.
             </p>
-            <button onclick="switchTab('atendimentos')" class="mt-4 w-full bg-white text-brand-700 hover:bg-brand-50 active:scale-[0.99] font-bold text-xs py-3 px-4 rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2">
+            <button onclick="switchTab('atendimentos')" class="mt-4 w-full bg-white text-brand-800 hover:bg-brand-50 active:scale-[0.99] font-bold text-xs py-3 px-4 rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2">
               <span>Explorar Todos os Atendimentos</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
@@ -242,7 +242,7 @@
     <!-- ================= VIEW 2: ABA DE ATENDIMENTOS ================= -->
     <section id="view-atendimentos" class="hidden view-transition px-4 pt-5 pb-6">
       <div class="mb-4">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Menu de Procedimentos</span>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Menu de Procedimentos</span>
         <h2 class="font-display font-bold text-xl text-stone-900 mt-0.5">Nossos Atendimentos</h2>
         <p class="text-xs text-stone-500 mt-0.5">
           Toque em um procedimento para ver explicação completa, cuidados e depoimentos.
@@ -257,40 +257,37 @@
       <div id="service-detail-content"></div>
     </section>
 
-    <!-- ================= VIEW 4: ABA "MEUS AGENDAMENTOS" (TEMPO REAL + HISTÓRICO) ================= -->
+    <!-- ================= VIEW 4: ABA "MEUS AGENDAMENTOS" ================= -->
     <section id="view-agendamentos" class="hidden view-transition px-4 pt-5 pb-8 space-y-5">
       <div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Acompanhamento ao Vivo</span>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Acompanhamento ao Vivo</span>
         <h2 class="font-display font-bold text-xl text-stone-900 mt-0.5">Meus Agendamentos</h2>
         <p class="text-xs text-stone-500 mt-0.5">
           Acompanhe a confirmação do seu horário em tempo real e veja seu histórico.
         </p>
       </div>
 
-      <!-- Consulta rápida por WhatsApp (caso a cliente troque de aparelho) -->
-      <form onsubmit="lookupBookingsByPhone(event)" class="bg-nude-50 border border-brand-100 rounded-3xl p-3.5 space-y-2">
-        <label class="block text-[11px] font-semibold text-stone-600">
+      <form onsubmit="lookupBookingsByPhone(event)" class="bg-brand-100/50 border border-brand-200 rounded-3xl p-3.5 space-y-2">
+        <label class="block text-[11px] font-semibold text-stone-700">
           Usando outro celular? Digite seu WhatsApp para localizar seus horários:
         </label>
         <div class="flex gap-2">
           <input type="tel" id="lookup-phone-input" placeholder="(84) 99999-9999" required class="flex-1 rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs focus:outline-none focus:border-brand-500" />
-          <button type="submit" class="bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold px-4 py-2 rounded-xl transition-colors">
+          <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition-colors">
             Buscar
           </button>
         </div>
       </form>
 
-      <!-- Agendamentos em Aberto / Próximos -->
       <div class="space-y-2.5">
         <h3 class="text-xs font-bold uppercase tracking-wider text-stone-700 flex items-center gap-1.5">
-          <i data-lucide="calendar-clock" class="w-4 h-4 text-brand-500"></i>
+          <i data-lucide="calendar-clock" class="w-4 h-4 text-brand-600"></i>
           <span>Agendamentos em Aberto</span>
         </h3>
         <div id="client-upcoming-list" class="space-y-3"></div>
       </div>
 
-      <!-- Histórico de Atendimentos Passados -->
-      <div class="space-y-2.5 pt-2 border-t border-brand-100">
+      <div class="space-y-2.5 pt-2 border-t border-brand-200">
         <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
           <i data-lucide="history" class="w-4 h-4 text-stone-400"></i>
           <span>Histórico de Atendimentos</span>
@@ -299,35 +296,35 @@
       </div>
     </section>
 
-    <!-- ================= BARRA INFERIOR FIXA CENTRALIZADA (4 ITENS SIMÉTRICOS) ================= -->
-    <footer class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-brand-100 py-2">
+    <!-- ================= BARRA INFERIOR FIXA ================= -->
+    <footer class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-brand-100/90 backdrop-blur-md border-t border-brand-200 py-2">
       <div class="grid grid-cols-4 items-center w-full">
-        <button onclick="switchTab('inicio')" id="tab-bar-inicio" class="flex flex-col items-center justify-center gap-1 text-brand-600 transition-colors">
+        <button onclick="switchTab('inicio')" id="tab-bar-inicio" class="flex flex-col items-center justify-center gap-1 text-brand-700 transition-colors">
           <i data-lucide="sparkles" class="w-5 h-5"></i>
           <span class="text-[10px] font-bold">Início</span>
         </button>
 
-        <button onclick="switchTab('atendimentos')" id="tab-bar-atendimentos" class="flex flex-col items-center justify-center gap-1 text-stone-400 hover:text-brand-600 transition-colors">
+        <button onclick="switchTab('atendimentos')" id="tab-bar-atendimentos" class="flex flex-col items-center justify-center gap-1 text-stone-600 hover:text-brand-700 transition-colors">
           <i data-lucide="list-checks" class="w-5 h-5"></i>
           <span class="text-[10px] font-semibold">Serviços</span>
         </button>
 
-        <button onclick="switchTab('agendamentos')" id="tab-bar-agendamentos" class="relative flex flex-col items-center justify-center gap-1 text-stone-400 hover:text-brand-600 transition-colors">
+        <button onclick="switchTab('agendamentos')" id="tab-bar-agendamentos" class="relative flex flex-col items-center justify-center gap-1 text-stone-600 hover:text-brand-700 transition-colors">
           <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
           <span class="text-[10px] font-semibold">Meus Horários</span>
-          <span id="bar-bookings-dot" class="hidden absolute top-0 right-5 w-2 h-2 rounded-full bg-brand-500"></span>
+          <span id="bar-bookings-dot" class="hidden absolute top-0 right-5 w-2 h-2 rounded-full bg-brand-600"></span>
         </button>
 
-        <button onclick="openBookingModal()" class="flex flex-col items-center justify-center gap-1 text-brand-600 transition-colors">
-          <div class="w-7 h-7 rounded-full bg-brand-500 text-white flex items-center justify-center shadow-xs">
+        <button onclick="openBookingModal()" class="flex flex-col items-center justify-center gap-1 text-brand-700 transition-colors">
+          <div class="w-7 h-7 rounded-full bg-brand-600 text-white flex items-center justify-center shadow-xs">
             <i data-lucide="plus" class="w-4 h-4"></i>
           </div>
-          <span class="text-[10px] font-bold text-brand-600">Agendar</span>
+          <span class="text-[10px] font-bold text-brand-800">Agendar</span>
         </button>
       </div>
     </footer>
 
-    <!-- ================= MODAL DE DETALHE DA INSPIRAÇÃO ("QUERO ESTE MODELO") ================= -->
+    <!-- ================= MODAL DE DETALHE DA INSPIRAÇÃO ================= -->
     <div id="inspiration-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] overflow-y-auto animate-[fadeSlideIn_0.25s_ease-out]">
         <div class="relative">
@@ -337,22 +334,22 @@
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
           <div class="absolute bottom-4 left-4 right-4 text-white">
-            <span id="insp-modal-cat" class="inline-block px-2.5 py-0.5 rounded-full bg-brand-500 text-[10px] font-bold uppercase tracking-wider mb-1"></span>
+            <span id="insp-modal-cat" class="inline-block px-2.5 py-0.5 rounded-full bg-brand-600 text-[10px] font-bold uppercase tracking-wider mb-1"></span>
             <h3 id="insp-modal-title" class="font-display font-bold text-xl leading-tight"></h3>
           </div>
         </div>
 
         <div class="p-5 space-y-4">
-          <div id="insp-linked-service-box" class="bg-brand-50/70 border border-brand-100 rounded-2xl p-4 space-y-2">
+          <div id="insp-linked-service-box" class="bg-brand-100/50 border border-brand-200 rounded-2xl p-4 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Procedimento Indicado</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700">Procedimento Indicado</span>
               <span id="insp-srv-meta" class="text-xs font-bold text-stone-800"></span>
             </div>
             <h4 id="insp-srv-name" class="font-display font-bold text-base text-stone-900"></h4>
             <p id="insp-srv-desc" class="text-xs text-stone-600 leading-relaxed"></p>
           </div>
 
-          <button type="button" onclick="proceedFromInspirationToBooking()" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs py-3.5 rounded-2xl shadow-md shadow-brand-500/25 transition-all flex items-center justify-center gap-2">
+          <button type="button" onclick="proceedFromInspirationToBooking()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs py-3.5 rounded-2xl shadow-md shadow-brand-600/25 transition-all flex items-center justify-center gap-2">
             <i data-lucide="calendar-heart" class="w-4 h-4"></i>
             <span>Agendar com este Modelo</span>
           </button>
@@ -360,15 +357,15 @@
       </div>
     </div>
 
-    <!-- ================= MODAL RÁPIDO DE AGENDAMENTO (COM GRADE DE HORÁRIOS ESTILO BARBEARIA) ================= -->
+    <!-- ================= MODAL RÁPIDO DE AGENDAMENTO ================= -->
     <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center">
       <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[92vh] overflow-y-auto animate-[fadeSlideIn_0.25s_ease-out]">
         <div class="flex items-center justify-between pb-3 border-b border-brand-100">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Autoatendimento</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700">Autoatendimento</span>
             <h3 class="font-display font-bold text-lg text-stone-900">Agendar Horário</h3>
           </div>
-          <button onclick="closeBookingModal()" class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center">
+          <button onclick="closeBookingModal()" class="w-8 h-8 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -376,32 +373,29 @@
         <form onsubmit="handleQuickBooking(event)" class="mt-4 space-y-4">
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Procedimento desejado</label>
-            <select id="booking-service-select" onchange="updateAvailableTimes()" class="w-full rounded-xl border border-brand-200 bg-brand-50/40 px-3 py-2.5 text-xs font-medium text-stone-800 focus:outline-none focus:border-brand-500"></select>
+            <select id="booking-service-select" onchange="updateAvailableTimes()" class="w-full rounded-xl border border-brand-200 bg-brand-50 px-3 py-2.5 text-xs font-medium text-stone-800 focus:outline-none focus:border-brand-500"></select>
           </div>
 
-          <!-- Inspiração Atrelada -->
-          <div id="selected-inspiration-badge" class="hidden bg-brand-50 border border-brand-200 rounded-xl p-2.5 flex items-center justify-between">
+          <div id="selected-inspiration-badge" class="hidden bg-brand-100/60 border border-brand-200 rounded-xl p-2.5 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
               <img id="selected-inspiration-img" src="" class="w-9 h-9 rounded-lg object-cover border border-brand-200" />
               <div>
-                <span class="text-[10px] font-bold uppercase text-brand-500 block">Modelo Escolhido</span>
+                <span class="text-[10px] font-bold uppercase text-brand-700 block">Modelo Escolhido</span>
                 <strong id="selected-inspiration-name" class="text-xs text-brand-900"></strong>
               </div>
             </div>
-            <button type="button" onclick="clearSavedInspiration()" class="text-[11px] text-brand-600 underline">Remover</button>
+            <button type="button" onclick="clearSavedInspiration()" class="text-[11px] text-brand-700 underline">Remover</button>
           </div>
 
-          <!-- Data -->
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Escolha a Data</label>
             <input type="date" id="booking-date" onchange="updateAvailableTimes()" required class="w-full rounded-xl border border-brand-200 px-3 py-2.5 text-xs font-semibold text-stone-800 focus:outline-none focus:border-brand-500" />
           </div>
 
-          <!-- Grade Visual de Horários Disponíveis (Estilo Barbearia) -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label class="block text-xs font-semibold text-stone-700">Horários Disponíveis</label>
-              <span id="selected-slot-indicator" class="text-[11px] font-bold text-brand-600">Selecione um horário</span>
+              <span id="selected-slot-indicator" class="text-[11px] font-bold text-brand-700">Selecione um horário</span>
             </div>
             <input type="hidden" id="booking-time" required />
             <div id="booking-time-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-44 overflow-y-auto p-1"></div>
@@ -418,7 +412,7 @@
             </div>
           </div>
 
-          <button type="submit" id="btn-submit-booking" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs py-3.5 rounded-2xl shadow-md shadow-brand-500/25 transition-all">
+          <button type="submit" id="btn-submit-booking" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs py-3.5 rounded-2xl shadow-md shadow-brand-600/25 transition-all">
             Confirmar Agendamento
           </button>
         </form>
@@ -462,17 +456,17 @@
         ctx.closePath();
         ctx.clip();
 
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = '#FFDAE6';
         ctx.fillRect(0, 0, size, size);
 
-        const padding = 12;
+        const padding = 10;
         ctx.drawImage(img, padding, padding, size - padding * 2, size - padding * 2);
         ctx.restore();
 
         ctx.beginPath();
         ctx.arc(size / 2, size / 2, size / 2 - 2, 0, Math.PI * 2);
         ctx.lineWidth = 4;
-        ctx.strokeStyle = '#FECDD8';
+        ctx.strokeStyle = '#FFB8CE';
         ctx.stroke();
 
         const faviconLink = document.getElementById('circular-favicon');
@@ -536,7 +530,7 @@
       carrossel: [...DEFAULT_DATA.carrossel],
       catalogoUnhas: [...DEFAULT_DATA.catalogoUnhas],
       procedimentos: [...DEFAULT_DATA.procedimentos],
-      expediente: { inicio: '08:00', fim: '20:00', tma: 60 },
+      expediente: { inicio: '08:00', fim: '18:00', tma: 60 },
       agendaConfig: {},
       agendamentosMap: {},
       agendamentos: []
@@ -548,7 +542,6 @@
     let activeServiceId = null;
     let deepLinkHandled = false;
 
-    /* ================= RECONHECIMENTO AUTOMÁTICO DA CLIENTE & TEMPO REAL ================= */
     function normalizePhone(phone) {
       const digits = (phone || '').replace(/\D/g, '');
       return digits.length >= 8 ? digits.slice(-8) : digits;
@@ -604,7 +597,6 @@
       navDot.classList.toggle('hidden', upcoming.length === 0);
       barDot.classList.toggle('hidden', upcoming.length === 0);
 
-      // Banner de destaque na Home
       if (upcoming.length > 0) {
         const next = upcoming[0];
         const dataBR = next.data.split('-').reverse().join('/');
@@ -616,12 +608,12 @@
           <div>
             <p class="text-xs text-stone-500">Olá, <strong class="text-stone-800">${next.cliente}</strong>!</p>
             <h3 class="font-display font-bold text-base text-stone-900 mt-0.5">${next.servicoNome}</h3>
-            <p class="text-xs font-semibold text-brand-600 mt-0.5">
+            <p class="text-xs font-semibold text-brand-700 mt-0.5">
               Dia ${dataBR} às ${next.horario} • R$ ${valorFormatado}
             </p>
-            ${next.inspiracao ? `<span class="inline-block mt-1.5 text-[11px] bg-brand-50 text-brand-700 px-2.5 py-0.5 rounded-full">Modelo: ${next.inspiracao}</span>` : ''}
+            ${next.inspiracao ? `<span class="inline-block mt-1.5 text-[11px] bg-brand-100 text-brand-800 px-2.5 py-0.5 rounded-full">Modelo: ${next.inspiracao}</span>` : ''}
           </div>
-          <div class="pt-2.5 border-t border-brand-100 flex items-center justify-between">
+          <div class="pt-2.5 border-t border-brand-200/70 flex items-center justify-between">
             ${isConfirmed ? `
               <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-full">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
@@ -640,55 +632,53 @@
         banner.classList.add('hidden');
       }
 
-      // Aba Meus Agendamentos -> Em Aberto
       if (upcomingList) {
         upcomingList.innerHTML = upcoming.length > 0 ? upcoming.map(b => {
           const dataBR = b.data.split('-').reverse().join('/');
           const valorFormatado = Number(b.valor || 0).toFixed(2).replace('.', ',');
           const isConfirmed = b.status === 'confirmado';
           return `
-            <div class="bg-white border ${isConfirmed ? 'border-emerald-200 bg-emerald-50/20' : 'border-brand-100'} rounded-3xl p-4 shadow-2xs space-y-2.5">
+            <div class="bg-white border ${isConfirmed ? 'border-emerald-200 bg-emerald-50/20' : 'border-brand-200'} rounded-3xl p-4 shadow-2xs space-y-2.5">
               <div class="flex items-center justify-between">
-                <span class="bg-brand-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">${dataBR} • ${b.horario}</span>
+                <span class="bg-brand-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">${dataBR} • ${b.horario}</span>
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isConfirmed ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
                   ${isConfirmed ? 'Confirmado' : 'Aguardando Confirmação'}
                 </span>
               </div>
               <div>
                 <h4 class="font-display font-bold text-base text-stone-900">${b.servicoNome}</h4>
-                <p class="text-xs text-stone-600">Valor: <strong class="text-brand-600">R$ ${valorFormatado}</strong> • Cliente: ${b.cliente}</p>
+                <p class="text-xs text-stone-600">Valor: <strong class="text-brand-700">R$ ${valorFormatado}</strong> • Cliente: ${b.cliente}</p>
                 ${b.inspiracao ? `
-                  <div class="inline-flex items-center gap-1.5 mt-1.5 bg-brand-50 px-2.5 py-1 rounded-xl">
+                  <div class="inline-flex items-center gap-1.5 mt-1.5 bg-brand-100/70 px-2.5 py-1 rounded-xl">
                     ${b.inspiracaoImagem ? `<img src="${b.inspiracaoImagem}" class="w-5 h-5 rounded object-cover" />` : ''}
-                    <span class="text-[11px] text-brand-800 font-medium">Modelo: <strong>${b.inspiracao}</strong></span>
+                    <span class="text-[11px] text-brand-900 font-medium">Modelo: <strong>${b.inspiracao}</strong></span>
                   </div>
                 ` : ''}
               </div>
             </div>
           `;
         }).join('') : `
-          <div class="bg-nude-50 border border-brand-100 rounded-3xl p-5 text-center space-y-2">
+          <div class="bg-brand-50 border border-brand-200 rounded-3xl p-5 text-center space-y-2">
             <p class="text-xs text-stone-500">Você não possui horários em aberto no momento.</p>
-            <button onclick="openBookingModal()" class="bg-brand-500 text-white text-xs font-bold px-4 py-2 rounded-full">
+            <button onclick="openBookingModal()" class="bg-brand-600 text-white text-xs font-bold px-4 py-2 rounded-full">
               Agendar Agora
             </button>
           </div>
         `;
       }
 
-      // Aba Meus Agendamentos -> Histórico
       if (historyList) {
         historyList.innerHTML = history.length > 0 ? history.map(b => {
           const dataBR = b.data.split('-').reverse().join('/');
           const valorFormatado = Number(b.valor || 0).toFixed(2).replace('.', ',');
           return `
-            <div class="bg-nude-50 border border-stone-200/80 rounded-2xl p-3.5 flex items-center justify-between gap-2 opacity-90">
+            <div class="bg-brand-50 border border-brand-200/80 rounded-2xl p-3.5 flex items-center justify-between gap-2 opacity-90">
               <div>
                 <span class="text-[11px] font-bold text-stone-500">${dataBR} às ${b.horario}</span>
                 <h4 class="font-display font-bold text-sm text-stone-800">${b.servicoNome}</h4>
                 <p class="text-[11px] text-stone-500">R$ ${valorFormatado} ${b.inspiracao ? `• ${b.inspiracao}` : ''}</p>
               </div>
-              <button onclick="openBookingModal('${b.servicoId}')" class="text-[11px] font-bold text-brand-600 bg-brand-50 hover:bg-brand-100 px-3 py-1.5 rounded-full shrink-0">
+              <button onclick="openBookingModal('${b.servicoId}')" class="text-[11px] font-bold text-brand-700 bg-brand-100 hover:bg-brand-200 px-3 py-1.5 rounded-full shrink-0">
                 Agendar de novo
               </button>
             </div>
@@ -710,7 +700,6 @@
       renderClientLiveStatus();
     };
 
-    /* ================= COMPRESSÃO DE IMAGEM ================= */
     function compressImageToBase64(file, maxWidth = 600) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -731,7 +720,6 @@
       });
     }
 
-    /* ================= LISTENERS EM TEMPO REAL DO FIREBASE ================= */
     function initFirebaseListeners() {
       onValue(ref(db, 'carrossel'), (snap) => {
         const val = snap.val();
@@ -822,7 +810,7 @@
           <img src="${slide.image}" alt="${slide.title}" class="w-full h-full object-cover" draggable="false" />
           <div class="absolute inset-0 carousel-gradient"></div>
           <div class="absolute bottom-0 left-0 right-0 p-5 pr-20 text-white z-10">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-500/90 text-[10px] font-bold uppercase tracking-wider mb-1.5 shadow-xs">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-600/90 text-[10px] font-bold uppercase tracking-wider mb-1.5 shadow-xs">
               ${slide.tag}
             </span>
             <h2 class="font-display font-bold text-xl sm:text-2xl leading-tight text-white drop-shadow-xs">
@@ -839,7 +827,7 @@
         <button 
           onclick="goToSlide(${idx})" 
           aria-label="Ir para foto ${idx + 1}"
-          class="carousel-dot h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-5 bg-brand-400' : 'w-2 bg-white/60'}">
+          class="carousel-dot h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-5 bg-brand-300' : 'w-2 bg-white/60'}">
         </button>
       `).join('');
 
@@ -850,9 +838,9 @@
         document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
           if (idx === activeIndex) {
             dot.classList.remove('w-2', 'bg-white/60');
-            dot.classList.add('w-5', 'bg-brand-400');
+            dot.classList.add('w-5', 'bg-brand-300');
           } else {
-            dot.classList.remove('w-5', 'bg-brand-400');
+            dot.classList.remove('w-5', 'bg-brand-300');
             dot.classList.add('w-2', 'bg-white/60');
           }
         });
@@ -864,16 +852,13 @@
       container.scrollTo({ left: index * container.offsetWidth, behavior: 'smooth' });
     };
 
-    /* ================= CATÁLOGO DE INSPIRAÇÕES ("QUERO ESTE MODELO") ================= */
     function renderCatalogFilters() {
       const container = document.getElementById('catalog-filters');
       const categoriesMap = new Map();
       STUDIO_DATA.catalogoUnhas.forEach(item => {
         if (!item.categoria) return;
         const key = item.categoria.trim().toLowerCase();
-        if (!categoriesMap.has(key)) {
-          categoriesMap.set(key, item.categoria.trim());
-        }
+        if (!categoriesMap.has(key)) categoriesMap.set(key, item.categoria.trim());
       });
 
       const buttons = [
@@ -885,7 +870,7 @@
         const isActive = currentFilter === b.key;
         return `
           <button onclick="filterCatalog('${b.key}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all ${
-            isActive ? 'bg-brand-500 text-white' : 'bg-brand-50 text-brand-700 hover:bg-brand-100'
+            isActive ? 'bg-brand-600 text-white' : 'bg-brand-100/70 text-brand-800 hover:bg-brand-100'
           }">
             ${b.label}
           </button>
@@ -900,18 +885,18 @@
         : STUDIO_DATA.catalogoUnhas.filter(item => (item.categoria || '').trim().toLowerCase() === currentFilter);
 
       grid.innerHTML = items.map(item => `
-        <div onclick="openInspirationModal('${item.id}')" class="group rounded-2xl overflow-hidden bg-white border border-brand-100 hover:border-brand-300 shadow-xs cursor-pointer transition-all flex flex-col">
+        <div onclick="openInspirationModal('${item.id}')" class="group rounded-2xl overflow-hidden bg-white border border-brand-200 hover:border-brand-400 shadow-xs cursor-pointer transition-all flex flex-col">
           <div class="aspect-[4/5] w-full overflow-hidden">
             <img src="${item.imagem}" alt="${item.titulo}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           </div>
 
           <div class="p-2.5 flex-1 flex flex-col justify-between gap-2">
             <div>
-              <span class="text-[10px] font-semibold text-brand-500 uppercase tracking-wide">${item.categoria}</span>
+              <span class="text-[10px] font-semibold text-brand-700 uppercase tracking-wide">${item.categoria}</span>
               <h3 class="text-xs font-bold text-stone-800 truncate mt-0.5">${item.titulo}</h3>
             </div>
 
-            <button type="button" class="w-full bg-brand-50 group-hover:bg-brand-500 text-brand-700 group-hover:text-white text-[11px] font-bold py-2 px-2.5 rounded-xl transition-colors flex items-center justify-center gap-1">
+            <button type="button" class="w-full bg-brand-100/80 group-hover:bg-brand-600 text-brand-800 group-hover:text-white text-[11px] font-bold py-2 px-2.5 rounded-xl transition-colors flex items-center justify-center gap-1">
               <i data-lucide="sparkles" class="w-3 h-3"></i>
               <span>Quero este modelo</span>
             </button>
@@ -953,9 +938,7 @@
       lucide.createIcons();
     };
 
-    window.closeInspirationModal = () => {
-      document.getElementById('inspiration-modal').classList.add('hidden');
-    };
+    window.closeInspirationModal = () => document.getElementById('inspiration-modal').classList.add('hidden');
 
     window.proceedFromInspirationToBooking = () => {
       if (!previewingInspiration) return;
@@ -965,16 +948,15 @@
       openBookingModal(targetServiceId);
     };
 
-    /* ================= ABA DE ATENDIMENTOS ================= */
     function renderServicesList() {
       const list = document.getElementById('services-list');
       list.innerHTML = STUDIO_DATA.procedimentos.map(proc => `
-        <article onclick="openServiceDetail('${proc.id}')" class="bg-white border border-brand-100 hover:border-brand-300 rounded-3xl p-3.5 shadow-xs hover:shadow-md transition-all cursor-pointer flex gap-3.5 items-center group">
+        <article onclick="openServiceDetail('${proc.id}')" class="bg-white border border-brand-200 hover:border-brand-400 rounded-3xl p-3.5 shadow-xs hover:shadow-md transition-all cursor-pointer flex gap-3.5 items-center group">
           <img src="${proc.capa}" alt="${proc.nome}" class="w-24 h-24 rounded-2xl object-cover shrink-0 group-hover:scale-[1.03] transition-transform" />
           
           <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 text-[11px] font-semibold text-brand-600">
-              <span class="bg-brand-50 px-2 py-0.5 rounded-full flex items-center gap-1">
+            <div class="flex items-center gap-2 text-[11px] font-semibold text-brand-700">
+              <span class="bg-brand-100 px-2 py-0.5 rounded-full flex items-center gap-1">
                 <i data-lucide="clock" class="w-3 h-3"></i> ${proc.duracaoTexto}
               </span>
               <span>•</span>
@@ -989,7 +971,7 @@
               ${proc.resumo}
             </p>
 
-            <div class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 group-hover:translate-x-0.5 transition-transform">
+            <div class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-brand-700 group-hover:translate-x-0.5 transition-transform">
               <span>Ver detalhes e fotos</span>
               <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
             </div>
@@ -1018,7 +1000,7 @@
 
           <div class="absolute bottom-4 left-4 right-4 text-white">
             <div class="flex items-center gap-2 mb-1">
-              <span class="bg-brand-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              <span class="bg-brand-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
                 R$ ${Number(proc.preco).toFixed(2).replace('.', ',')}
               </span>
               <span class="bg-white/20 backdrop-blur-xs text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1">
@@ -1030,8 +1012,8 @@
         </div>
 
         <div class="px-4 pt-5 space-y-5">
-          <div class="bg-brand-50/60 border border-brand-100 rounded-2xl p-4">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-brand-700 flex items-center gap-1.5 mb-2">
+          <div class="bg-brand-100/50 border border-brand-200 rounded-2xl p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-brand-800 flex items-center gap-1.5 mb-2">
               <i data-lucide="sparkles" class="w-4 h-4"></i> Como funciona o procedimento
             </h3>
             <p class="text-sm text-stone-700 leading-relaxed">${proc.explicacao}</p>
@@ -1040,12 +1022,12 @@
           ${proc.curiosidades && proc.curiosidades.length ? `
             <div>
               <h3 class="text-xs font-bold uppercase tracking-wider text-stone-800 flex items-center gap-1.5 mb-2.5">
-                <i data-lucide="lightbulb" class="w-4 h-4 text-brand-500"></i> Curiosidades & Durabilidade
+                <i data-lucide="lightbulb" class="w-4 h-4 text-brand-600"></i> Curiosidades & Durabilidade
               </h3>
               <ul class="space-y-2">
                 ${proc.curiosidades.map(c => `
-                  <li class="flex items-start gap-2.5 text-xs text-stone-600 bg-white border border-brand-100 p-3 rounded-xl">
-                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i>
+                  <li class="flex items-start gap-2.5 text-xs text-stone-600 bg-white border border-brand-200 p-3 rounded-xl">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
                     <span>${c}</span>
                   </li>
                 `).join('')}
@@ -1057,30 +1039,30 @@
             <h3 class="text-xs font-bold uppercase tracking-wider text-stone-800 mb-2.5">Galeria do Procedimento</h3>
             <div class="grid grid-cols-2 gap-2.5">
               ${proc.galeria.map(img => `
-                <img src="${img}" class="w-full h-36 object-cover rounded-2xl border border-brand-100" />
+                <img src="${img}" class="w-full h-36 object-cover rounded-2xl border border-brand-200" />
               `).join('')}
             </div>
           </div>
 
-          <button onclick="openBookingModal('${proc.id}')" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs py-3.5 rounded-2xl shadow-md shadow-brand-500/25 transition-all flex items-center justify-center gap-2">
+          <button onclick="openBookingModal('${proc.id}')" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs py-3.5 rounded-2xl shadow-md shadow-brand-600/25 transition-all flex items-center justify-center gap-2">
             <i data-lucide="calendar-check" class="w-4 h-4"></i>
             <span>Agendar ${proc.nome}</span>
           </button>
 
-          <div class="pt-4 border-t border-brand-100">
+          <div class="pt-4 border-t border-brand-200">
             <div class="flex items-center justify-between mb-3">
               <div>
                 <h3 class="font-display font-bold text-lg text-stone-900">Depoimentos & Resultados</h3>
                 <p class="text-[11px] text-stone-500">Avaliações reais de quem já fez este procedimento</p>
               </div>
-              <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full">
+              <span class="text-xs font-bold text-brand-700 bg-brand-100 px-2.5 py-1 rounded-full">
                 ${proc.depoimentos.length} ${proc.depoimentos.length === 1 ? 'avaliação' : 'avaliações'}
               </span>
             </div>
 
             <div class="space-y-3 mb-4">
               ${proc.depoimentos.length > 0 ? proc.depoimentos.map(dep => `
-                <div class="bg-nude-50 border border-brand-100 rounded-2xl p-3.5">
+                <div class="bg-brand-50 border border-brand-200 rounded-2xl p-3.5">
                   <div class="flex items-center justify-between mb-1.5">
                     <span class="text-xs font-bold text-stone-800">${dep.cliente}</span>
                     <span class="text-[10px] text-stone-400">${dep.data}</span>
@@ -1094,7 +1076,7 @@
                   ` : ''}
                 </div>
               `).join('') : `
-                <p class="text-xs text-stone-400 italic bg-nude-50 p-4 rounded-2xl text-center">
+                <p class="text-xs text-stone-400 italic bg-brand-50 p-4 rounded-2xl text-center">
                   Ainda não há depoimentos neste procedimento. Seja a primeira a avaliar!
                 </p>
               `}
@@ -1102,17 +1084,17 @@
 
             <form onsubmit="handleAddReview(event, '${proc.id}')" class="bg-white border border-brand-200 rounded-2xl p-4 space-y-3">
               <h4 class="text-xs font-bold text-brand-800">Já fez esse procedimento? Conte sua experiência</h4>
-              <input type="text" id="review-name" placeholder="Seu nome" required class="w-full rounded-xl border border-brand-100 bg-nude-50 px-3 py-2 text-xs" />
-              <textarea id="review-text" rows="2" placeholder="O que achou do resultado e durabilidade?" required class="w-full rounded-xl border border-brand-100 bg-nude-50 px-3 py-2 text-xs"></textarea>
+              <input type="text" id="review-name" placeholder="Seu nome" required class="w-full rounded-xl border border-brand-200 bg-brand-50 px-3 py-2 text-xs" />
+              <textarea id="review-text" rows="2" placeholder="O que achou do resultado e durabilidade?" required class="w-full rounded-xl border border-brand-200 bg-brand-50 px-3 py-2 text-xs"></textarea>
               <div>
-                <label class="flex items-center gap-2 text-[11px] font-semibold text-brand-600 cursor-pointer">
+                <label class="flex items-center gap-2 text-[11px] font-semibold text-brand-700 cursor-pointer">
                   <i data-lucide="camera" class="w-4 h-4"></i>
                   <span>Anexar foto do resultado (opcional)</span>
                   <input type="file" id="review-photo" accept="image/*" class="hidden" onchange="previewReviewFileName(this)" />
                 </label>
                 <span id="review-file-label" class="text-[10px] text-stone-400 block mt-0.5"></span>
               </div>
-              <button type="submit" id="btn-submit-review" class="w-full bg-brand-100 hover:bg-brand-200 text-brand-800 font-bold text-xs py-2.5 rounded-xl transition-colors">
+              <button type="submit" id="btn-submit-review" class="w-full bg-brand-100 hover:bg-brand-200 text-brand-900 font-bold text-xs py-2.5 rounded-xl transition-colors">
                 Publicar Depoimento
               </button>
             </form>
@@ -1165,7 +1147,6 @@
       }
     };
 
-    /* ================= NAVEGAÇÃO ENTRE AS ABAS ================= */
     window.switchTab = (tab) => {
       activeServiceId = null;
       document.getElementById('view-detalhe').classList.add('hidden');
@@ -1176,22 +1157,22 @@
         const navBtn = document.getElementById(`nav-${t}`);
         if (navBtn) {
           if (t === tab) {
-            navBtn.classList.remove('bg-brand-50', 'text-brand-700', 'hover:bg-brand-100');
-            navBtn.classList.add('bg-brand-500', 'text-white', 'shadow-sm');
+            navBtn.classList.remove('bg-white/80', 'text-brand-800', 'hover:bg-white');
+            navBtn.classList.add('bg-brand-600', 'text-white', 'shadow-sm');
           } else {
-            navBtn.classList.remove('bg-brand-500', 'text-white', 'shadow-sm');
-            navBtn.classList.add('bg-brand-50', 'text-brand-700', 'hover:bg-brand-100');
+            navBtn.classList.remove('bg-brand-600', 'text-white', 'shadow-sm');
+            navBtn.classList.add('bg-white/80', 'text-brand-800', 'hover:bg-white');
           }
         }
 
         const barBtn = document.getElementById(`tab-bar-${t}`);
         if (barBtn) {
           if (t === tab) {
-            barBtn.classList.remove('text-stone-400');
-            barBtn.classList.add('text-brand-600');
+            barBtn.classList.remove('text-stone-600');
+            barBtn.classList.add('text-brand-700');
           } else {
-            barBtn.classList.remove('text-brand-600');
-            barBtn.classList.add('text-stone-400');
+            barBtn.classList.remove('text-brand-700');
+            barBtn.classList.add('text-stone-600');
           }
         }
       });
@@ -1200,7 +1181,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    /* ================= GRADE DE HORÁRIOS ESTILO BARBEARIA ================= */
     function timeToMinutes(t) {
       const [h, m] = t.split(':').map(Number);
       return h * 60 + m;
@@ -1218,9 +1198,9 @@
 
       document.querySelectorAll('.slot-pill').forEach(btn => {
         if (btn.dataset.slot === slot) {
-          btn.className = 'slot-pill py-2.5 px-2 rounded-xl text-xs font-bold bg-brand-500 text-white shadow-sm ring-2 ring-brand-500/30 transition-all';
+          btn.className = 'slot-pill py-2.5 px-2 rounded-xl text-xs font-bold bg-brand-600 text-white shadow-sm ring-2 ring-brand-500/30 transition-all';
         } else {
-          btn.className = 'slot-pill py-2.5 px-2 rounded-xl text-xs font-semibold bg-brand-50/70 hover:bg-brand-100 text-brand-800 border border-brand-200/70 transition-all';
+          btn.className = 'slot-pill py-2.5 px-2 rounded-xl text-xs font-semibold bg-brand-100/60 hover:bg-brand-100 text-brand-900 border border-brand-200 transition-all';
         }
       });
     };
@@ -1240,24 +1220,20 @@
       const date = dateInput.value;
       const proc = STUDIO_DATA.procedimentos.find(p => p.id === srvSelect.value);
       const duration = proc ? Number(proc.duracaoMin) : 60;
-      const dayCfg = STUDIO_DATA.agendaConfig[date] || { folga: false, extras: [] };
+      const dayCfg = STUDIO_DATA.agendaConfig[date] || { folga: false };
 
       if (dayCfg.folga) {
         timeGrid.innerHTML = `<p class="col-span-full text-xs text-rose-600 font-semibold bg-rose-50 p-3 rounded-xl text-center">Estúdio fechado nesta data.</p>`;
         return;
       }
 
-     const expStart = timeToMinutes(dayCfg.inicio || STUDIO_DATA.expediente.inicio || '08:00');
-const expEnd = timeToMinutes(dayCfg.fim || STUDIO_DATA.expediente.fim || '18:00');
-const tmaStep = Math.max(15, Number(STUDIO_DATA.expediente.tma || 60));
+      const expStart = timeToMinutes(dayCfg.inicio || STUDIO_DATA.expediente.inicio || '08:00');
+      const expEnd = timeToMinutes(dayCfg.fim || STUDIO_DATA.expediente.fim || '18:00');
+      const tmaStep = Math.max(15, Number(STUDIO_DATA.expediente.tma || 60));
 
-let candidateSlots = [];
-for (let m = expStart; m + duration <= expEnd; m += tmaStep) {
-  candidateSlots.push(minutesToTime(m));
-}
-
-      if (dayCfg.extras && dayCfg.extras.length) {
-        candidateSlots = Array.from(new Set([...candidateSlots, ...dayCfg.extras])).sort();
+      let candidateSlots = [];
+      for (let m = expStart; m + duration <= expEnd; m += tmaStep) {
+        candidateSlots.push(minutesToTime(m));
       }
 
       const now = new Date();
@@ -1279,13 +1255,13 @@ for (let m = expStart; m + duration <= expEnd; m += tmaStep) {
       });
 
       if (!freeSlots.length) {
-        timeGrid.innerHTML = `<p class="col-span-full text-xs text-stone-400 bg-nude-50 p-3 rounded-xl text-center">Sem horários livres neste dia.</p>`;
+        timeGrid.innerHTML = `<p class="col-span-full text-xs text-stone-400 bg-brand-50 p-3 rounded-xl text-center">Sem horários livres neste dia.</p>`;
         return;
       }
 
       timeGrid.innerHTML = freeSlots.map(s => `
         <button type="button" data-slot="${s}" onclick="selectTimeSlot('${s}')"
-          class="slot-pill py-2.5 px-2 rounded-xl text-xs font-semibold bg-brand-50/70 hover:bg-brand-100 text-brand-800 border border-brand-200/70 transition-all">
+          class="slot-pill py-2.5 px-2 rounded-xl text-xs font-semibold bg-brand-100/60 hover:bg-brand-100 text-brand-900 border border-brand-200 transition-all">
           ${s}
         </button>
       `).join('');
@@ -1322,7 +1298,6 @@ for (let m = expStart; m + duration <= expEnd; m += tmaStep) {
       const badgeName = document.getElementById('selected-inspiration-name');
       const badgeImg = document.getElementById('selected-inspiration-img');
 
-      // Preenche nome e WhatsApp caso a cliente já tenha agendado antes neste celular
       const mem = getSavedClientMemory();
       if (mem.name && !document.getElementById('booking-client-name').value) {
         document.getElementById('booking-client-name').value = mem.name;
@@ -1389,7 +1364,6 @@ for (let m = expStart; m + duration <= expEnd; m += tmaStep) {
           criadoEm: new Date().toISOString()
         });
 
-        // Salva no navegador da cliente para reconhecimento automático sem login
         const mem = getSavedClientMemory();
         mem.name = client;
         mem.phone = whatsapp;
