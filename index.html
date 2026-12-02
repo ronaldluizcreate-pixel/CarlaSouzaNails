@@ -214,7 +214,7 @@
               Seu Próximo Atendimento
             </span>
             <button onclick="switchTab('agendamentos')" class="text-[11px] font-semibold text-brand-600 hover:underline">
-              Ver histórico completo
+              Ver cartão fidelidade
             </button>
           </div>
           <div id="live-booking-card-body"></div>
@@ -287,7 +287,7 @@
         <div class="space-y-3.5">
           <div class="relative flex gap-3.5 items-start"><span class="step-line"></span><div class="w-10 h-10 rounded-full bg-brand-500 text-white font-display font-bold grid place-items-center shrink-0 shadow-md shadow-brand-500/25 relative z-10">1</div><div><p class="text-sm font-bold text-stone-800">Escolha seu modelo</p><p class="text-xs text-stone-500 leading-relaxed">Navegue pelo catálogo e toque em “Quero este modelo”.</p></div></div>
           <div class="relative flex gap-3.5 items-start"><span class="step-line"></span><div class="w-10 h-10 rounded-full bg-brand-500 text-white font-display font-bold grid place-items-center shrink-0 shadow-md shadow-brand-500/25 relative z-10">2</div><div><p class="text-sm font-bold text-stone-800">Selecione o horário</p><p class="text-xs text-stone-500 leading-relaxed">Veja apenas os horários realmente livres, em tempo real.</p></div></div>
-          <div class="relative flex gap-3.5 items-start"><div class="w-10 h-10 rounded-full bg-brand-500 text-white font-display font-bold grid place-items-center shrink-0 shadow-md shadow-brand-500/25 relative z-10">3</div><div><p class="text-sm font-bold text-stone-800">Receba a confirmação</p><p class="text-xs text-stone-500 leading-relaxed">Acompanhe o status ao vivo na aba “Meus Horários”.</p></div></div>
+          <div class="relative flex gap-3.5 items-start"><div class="w-10 h-10 rounded-full bg-brand-500 text-white font-display font-bold grid place-items-center shrink-0 shadow-md shadow-brand-500/25 relative z-10">3</div><div><p class="text-sm font-bold text-stone-800">Acumule carimbos</p><p class="text-xs text-stone-500 leading-relaxed">A cada atendimento finalizado, ganhe 1 carimbo no seu cartão fidelidade.</p></div></div>
         </div>
       </section>
 
@@ -349,19 +349,60 @@
       <div id="service-detail-content"></div>
     </section>
 
-    <!-- ================= VIEW 4: ABA "MEUS AGENDAMENTOS" ================= -->
+    <!-- ================= VIEW 4: ABA "MEUS AGENDAMENTOS" + CARTÃO FIDELIDADE ================= -->
     <section id="view-agendamentos" class="hidden view-transition px-4 pt-5 pb-8 space-y-5">
       <div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Acompanhamento ao Vivo</span>
-        <h2 class="font-display font-bold text-xl text-brand-800 mt-0.5">Meus Agendamentos</h2>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Acompanhamento & Vantagens</span>
+        <h2 class="font-display font-bold text-xl text-brand-800 mt-0.5">Meus Horários & Fidelidade</h2>
         <p class="text-xs text-stone-500 mt-0.5">
-          Acompanhe a confirmação do seu horário em tempo real e veja seu histórico.
+          Acompanhe seus carimbos, confirme seu horário e veja seu histórico.
         </p>
       </div>
 
+      <!-- CARTÃO FIDELIDADE DIGITAL (10 CARIMBOS = 30% DE DESCONTO) -->
+      <div id="loyalty-card-container" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-50 via-white to-brand-100/70 border-2 border-brand-200 p-4 shadow-md shadow-brand-500/10 space-y-3.5">
+        <img src="./cs1.png" alt="" class="w-8 h-8 object-contain opacity-25 absolute top-3 right-3 pointer-events-none rotate-12" />
+
+        <div class="flex items-center justify-between gap-2 relative z-10">
+          <div class="flex items-center gap-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-brand-100 border border-brand-200 flex items-center justify-center p-1.5 shadow-2xs shrink-0">
+              <img src="./cs.png" alt="Logo Carla Souza" class="w-full h-full object-contain" />
+            </div>
+            <div>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Cartão Fidelidade</span>
+                <img src="./cs1.png" alt="" class="w-3.5 h-3.5 object-contain -mt-1" />
+              </div>
+              <h3 class="font-display font-bold text-base text-brand-900 leading-tight">Carla Souza Nails</h3>
+            </div>
+          </div>
+
+          <span id="loyalty-stamps-badge" class="bg-brand-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-2xs shrink-0">
+            0 / 10 selos
+          </span>
+        </div>
+
+        <!-- Grade de 10 Selos -->
+        <div id="loyalty-stamps-grid" class="grid grid-cols-5 gap-2 py-1 relative z-10"></div>
+
+        <!-- Mensagem e CTA quando completar 10 selos -->
+        <div class="bg-white/90 border border-brand-100 rounded-2xl p-3 space-y-2 relative z-10">
+          <p class="text-xs font-semibold text-brand-900 text-center leading-snug">
+            Com o cartão completo, ganhe <strong class="text-brand-600">30% de desconto</strong> em qualquer procedimento!
+          </p>
+          <div id="loyalty-reward-cta" class="hidden">
+            <button type="button" onclick="openBookingModal()" class="shine w-full bg-gradient-to-r from-brand-500 to-brand-600 text-white font-bold text-xs py-2.5 rounded-xl shadow-sm flex items-center justify-center gap-1.5">
+              <i data-lucide="gift" class="w-4 h-4"></i>
+              <span>Usar meus 30% de desconto agora!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Consulta rápida por WhatsApp -->
       <form onsubmit="lookupBookingsByPhone(event)" class="bg-brand-50 border border-brand-100 rounded-3xl p-3.5 space-y-2">
         <label class="block text-[11px] font-semibold text-stone-700">
-          Usando outro celular? Digite seu WhatsApp para localizar seus horários:
+          Consultar horários e carimbos pelo seu WhatsApp:
         </label>
         <div class="flex gap-2">
           <input type="tel" id="lookup-phone-input" placeholder="(84) 99999-9999" required class="flex-1 min-w-0 rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs focus:outline-none focus:border-brand-500" />
@@ -371,6 +412,7 @@
         </div>
       </form>
 
+      <!-- Agendamentos em Aberto -->
       <div class="space-y-2.5">
         <h3 class="text-xs font-bold uppercase tracking-wider text-stone-700 flex items-center gap-1.5">
           <i data-lucide="calendar-clock" class="w-4 h-4 text-brand-500"></i>
@@ -379,6 +421,7 @@
         <div id="client-upcoming-list" class="space-y-3"></div>
       </div>
 
+      <!-- Histórico de Atendimentos -->
       <div class="space-y-2.5 pt-2 border-t border-brand-100">
         <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
           <i data-lucide="history" class="w-4 h-4 text-stone-400"></i>
@@ -449,7 +492,7 @@
       </div>
     </div>
 
-    <!-- ================= MODAL RÁPIDO DE AGENDAMENTO (CENTRALIZADO E RESPONSIVO) ================= -->
+    <!-- ================= MODAL RÁPIDO DE AGENDAMENTO (COM DESCONTO FIDELIDADE) ================= -->
     <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
       <div class="bg-white w-full max-w-[390px] rounded-3xl p-4 sm:p-5 shadow-2xl max-h-[90vh] overflow-y-auto my-auto box-border">
         <div class="flex items-center justify-between gap-2 pb-3 border-b border-brand-100">
@@ -463,9 +506,24 @@
         </div>
 
         <form onsubmit="handleQuickBooking(event)" class="mt-3.5 space-y-3.5">
+          <!-- Banner de Desconto 30% quando Cartão Fidelidade está Completo (10 selos) -->
+          <div id="loyalty-discount-banner" class="hidden bg-gradient-to-r from-amber-50 via-brand-50 to-brand-100/70 border border-brand-300 rounded-2xl p-3 flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-brand-500 text-white flex items-center justify-center shrink-0 shadow-2xs">
+              <i data-lucide="badge-percent" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700 block">Cartão Fidelidade Completo!</span>
+              <p class="text-xs font-semibold text-stone-800 leading-snug">
+                Você ganhou <strong class="text-brand-600">30% de desconto</strong> neste atendimento!
+              </p>
+            </div>
+          </div>
+
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Procedimento desejado</label>
-            <select id="booking-service-select" onchange="updateAvailableTimes()" class="w-full max-w-full min-w-0 rounded-xl border border-brand-200 bg-white px-3 py-2.5 text-xs font-medium text-stone-800 focus:outline-none focus:border-brand-500 truncate"></select>
+            <select id="booking-service-select" onchange="updateAvailableTimes(); updateBookingPriceSummary();" class="w-full max-w-full min-w-0 rounded-xl border border-brand-200 bg-white px-3 py-2.5 text-xs font-medium text-stone-800 focus:outline-none focus:border-brand-500 truncate"></select>
+            <!-- Resumo de Preço (destaca o valor com 30% de desconto quando ativo) -->
+            <div id="booking-price-preview" class="mt-1.5 flex items-center justify-between text-xs px-1"></div>
           </div>
 
           <div id="selected-inspiration-badge" class="hidden bg-brand-50 border border-brand-100 rounded-xl p-2.5 flex items-center justify-between gap-2">
@@ -500,7 +558,7 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-stone-700 mb-1">Seu WhatsApp</label>
-              <input type="tel" id="booking-client-whatsapp" placeholder="(84) 99999-9999" required class="w-full max-w-full min-w-0 box-border rounded-xl border border-brand-200 bg-white px-3 py-2.5 text-xs text-stone-800 focus:outline-none focus:border-brand-500" />
+              <input type="tel" id="booking-client-whatsapp" oninput="onBookingPhoneInput(this.value)" placeholder="(84) 99999-9999" required class="w-full max-w-full min-w-0 box-border rounded-xl border border-brand-200 bg-white px-3 py-2.5 text-xs text-stone-800 focus:outline-none focus:border-brand-500" />
             </div>
           </div>
 
@@ -516,7 +574,7 @@
   <!-- ================= SCRIPT UNIFICADO ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, onValue, push, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, onValue, push, remove, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDXbZf0yos7rD_5043idaylUbJnfqHSfu0",
@@ -625,12 +683,14 @@
       expediente: { inicio: '08:00', fim: '18:00', tma: 60 },
       agendaConfig: {},
       agendamentosMap: {},
-      agendamentos: []
+      agendamentos: [],
+      fidelidadeMap: {}
     };
 
     window.__STUDIO = STUDIO_DATA;
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const localISO = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const fmtMoney = (v) => `R$ ${Number(v || 0).toFixed(2).replace('.', ',')}`;
     let currentFilter = 'todos';
     let savedInspiration = null;
     let previewingInspiration = null;
@@ -652,6 +712,68 @@
 
     function saveClientMemory(data) {
       localStorage.setItem('carla_client_memory', JSON.stringify(data));
+    }
+
+    /* ================= LÓGICA DO CARTÃO FIDELIDADE (10 SELOS = 30% OFF) ================= */
+    function getClientStampCount(phoneOverride = null) {
+      const mem = getSavedClientMemory();
+      const phoneKey = normalizePhone(phoneOverride !== null ? phoneOverride : mem.phone);
+      if (!phoneKey) return 0;
+
+      // Lê o saldo oficial de carimbos gravado em fidelidade/{telefone}
+      const record = STUDIO_DATA.fidelidadeMap[phoneKey];
+      if (record !== undefined && record !== null) {
+        const count = typeof record === 'object' ? Number(record.carimbos || 0) : Number(record || 0);
+        return Math.max(0, count);
+      }
+
+      // Fallback: conta atendimentos finalizados para aquele número caso o nó fidelidade ainda não exista
+      const finishedCount = Object.values(STUDIO_DATA.agendamentosMap).filter(
+        b => b.status === 'finalizado' && normalizePhone(b.whatsapp) === phoneKey
+      ).length;
+      return finishedCount;
+    }
+
+    function hasFullLoyaltyCard(phoneOverride = null) {
+      return getClientStampCount(phoneOverride) >= 10;
+    }
+
+    function renderLoyaltyCard() {
+      const grid = document.getElementById('loyalty-stamps-grid');
+      const badge = document.getElementById('loyalty-stamps-badge');
+      const cta = document.getElementById('loyalty-reward-cta');
+      if (!grid || !badge || !cta) return;
+
+      const totalStamps = getClientStampCount();
+      const filled = Math.min(10, totalStamps);
+      const isComplete = filled >= 10;
+
+      badge.textContent = isComplete ? '10 / 10 • 30% OFF!' : `${filled} / 10 selos`;
+      badge.className = isComplete
+        ? 'bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-2xs shrink-0 animate-pulse'
+        : 'bg-brand-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-2xs shrink-0';
+
+      cta.classList.toggle('hidden', !isComplete);
+
+      grid.innerHTML = Array.from({ length: 10 }, (_, idx) => {
+        const isStamped = idx < filled;
+        const isTenth = idx === 9;
+
+        if (isStamped) {
+          return `
+            <div class="aspect-square rounded-2xl bg-brand-500 border-2 border-brand-600 text-white flex flex-col items-center justify-center shadow-xs relative">
+              <img src="./cs1.png" alt="Carimbo" class="w-5 h-5 object-contain brightness-0 invert" />
+              <span class="text-[9px] font-bold leading-none mt-0.5">${isTenth ? '30%' : `#${idx + 1}`}</span>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="aspect-square rounded-2xl bg-white/85 border border-dashed ${isTenth ? 'border-brand-400 bg-brand-50' : 'border-brand-200'} flex flex-col items-center justify-center text-brand-300">
+            <span class="text-[11px] font-bold ${isTenth ? 'text-brand-600' : 'text-brand-300'}">${isTenth ? '30%' : idx + 1}</span>
+          </div>
+        `;
+      }).join('');
     }
 
     function findClientBookings() {
@@ -691,11 +813,13 @@
         if (lookupInput && !lookupInput.value) lookupInput.value = mem.phone;
       }
 
+      renderLoyaltyCard();
+
       const myBookings = findClientBookings();
       const now = new Date();
 
-      const upcoming = myBookings.filter(b => new Date(`${b.data}T${b.horario}:00`) >= now);
-      const history = myBookings.filter(b => new Date(`${b.data}T${b.horario}:00`) < now).reverse();
+      const upcoming = myBookings.filter(b => b.status !== 'finalizado' && new Date(`${b.data}T${b.horario}:00`) >= now);
+      const history = myBookings.filter(b => b.status === 'finalizado' || new Date(`${b.data}T${b.horario}:00`) < now).reverse();
 
       const banner = document.getElementById('live-client-booking-banner');
       const cardBody = document.getElementById('live-booking-card-body');
@@ -720,6 +844,7 @@
             <h3 class="font-display font-bold text-base text-stone-900 mt-0.5">${esc(next.servicoNome)}</h3>
             <p class="text-xs font-semibold text-brand-600 mt-0.5">
               Dia ${dataBR} às ${next.horario} • R$ ${valorFormatado}
+              ${next.descontoFidelidade ? `<span class="ml-1 text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full">30% OFF</span>` : ''}
             </p>
             ${next.inspiracao ? `<span class="inline-block mt-1.5 text-[11px] bg-brand-100 text-brand-700 px-2.5 py-0.5 rounded-full">Modelo: ${esc(next.inspiracao)}</span>` : ''}
           </div>
@@ -760,7 +885,11 @@
               </div>
               <div>
                 <h4 class="font-display font-bold text-base text-stone-900">${esc(b.servicoNome)}</h4>
-                <p class="text-xs text-stone-600">Valor: <strong class="text-brand-600">R$ ${valorFormatado}</strong> • Cliente: ${esc(b.cliente)}</p>
+                <p class="text-xs text-stone-600">
+                  Valor: <strong class="text-brand-600">R$ ${valorFormatado}</strong>
+                  ${b.descontoFidelidade ? `<span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full ml-1">30% OFF Fidelidade</span>` : ''}
+                  • Cliente: ${esc(b.cliente)}
+                </p>
                 ${b.inspiracao ? `
                   <div class="inline-flex items-center gap-1.5 mt-1.5 bg-brand-100/70 px-2.5 py-1 rounded-xl">
                     ${b.inspiracaoImagem ? `<img src="${esc(b.inspiracaoImagem)}" class="w-5 h-5 rounded object-cover" />` : ''}
@@ -790,11 +919,15 @@
         historyList.innerHTML = history.length > 0 ? history.map(b => {
           const dataBR = b.data.split('-').reverse().join('/');
           const valorFormatado = Number(b.valor || 0).toFixed(2).replace('.', ',');
+          const isFinished = b.status === 'finalizado';
           return `
-            <div class="bg-white border border-brand-100 rounded-2xl p-3.5 flex items-center justify-between gap-2 opacity-90">
+            <div class="bg-white border border-brand-100 rounded-2xl p-3.5 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <span class="text-[11px] font-bold text-stone-500">${dataBR} às ${b.horario}</span>
-                <h4 class="font-display font-bold text-sm text-stone-800 truncate">${esc(b.servicoNome)}</h4>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-bold text-stone-500">${dataBR} às ${b.horario}</span>
+                  ${isFinished ? `<span class="text-[10px] font-bold bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">+1 carimbo</span>` : ''}
+                </div>
+                <h4 class="font-display font-bold text-sm text-stone-800 truncate mt-0.5">${esc(b.servicoNome)}</h4>
                 <p class="text-[11px] text-stone-500 truncate">R$ ${valorFormatado} ${b.inspiracao ? `• ${esc(b.inspiracao)}` : ''}</p>
               </div>
               <button onclick="openBookingModal('${b.servicoId}')" class="text-[11px] font-bold text-brand-700 bg-brand-100 hover:bg-brand-200 px-3 py-1.5 rounded-full shrink-0">
@@ -916,6 +1049,12 @@
         STUDIO_DATA.agendamentos = Object.values(val);
         updateAvailableTimes();
         renderClientLiveStatus();
+      });
+
+      onValue(ref(db, 'fidelidade'), (snap) => {
+        STUDIO_DATA.fidelidadeMap = snap.val() || {};
+        renderClientLiveStatus();
+        populateBookingSelect();
       });
     }
 
@@ -1362,7 +1501,7 @@
       const todayStr = localISO(now);
       const currentMinutes = now.getHours() * 60 + now.getMinutes();
 
-      const dayBookings = STUDIO_DATA.agendamentos.filter(b => b.data === date);
+      const dayBookings = STUDIO_DATA.agendamentos.filter(b => b.data === date && b.status !== 'finalizado');
 
       const freeSlots = candidateSlots.filter(slot => {
         const start = timeToMinutes(slot);
@@ -1393,24 +1532,78 @@
       }
     };
 
-    function populateBookingSelect() {
+    window.onBookingPhoneInput = (val) => {
+      populateBookingSelect(val);
+    };
+
+    window.updateBookingPriceSummary = (phoneOverride = null) => {
       const select = document.getElementById('booking-service-select');
+      const preview = document.getElementById('booking-price-preview');
+      const banner = document.getElementById('loyalty-discount-banner');
+      if (!select || !preview) return;
+
+      const phoneVal = phoneOverride !== null
+        ? phoneOverride
+        : (document.getElementById('booking-client-whatsapp')?.value || getSavedClientMemory().phone);
+
+      const eligible = hasFullLoyaltyCard(phoneVal);
+      if (banner) banner.classList.toggle('hidden', !eligible);
+
+      const proc = STUDIO_DATA.procedimentos.find(p => p.id === select.value);
+      if (!proc) {
+        preview.innerHTML = '';
+        return;
+      }
+
+      const originalPrice = Number(proc.preco || 0);
+      if (eligible) {
+        const discountedPrice = originalPrice * 0.7;
+        preview.innerHTML = `
+          <span class="text-stone-500">Valor com desconto fidelidade:</span>
+          <span>
+            <s class="text-stone-400 mr-1">${fmtMoney(originalPrice)}</s>
+            <strong class="text-emerald-700 font-bold">${fmtMoney(discountedPrice)} (30% OFF)</strong>
+          </span>
+        `;
+      } else {
+        preview.innerHTML = `
+          <span class="text-stone-500">Valor do atendimento:</span>
+          <strong class="text-brand-700 font-bold">${fmtMoney(originalPrice)}</strong>
+        `;
+      }
+    };
+
+    function populateBookingSelect(phoneOverride = null) {
+      const select = document.getElementById('booking-service-select');
+      if (!select) return;
       const previousVal = select.value;
-      select.innerHTML = STUDIO_DATA.procedimentos.map(p => `
-        <option value="${p.id}">${p.nome} — R$ ${Number(p.preco).toFixed(2).replace('.', ',')} (${p.duracaoTexto})</option>
-      `).join('');
+
+      const phoneVal = phoneOverride !== null
+        ? phoneOverride
+        : (document.getElementById('booking-client-whatsapp')?.value || getSavedClientMemory().phone);
+      const eligible = hasFullLoyaltyCard(phoneVal);
+
+      select.innerHTML = STUDIO_DATA.procedimentos.map(p => {
+        const base = Number(p.preco || 0);
+        const finalPrice = eligible ? base * 0.7 : base;
+        const labelPrice = eligible
+          ? `${fmtMoney(finalPrice)} (30% OFF — de ${fmtMoney(base)})`
+          : fmtMoney(base);
+        return `<option value="${p.id}">${p.nome} — ${labelPrice} (${p.duracaoTexto})</option>`;
+      }).join('');
 
       if (previousVal && STUDIO_DATA.procedimentos.some(p => p.id === previousVal)) {
         select.value = previousVal;
       }
 
       const dateInput = document.getElementById('booking-date');
-      if (!dateInput.value) {
+      if (dateInput && !dateInput.value) {
         const today = localISO(new Date());
         dateInput.value = today;
         dateInput.min = today;
       }
       updateAvailableTimes();
+      window.updateBookingPriceSummary(phoneVal);
     }
 
     window.openBookingModal = (preselectedServiceId = null) => {
@@ -1428,6 +1621,8 @@
         document.getElementById('booking-client-whatsapp').value = mem.phone;
       }
 
+      populateBookingSelect(document.getElementById('booking-client-whatsapp').value || mem.phone);
+
       if (preselectedServiceId) {
         select.value = preselectedServiceId;
       } else if (savedInspiration && savedInspiration.tecnicaIndicada) {
@@ -1443,6 +1638,7 @@
       }
 
       updateAvailableTimes();
+      window.updateBookingPriceSummary();
       modal.classList.remove('hidden');
       lucide.createIcons();
     };
@@ -1470,6 +1666,12 @@
       btn.textContent = 'Confirmando...';
 
       try {
+        const phoneKey = normalizePhone(whatsapp);
+        const currentStamps = getClientStampCount(whatsapp);
+        const applyLoyaltyDiscount = currentStamps >= 10;
+        const originalPrice = Number(proc.preco);
+        const finalPrice = applyLoyaltyDiscount ? Number((originalPrice * 0.7).toFixed(2)) : originalPrice;
+
         const newRef = await push(ref(db, 'agendamentos'), {
           data: date,
           horario: time,
@@ -1477,7 +1679,9 @@
           whatsapp: whatsapp,
           servicoId: proc.id,
           servicoNome: proc.nome,
-          valor: Number(proc.preco),
+          valor: finalPrice,
+          valorOriginal: originalPrice,
+          descontoFidelidade: applyLoyaltyDiscount,
           duracaoMin: Number(proc.duracaoMin),
           inspiracao: savedInspiration ? savedInspiration.titulo : '',
           inspiracaoImagem: savedInspiration ? savedInspiration.imagem : '',
@@ -1485,6 +1689,17 @@
           origem: 'webapp',
           criadoEm: new Date().toISOString()
         });
+
+        // Se usou os 10 carimbos para ganhar 30% de desconto, reseta o cartão para iniciar um novo ciclo
+        if (applyLoyaltyDiscount && phoneKey) {
+          const remaining = Math.max(0, currentStamps - 10);
+          await set(ref(db, `fidelidade/${phoneKey}`), {
+            carimbos: remaining,
+            cliente: client,
+            whatsapp: whatsapp,
+            atualizadoEm: new Date().toISOString()
+          });
+        }
 
         const mem = getSavedClientMemory();
         mem.name = client;
