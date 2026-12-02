@@ -1,0 +1,14 @@
+{
+  "id": "./gestor.html",
+  "name": "Gestor — Carla Souza Nails",
+  "short_name": "Gestor CS",
+  "description": "Painel da gestora: agenda, caixa, procedimentos e catálogo.",
+  "lang": "pt-BR",
+  "start_url": "./gestor.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF4F7",
+  "theme_color": "#D1265D",
+  "icons": [{ "src": "./cs.png", "sizes": "any", "type": "image/png", "purpose": "any" }]
+}
