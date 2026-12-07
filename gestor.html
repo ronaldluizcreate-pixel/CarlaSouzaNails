@@ -90,7 +90,7 @@
   <div id="scroll-progress"></div><div id="toasts" role="status" aria-live="polite"></div>
   <div id="confirm-box"><div class="bg-white rounded-3xl p-5 w-full max-w-xs shadow-2xl text-center space-y-4"><div class="w-12 h-12 mx-auto rounded-full bg-rose-50 text-rose-500 grid place-items-center text-xl font-bold">!</div><p id="confirm-msg" class="text-sm font-semibold text-stone-800"></p><div class="flex gap-2"><button id="confirm-no" class="flex-1 bg-stone-100 text-stone-700 font-semibold text-xs py-3 rounded-2xl">Voltar</button><button id="confirm-yes" class="flex-1 bg-rose-500 text-white font-bold text-xs py-3 rounded-2xl">Confirmar</button></div></div></div>
 
-  <!-- PAINEL PRINCIPAL (ABERTURA DIRETA SEM SENHA) -->
+  <!-- PAINEL PRINCIPAL -->
   <div id="admin-app" class="max-w-3xl mx-auto min-h-screen bg-white shadow-sm">
     
     <header class="sticky top-0 z-40 bg-brand-100/85 backdrop-blur-md border-b border-brand-200 px-4 py-3">
@@ -283,7 +283,7 @@
       </div>
     </section>
 
-    <!-- ABA 3: PROCEDIMENTOS -->
+    <!-- ABA 3: PROCEDIMENTOS (COM CATEGORIA E MÚLTIPLAS IMAGENS) -->
     <section id="sec-procedimentos" class="hidden p-4 space-y-4">
       <div class="flex items-center justify-between">
         <div>
@@ -295,7 +295,7 @@
         </button>
       </div>
 
-      <div id="admin-services-preview" class="space-y-3.5"></div>
+      <div id="admin-services-preview" class="space-y-4"></div>
     </section>
 
     <!-- ABA 4: CATÁLOGO DE UNHAS -->
@@ -313,7 +313,7 @@
       <div id="admin-catalog-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
     </section>
 
-    <!-- ABA 5: CARROSSEL & ESTÚDIO -->
+    <!-- ABA 5: CARROSSEL & ESTÚDIO (COM UPLOAD DA FOTO DA GESTORA) -->
     <section id="sec-vitrine" class="hidden p-4 space-y-6">
       <div class="space-y-3">
         <div class="flex items-center justify-between">
@@ -330,11 +330,26 @@
 
       <form onsubmit="saveStudioInfo(event)" class="bg-brand-100/40 border border-brand-200 rounded-3xl p-4 space-y-3">
         <h2 class="font-display font-bold text-base text-stone-900">Sobre o Estúdio & Localização</h2>
-        <input type="text" id="studio-bio-title" placeholder="Subtítulo" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
+
+        <!-- Foto da Gestora -->
+        <div class="flex items-center gap-3.5 bg-white border border-brand-200 rounded-2xl p-3">
+          <img id="studio-gestora-preview" src="./cs.png" alt="Foto da Gestora" class="w-16 h-16 rounded-2xl object-cover border-2 border-brand-100 shrink-0" />
+          <div class="flex-1 min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700 block">Foto da Gestora</span>
+            <p class="text-[11px] text-stone-500 leading-snug mt-0.5">Aparece no cartão "Sobre o Estúdio" da página inicial.</p>
+            <label class="mt-2 inline-flex items-center gap-1.5 bg-brand-100 hover:bg-brand-200 text-brand-800 text-[11px] font-bold px-3 py-1.5 rounded-full cursor-pointer transition-colors">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+              <span id="gestora-file-label">Alterar foto</span>
+              <input type="file" id="studio-gestora-file" accept="image/*" class="hidden" onchange="previewGestoraFile(this)" />
+            </label>
+          </div>
+        </div>
+
+        <input type="text" id="studio-bio-title" placeholder="Subtítulo (ex: Nail Designer • Especialista em Naturalidade)" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
         <textarea id="studio-bio-text" rows="3" placeholder="Texto de apresentação da Carla Souza..." class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs"></textarea>
         <input type="text" id="studio-address" placeholder="Endereço completo do estúdio" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
         <input type="text" id="studio-hours" placeholder="Horário de funcionamento" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
-        <button type="submit" class="w-full bg-stone-800 text-white font-semibold text-xs py-2.5 rounded-xl">
+        <button type="submit" id="btn-save-studio" class="w-full bg-stone-800 hover:bg-stone-900 text-white font-semibold text-xs py-2.5 rounded-xl transition-colors">
           Salvar Dados do Estúdio
         </button>
       </form>
@@ -411,9 +426,9 @@
     </div>
   </div>
 
-  <!-- MODAL PROCEDIMENTO -->
+  <!-- MODAL PROCEDIMENTO (COM CATEGORIA E MÚLTIPLAS IMAGENS) -->
   <div id="service-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-xl my-8">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-xl my-8 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-brand-100">
         <h3 class="font-display font-bold text-base text-stone-900">Editar Procedimento</h3>
         <button onclick="closeModal('service-modal')" class="w-8 h-8 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center">
@@ -422,18 +437,39 @@
       </div>
       <form onsubmit="saveService(event)" class="mt-3 space-y-3">
         <input type="hidden" id="srv-id" />
-        <input type="text" id="srv-nome" placeholder="Nome do Procedimento" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        <div>
+          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Nome do Procedimento</label>
+          <input type="text" id="srv-nome" placeholder="Ex: Alongamento em Fibra de Vidro" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Categoria (ex: Alongamentos, Outros Serviços)</label>
+          <input type="text" id="srv-categoria" list="existing-service-categories" placeholder="Deixe vazio para Procedimentos Principais ou crie uma categoria" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+          <datalist id="existing-service-categories"></datalist>
+        </div>
         <div class="grid grid-cols-2 gap-2">
-          <input type="number" step="0.01" id="srv-preco" placeholder="Valor (R$)" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
-          <input type="number" step="15" id="srv-duracao" placeholder="Duração (min)" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Valor (R$)</label>
+            <input type="number" step="0.01" id="srv-preco" placeholder="160.00" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Duração (min)</label>
+            <input type="number" step="15" id="srv-duracao" placeholder="60" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
+          </div>
         </div>
         <input type="text" id="srv-resumo" placeholder="Resumo curto" required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs" />
         <textarea id="srv-explicacao" rows="3" placeholder="Explicação completa..." required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></textarea>
         <textarea id="srv-curiosidades" rows="2" placeholder="Curiosidades (1 por linha)" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></textarea>
+
+        <!-- Galeria atual do procedimento -->
+        <div id="srv-existing-gallery-wrap" class="hidden space-y-1.5">
+          <span class="text-[11px] font-semibold text-stone-600 block">Fotos atuais na galeria (toque no X para remover):</span>
+          <div id="srv-existing-gallery" class="grid grid-cols-4 gap-2"></div>
+        </div>
+
         <label class="flex items-center justify-center gap-2 border-2 border-dashed border-brand-200 bg-brand-50/40 rounded-2xl p-3 cursor-pointer hover:bg-brand-100/40">
-          <i data-lucide="image-plus" class="w-4 h-4 text-brand-600"></i>
-          <span id="srv-file-label" class="text-xs font-semibold text-brand-800">Escolher imagem da galeria</span>
-          <input type="file" id="srv-capa-file" accept="image/*" class="hidden" onchange="updateFileLabel(this, 'srv-file-label')" />
+          <i data-lucide="images" class="w-4 h-4 text-brand-600"></i>
+          <span id="srv-file-label" class="text-xs font-semibold text-brand-800 text-center">Adicionar uma ou mais fotos da galeria</span>
+          <input type="file" id="srv-capa-file" accept="image/*" multiple class="hidden" onchange="updateMultiFileLabel(this, 'srv-file-label')" />
         </label>
         <button type="submit" id="btn-save-srv" class="w-full bg-brand-600 text-white font-semibold text-xs py-3 rounded-2xl">
           Salvar Alterações
@@ -569,7 +605,8 @@
       calendarDate: new Date(),
       revenueDate: new Date(),
       clockStartMins: 480,
-      clockEndMins: 1080
+      clockEndMins: 1080,
+      editingGallery: []
     };
 
     function compressImageToBase64(file, maxWidth = 850, quality = 0.78) {
@@ -602,6 +639,26 @@
       }
     };
 
+    window.updateMultiFileLabel = (input, labelId) => {
+      const label = document.getElementById(labelId);
+      if (input.files && input.files.length > 0) {
+        label.textContent = input.files.length === 1
+          ? `1 nova foto selecionada (${input.files[0].name})`
+          : `${input.files.length} novas fotos selecionadas`;
+      }
+    };
+
+    window.previewGestoraFile = (input) => {
+      if (input.files && input.files[0]) {
+        document.getElementById('gestora-file-label').textContent = input.files[0].name;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          document.getElementById('studio-gestora-preview').src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    };
+
     window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
 
     window.__G = () => state;
@@ -629,6 +686,9 @@
         document.getElementById('studio-bio-text').value = state.estudio.descricao || '';
         document.getElementById('studio-address').value = state.estudio.endereco || '';
         document.getElementById('studio-hours').value = state.estudio.horarios || '';
+        if (state.estudio.fotoGestora) {
+          document.getElementById('studio-gestora-preview').src = state.estudio.fotoGestora;
+        }
       });
 
       onValue(ref(db, 'expediente'), (snap) => {
@@ -1184,49 +1244,126 @@
       await set(ref(db, `agenda_config/${state.selectedDate}`), { ...current, folga: !current.folga });
     };
 
-    /* ================= PROCEDIMENTOS ================= */
+    /* ================= PROCEDIMENTOS (CATEGORIAS + MÚLTIPLAS IMAGENS) ================= */
     function renderServicesPreview() {
       const container = document.getElementById('admin-services-preview');
+      const datalist = document.getElementById('existing-service-categories');
       const entries = Object.entries(state.procedimentos);
 
       document.getElementById('idea-service-link').innerHTML = `<option value="">Vincular a qual procedimento?</option>` +
         entries.map(([id, p]) => `<option value="${id}">${esc(p.nome)}</option>`).join('');
 
-      container.innerHTML = entries.map(([id, p]) => `
-        <div class="bg-white border border-brand-200 rounded-3xl p-3.5 shadow-2xs flex gap-3.5 items-center">
-          <img src="${esc(p.capa)}" class="w-24 h-24 rounded-2xl object-cover shrink-0" />
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 text-[11px] font-semibold text-brand-700">
-              <span class="bg-brand-100 px-2 py-0.5 rounded-full">${p.duracaoTexto || p.duracaoMin + ' min'}</span>
-              <span>•</span>
-              <span class="text-stone-800 font-bold">R$ ${Number(p.preco).toFixed(2).replace('.', ',')}</span>
-            </div>
-            <h3 class="font-display font-bold text-base text-stone-900 truncate mt-1">${esc(p.nome)}</h3>
-            <p class="text-xs text-stone-500 line-clamp-2 mt-0.5">${esc(p.resumo)}</p>
-            <div class="flex items-center gap-2 mt-2">
-              <button onclick="openServiceEditor('${id}')" class="bg-brand-600 text-white text-[11px] font-semibold px-3 py-1 rounded-full flex items-center gap-1">
-                <i data-lucide="pencil" class="w-3 h-3"></i> Editar no Site
-              </button>
-              <button onclick="deleteService('${id}')" class="text-[11px] text-rose-500 font-semibold px-2 py-1">Excluir</button>
-            </div>
+      const uniqueCats = new Map();
+      entries.forEach(([, p]) => {
+        if (p.categoria && p.categoria.trim()) {
+          uniqueCats.set(p.categoria.trim().toLowerCase(), p.categoria.trim());
+        }
+      });
+      if (datalist) {
+        datalist.innerHTML = Array.from(uniqueCats.values()).map(cat => `<option value="${esc(cat)}">`).join('');
+      }
+
+      if (!entries.length) {
+        container.innerHTML = `<p class="text-xs text-stone-400 text-center py-8 bg-brand-50 rounded-3xl border border-brand-200">Nenhum procedimento cadastrado.</p>`;
+        return;
+      }
+
+      // Agrupa por categoria
+      const groups = new Map();
+      entries.forEach(([id, p]) => {
+        const cat = (p.categoria && p.categoria.trim()) ? p.categoria.trim() : 'Procedimentos Principais';
+        if (!groups.has(cat)) groups.set(cat, []);
+        groups.get(cat).push([id, p]);
+      });
+
+      container.innerHTML = Array.from(groups.entries()).map(([catName, groupItems]) => `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-700">${esc(catName)}</span>
+            <span class="text-[11px] font-semibold text-stone-400">${groupItems.length} ${groupItems.length === 1 ? 'serviço' : 'serviços'}</span>
+          </div>
+          <div class="space-y-2.5">
+            ${groupItems.map(([id, p]) => {
+              const photosCount = Array.isArray(p.galeria) && p.galeria.length ? p.galeria.length : 1;
+              return `
+                <div class="bg-white border border-brand-200 rounded-3xl p-3.5 shadow-2xs flex gap-3.5 items-center">
+                  <div class="relative shrink-0">
+                    <img src="${esc(p.capa)}" class="w-24 h-24 rounded-2xl object-cover" />
+                    ${photosCount > 1 ? `<span class="absolute bottom-1.5 right-1.5 bg-black/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">+${photosCount - 1} fotos</span>` : ''}
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 text-[11px] font-semibold text-brand-700 flex-wrap">
+                      <span class="bg-brand-100 px-2 py-0.5 rounded-full">${p.duracaoTexto || p.duracaoMin + ' min'}</span>
+                      <span>•</span>
+                      <span class="text-stone-800 font-bold">R$ ${Number(p.preco).toFixed(2).replace('.', ',')}</span>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-stone-900 truncate mt-1">${esc(p.nome)}</h3>
+                    <p class="text-xs text-stone-500 line-clamp-2 mt-0.5">${esc(p.resumo)}</p>
+                    <div class="flex items-center gap-2 mt-2">
+                      <button onclick="openServiceEditor('${id}')" class="bg-brand-600 text-white text-[11px] font-semibold px-3 py-1 rounded-full flex items-center gap-1">
+                        <i data-lucide="pencil" class="w-3 h-3"></i> Editar no Site
+                      </button>
+                      <button onclick="deleteService('${id}')" class="text-[11px] text-rose-500 font-semibold px-2 py-1">Excluir</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
       `).join('');
       lucide.createIcons();
     }
 
+    function renderEditingGallery() {
+      const wrap = document.getElementById('srv-existing-gallery-wrap');
+      const grid = document.getElementById('srv-existing-gallery');
+      if (!wrap || !grid) return;
+
+      if (!state.editingGallery.length) {
+        wrap.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      grid.innerHTML = state.editingGallery.map((img, idx) => `
+        <div class="relative aspect-square rounded-xl overflow-hidden border border-brand-200">
+          <img src="${esc(img)}" class="w-full h-full object-cover" />
+          ${idx === 0 ? `<span class="absolute bottom-0 left-0 right-0 bg-brand-600/90 text-white text-[9px] font-bold text-center py-0.5">Capa</span>` : ''}
+          <button type="button" onclick="removeEditingGalleryPhoto(${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-xs">
+            <i data-lucide="x" class="w-3 h-3"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    window.removeEditingGalleryPhoto = (idx) => {
+      state.editingGallery.splice(idx, 1);
+      renderEditingGallery();
+    };
+
     window.openServiceEditor = (id = null) => {
       const p = id ? state.procedimentos[id] : null;
       document.getElementById('srv-id').value = id || '';
       document.getElementById('srv-nome').value = p ? p.nome : '';
+      document.getElementById('srv-categoria').value = p ? (p.categoria || '') : '';
       document.getElementById('srv-preco').value = p ? p.preco : '';
       document.getElementById('srv-duracao').value = p ? p.duracaoMin : 60;
       document.getElementById('srv-resumo').value = p ? p.resumo : '';
       document.getElementById('srv-explicacao').value = p ? p.explicacao : '';
       document.getElementById('srv-curiosidades').value = p && p.curiosidades ? p.curiosidades.join('\n') : '';
       document.getElementById('srv-capa-file').value = '';
-      document.getElementById('srv-file-label').textContent = p ? 'Trocar imagem atual (opcional)' : 'Escolher imagem da galeria';
+      document.getElementById('srv-file-label').textContent = 'Adicionar uma ou mais fotos da galeria';
+
+      state.editingGallery = p
+        ? (Array.isArray(p.galeria) && p.galeria.length ? [...p.galeria] : (p.capa ? [p.capa] : []))
+        : [];
+      renderEditingGallery();
+
       document.getElementById('service-modal').classList.remove('hidden');
+      lucide.createIcons();
     };
 
     window.saveService = async (e) => {
@@ -1238,12 +1375,22 @@
       try {
         const existingId = document.getElementById('srv-id').value;
         const nome = document.getElementById('srv-nome').value.trim();
+        const rawCat = document.getElementById('srv-categoria').value.trim();
+        const categoria = rawCat ? rawCat.charAt(0).toUpperCase() + rawCat.slice(1) : '';
         const slug = existingId || nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
 
         const currentData = existingId ? state.procedimentos[existingId] : {};
-        const file = document.getElementById('srv-capa-file').files[0];
-        let capa = currentData.capa || 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80';
-        if (file) capa = await compressImageToBase64(file, 800, 0.78);
+        const files = Array.from(document.getElementById('srv-capa-file').files || []);
+        const uploadedImages = [];
+        for (const file of files) {
+          const b64 = await compressImageToBase64(file, 800, 0.78);
+          uploadedImages.push(b64);
+        }
+
+        const finalGallery = [...state.editingGallery, ...uploadedImages];
+        const fallbackImg = 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80';
+        const galeria = finalGallery.length ? finalGallery : [fallbackImg];
+        const capa = galeria[0];
 
         const duracaoMin = Number(document.getElementById('srv-duracao').value);
         const duracaoTexto = `${Math.floor(duracaoMin / 60)}h ${String(duracaoMin % 60).padStart(2, '0')}min`;
@@ -1253,6 +1400,7 @@
           ...currentData,
           id: slug,
           nome,
+          categoria,
           preco: Number(document.getElementById('srv-preco').value),
           duracaoMin,
           duracaoTexto,
@@ -1260,10 +1408,11 @@
           explicacao: document.getElementById('srv-explicacao').value.trim(),
           curiosidades,
           capa,
-          galeria: [capa]
+          galeria
         });
 
         closeModal('service-modal');
+        window.toast('Procedimento salvo!');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Salvar Alterações';
@@ -1421,13 +1570,32 @@
 
     window.saveStudioInfo = async (e) => {
       e.preventDefault();
-      await set(ref(db, 'estudio'), {
-        subtitulo: document.getElementById('studio-bio-title').value.trim(),
-        descricao: document.getElementById('studio-bio-text').value.trim(),
-        endereco: document.getElementById('studio-address').value.trim(),
-        horarios: document.getElementById('studio-hours').value.trim()
-      });
-      alert('Dados do estúdio atualizados no site!');
+      const btn = document.getElementById('btn-save-studio');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+
+      try {
+        const fileInput = document.getElementById('studio-gestora-file');
+        let fotoGestora = state.estudio.fotoGestora || '';
+        if (fileInput && fileInput.files && fileInput.files[0]) {
+          fotoGestora = await compressImageToBase64(fileInput.files[0], 500, 0.82);
+        }
+
+        await set(ref(db, 'estudio'), {
+          subtitulo: document.getElementById('studio-bio-title').value.trim(),
+          descricao: document.getElementById('studio-bio-text').value.trim(),
+          endereco: document.getElementById('studio-address').value.trim(),
+          horarios: document.getElementById('studio-hours').value.trim(),
+          fotoGestora
+        });
+
+        fileInput.value = '';
+        document.getElementById('gestora-file-label').textContent = 'Alterar foto';
+        window.toast('Dados e foto do estúdio atualizados!');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salvar Dados do Estúdio';
+      }
     };
 
     /* ================= ENCAIXE MANUAL ================= */
