@@ -90,23 +90,53 @@
   <div id="scroll-progress"></div><div id="toasts" role="status" aria-live="polite"></div>
   <div id="confirm-box"><div class="bg-white rounded-3xl p-5 w-full max-w-xs shadow-2xl text-center space-y-4"><div class="w-12 h-12 mx-auto rounded-full bg-rose-50 text-rose-500 grid place-items-center text-xl font-bold">!</div><p id="confirm-msg" class="text-sm font-semibold text-stone-800"></p><div class="flex gap-2"><button id="confirm-no" class="flex-1 bg-stone-100 text-stone-700 font-semibold text-xs py-3 rounded-2xl">Voltar</button><button id="confirm-yes" class="flex-1 bg-rose-500 text-white font-bold text-xs py-3 rounded-2xl">Confirmar</button></div></div></div>
 
+  <!-- POP-UP DIÁRIO DE DATA LIMITE DE MENSALIDADE -->
+  <div id="billing-limit-popup" class="fixed inset-0 z-[95] hidden bg-stone-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center space-y-4 border-2 border-rose-200">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center">
+        <i data-lucide="alert-circle" class="w-7 h-7"></i>
+      </div>
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-rose-600 block">Aviso de Assinatura</span>
+        <h3 class="font-display font-bold text-lg text-stone-900 mt-0.5">Data Limite para Pagamento</h3>
+        <p id="billing-popup-text" class="text-xs text-stone-600 leading-relaxed mt-2">
+          A data chegou ao limite para pagamento da mensalidade do sistema. Realize o pagamento via Asaas para manter sua assinatura em dia.
+        </p>
+      </div>
+      <div class="flex flex-col gap-2 pt-1">
+        <button type="button" onclick="goToBillingFromPopup()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs py-3 rounded-2xl shadow-md shadow-brand-500/20">
+          Ver Mensalidade & Pagar
+        </button>
+        <button type="button" onclick="dismissBillingLimitPopup()" class="w-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-semibold text-xs py-2.5 rounded-2xl">
+          Lembrar amanhã
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- PAINEL PRINCIPAL -->
   <div id="admin-app" class="max-w-3xl mx-auto min-h-screen bg-white shadow-sm">
     
     <header class="sticky top-0 z-40 bg-brand-100/85 backdrop-blur-md border-b border-brand-200 px-4 py-3">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <img src="./cs.png" alt="CS" class="w-9 h-9 object-contain" />
-          <div>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="./cs.png" alt="CS" class="w-9 h-9 object-contain shrink-0" />
+          <div class="min-w-0">
             <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700 block">Painel Gestora</span>
-            <h1 class="font-display font-bold text-base text-stone-900 leading-none">Carla Souza Nails</h1>
+            <h1 class="font-display font-bold text-base text-stone-900 leading-none truncate">Carla Souza Nails</h1>
           </div>
         </div>
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- BOTÃO DINÂMICO DE MENSALIDADE AO LADO DO SINO -->
+          <button onclick="switchAdminTab('mensalidade')" id="btn-header-mensalidade" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/95 text-brand-800 hover:bg-white shadow-2xs flex items-center gap-1.5 transition-all">
+            <i data-lucide="credit-card" class="w-3.5 h-3.5 text-brand-600"></i>
+            <span id="header-mensalidade-label">Mensalidade</span>
+          </button>
+
           <button id="btn-notify" aria-label="Ativar avisos" class="w-8 h-8 rounded-full bg-white/90 text-brand-800 grid place-items-center shadow-2xs"><i data-lucide="bell" class="w-4 h-4"></i></button>
           <button id="btn-install" class="hidden text-[11px] font-bold text-white bg-brand-600 px-3 py-1.5 rounded-full">Instalar</button>
-          <a href="./index.html" target="_blank" class="text-xs font-semibold text-brand-800 bg-white/90 hover:bg-white px-3.5 py-1.5 rounded-full flex items-center gap-1 shadow-2xs">
-            <span>Ver Site</span>
+          <a href="./index.html" target="_blank" class="text-xs font-semibold text-brand-800 bg-white/90 hover:bg-white px-3 py-1.5 rounded-full flex items-center gap-1 shadow-2xs">
+            <span class="hidden sm:inline">Ver Site</span>
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           </a>
         </div>
@@ -127,6 +157,9 @@
         </button>
         <button onclick="switchAdminTab('vitrine')" id="tab-vitrine" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/80 text-brand-800 shrink-0">
           Slides & Estúdio
+        </button>
+        <button onclick="switchAdminTab('mensalidade')" id="tab-mensalidade" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/80 text-brand-800 shrink-0">
+          Mensalidade
         </button>
       </nav>
     </header>
@@ -283,7 +316,7 @@
       </div>
     </section>
 
-    <!-- ABA 3: PROCEDIMENTOS (COM CATEGORIA E MÚLTIPLAS IMAGENS) -->
+    <!-- ABA 3: PROCEDIMENTOS -->
     <section id="sec-procedimentos" class="hidden p-4 space-y-4">
       <div class="flex items-center justify-between">
         <div>
@@ -313,7 +346,7 @@
       <div id="admin-catalog-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
     </section>
 
-    <!-- ABA 5: CARROSSEL & ESTÚDIO (COM UPLOAD DA FOTO DA GESTORA) -->
+    <!-- ABA 5: CARROSSEL & ESTÚDIO -->
     <section id="sec-vitrine" class="hidden p-4 space-y-6">
       <div class="space-y-3">
         <div class="flex items-center justify-between">
@@ -331,7 +364,6 @@
       <form onsubmit="saveStudioInfo(event)" class="bg-brand-100/40 border border-brand-200 rounded-3xl p-4 space-y-3">
         <h2 class="font-display font-bold text-base text-stone-900">Sobre o Estúdio & Localização</h2>
 
-        <!-- Foto da Gestora -->
         <div class="flex items-center gap-3.5 bg-white border border-brand-200 rounded-2xl p-3">
           <img id="studio-gestora-preview" src="./cs.png" alt="Foto da Gestora" class="w-16 h-16 rounded-2xl object-cover border-2 border-brand-100 shrink-0" />
           <div class="flex-1 min-w-0">
@@ -351,6 +383,86 @@
         <input type="text" id="studio-hours" placeholder="Horário de funcionamento" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
         <button type="submit" id="btn-save-studio" class="w-full bg-stone-800 hover:bg-stone-900 text-white font-semibold text-xs py-2.5 rounded-xl transition-colors">
           Salvar Dados do Estúdio
+        </button>
+      </form>
+    </section>
+
+    <!-- ================= ABA 6: MENSALIDADE & ASSINATURA ASAAS ================= -->
+    <section id="sec-mensalidade" class="hidden p-4 space-y-5">
+      <!-- Card Principal de Status -->
+      <div id="billing-status-card" class="rounded-3xl p-5 text-white bg-gradient-to-br from-emerald-600 via-emerald-500 to-teal-500 shadow-lg shadow-emerald-500/20 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block">Assinatura do Sistema</span>
+            <h2 id="billing-status-title" class="font-display font-bold text-2xl leading-tight mt-0.5">Mensalidade em Dia</h2>
+            <p id="billing-status-subtitle" class="text-xs text-white/90 mt-1">Seu acesso ao painel e ao site de agendamentos está ativo.</p>
+          </div>
+          <div id="billing-status-icon" class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/20">
+          <div>
+            <span class="text-[11px] text-white/80 block">Prazo Restante</span>
+            <strong id="billing-days-left" class="font-display font-bold text-xl">25 dias</strong>
+          </div>
+          <div class="border-l border-white/20 pl-3">
+            <span class="text-[11px] text-white/80 block">Próximo Vencimento</span>
+            <strong id="billing-due-date" class="font-display font-bold text-lg">--/--/----</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card de Pagamento via Asaas -->
+      <div class="bg-white border border-brand-200 rounded-3xl p-5 shadow-2xs space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700">Renovação Mensal Automática</span>
+            <h3 class="font-display font-bold text-base text-stone-900">Pagamento via Asaas (Pix / Cartão)</h3>
+          </div>
+          <strong id="billing-monthly-value" class="font-display font-bold text-lg text-brand-600">R$ 49,90</strong>
+        </div>
+
+        <p class="text-xs text-stone-600 leading-relaxed">
+          Assim que o pagamento for confirmado no Asaas, o webhook atualiza automaticamente sua assinatura por mais <strong>30 dias</strong> em tempo real.
+        </p>
+
+        <div id="billing-last-payment-box" class="hidden bg-brand-50 border border-brand-100 rounded-2xl p-3 text-xs text-stone-600 space-y-1">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700 block">Último Pagamento Confirmado</span>
+          <p id="billing-last-payment-info" class="font-medium text-stone-800"></p>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <a id="btn-pay-asaas" href="#" target="_blank" onclick="handlePayAsaasClick(event)" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs py-3.5 rounded-2xl shadow-md shadow-brand-500/20 flex items-center justify-center gap-2 transition-all">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>Pagar Mensalidade no Asaas</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Configuração do Link Asaas / Vencimento -->
+      <form onsubmit="saveBillingSettings(event)" class="bg-brand-50 border border-brand-200 rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-sm text-stone-900">Configuração da Cobrança Asaas</h3>
+          <span class="text-[10px] font-semibold text-brand-700 bg-brand-100 px-2 py-0.5 rounded-full">Webhook Ativo</span>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-stone-600 mb-1">Link de Assinatura / Cobrança Asaas</label>
+          <input type="url" id="cfg-asaas-link" placeholder="https://www.asaas.com/c/..." class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Valor Mensal (R$)</label>
+            <input type="number" step="0.01" id="cfg-asaas-valor" placeholder="49.90" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-stone-600 mb-1">Data de Vencimento</label>
+            <input type="date" id="cfg-asaas-vencimento" class="w-full rounded-xl border border-brand-200 bg-white px-3 py-2 text-xs" />
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-stone-800 hover:bg-stone-900 text-white font-semibold text-xs py-2.5 rounded-xl transition-colors">
+          Salvar Configuração da Assinatura
         </button>
       </form>
     </section>
@@ -426,7 +538,7 @@
     </div>
   </div>
 
-  <!-- MODAL PROCEDIMENTO (COM CATEGORIA E MÚLTIPLAS IMAGENS) -->
+  <!-- MODAL PROCEDIMENTO -->
   <div id="service-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-xl my-8 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-brand-100">
@@ -460,7 +572,6 @@
         <textarea id="srv-explicacao" rows="3" placeholder="Explicação completa..." required class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></textarea>
         <textarea id="srv-curiosidades" rows="2" placeholder="Curiosidades (1 por linha)" class="w-full rounded-xl border border-brand-200 px-3 py-2 text-xs"></textarea>
 
-        <!-- Galeria atual do procedimento -->
         <div id="srv-existing-gallery-wrap" class="hidden space-y-1.5">
           <span class="text-[11px] font-semibold text-stone-600 block">Fotos atuais na galeria (toque no X para remover):</span>
           <div id="srv-existing-gallery" class="grid grid-cols-4 gap-2"></div>
@@ -588,6 +699,12 @@
     const brl = (n) => `R$ ${Number(n||0).toFixed(2).replace('.', ',')}`;
     const todayStr = localISO(new Date());
 
+    function addDaysIso(isoDate, days) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + days);
+      return localISO(dt);
+    }
+
     function normalizePhone(phone) {
       const digits = (phone || '').replace(/\D/g, '');
       return digits.length >= 8 ? digits.slice(-8) : digits;
@@ -601,6 +718,12 @@
       expediente: { inicio: '08:00', fim: '18:00', tma: 60 },
       agendaConfig: {},
       agendamentos: {},
+      assinatura: {
+        status: 'em_dia',
+        proximoVencimento: addDaysIso(todayStr, 30),
+        valorMensal: 49.90,
+        linkPagamento: ''
+      },
       selectedDate: todayStr,
       calendarDate: new Date(),
       revenueDate: new Date(),
@@ -665,6 +788,14 @@
     function initAdmin() {
       initClockDial();
 
+      onValue(ref(db, 'assinatura'), (snap) => {
+        const val = snap.val();
+        if (val) {
+          state.assinatura = { ...state.assinatura, ...val };
+        }
+        renderSubscriptionUI();
+      });
+
       onValue(ref(db, 'procedimentos'), (snap) => {
         state.procedimentos = snap.val() || {};
         renderServicesPreview();
@@ -718,17 +849,170 @@
         renderSelectedDayPanel();
       });
 
+      renderSubscriptionUI();
       lucide.createIcons();
     }
 
     window.switchAdminTab = (tab) => {
-      ['atendimentos', 'calendario', 'procedimentos', 'catalogo', 'vitrine'].forEach(t => {
+      ['atendimentos', 'calendario', 'procedimentos', 'catalogo', 'vitrine', 'mensalidade'].forEach(t => {
         document.getElementById(`sec-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`tab-${t}`);
-        btn.className = t === tab
-          ? 'admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white shrink-0'
-          : 'admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/80 text-brand-800 shrink-0';
+        if (btn) {
+          btn.className = t === tab
+            ? 'admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white shrink-0'
+            : 'admin-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/80 text-brand-800 shrink-0';
+        }
       });
+    };
+
+    /* ================= LÓGICA DE MENSALIDADE & ASAAS ================= */
+    function getDaysUntilDue(dueIso) {
+      if (!dueIso) return 30;
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const [y, m, d] = dueIso.split('-').map(Number);
+      const dueMid = new Date(y, m - 1, d);
+      return Math.round((dueMid - todayMid) / 86400000);
+    }
+
+    function renderSubscriptionUI() {
+      const sub = state.assinatura || {};
+      const dueIso = sub.proximoVencimento || addDaysIso(todayStr, 30);
+      const daysLeft = getDaysUntilDue(dueIso);
+      const dueBR = dueIso.split('-').reverse().join('/');
+      const valorMensal = Number(sub.valorMensal || 49.90);
+
+      // 1. Atualiza o botão dinâmico no cabeçalho ao lado do sino
+      const headerBtn = document.getElementById('btn-header-mensalidade');
+      const headerLabel = document.getElementById('header-mensalidade-label');
+
+      if (headerBtn && headerLabel) {
+        if (daysLeft < 0) {
+          headerLabel.textContent = 'Vencida';
+          headerBtn.className = 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-rose-600 text-white shadow-2xs flex items-center gap-1.5 animate-pulse transition-all';
+        } else if (daysLeft === 0) {
+          headerLabel.textContent = 'Vence hoje';
+          headerBtn.className = 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-amber-500 text-white shadow-2xs flex items-center gap-1.5 animate-pulse transition-all';
+        } else if (daysLeft <= 5) {
+          headerLabel.textContent = daysLeft === 1 ? 'Falta 1 dia' : `Faltam ${daysLeft} dias`;
+          headerBtn.className = 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-amber-100 border border-amber-300 text-amber-900 shadow-2xs flex items-center gap-1.5 transition-all';
+        } else {
+          headerLabel.textContent = 'Mensalidade';
+          headerBtn.className = 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/95 text-brand-800 hover:bg-white shadow-2xs flex items-center gap-1.5 transition-all';
+        }
+      }
+
+      // 2. Atualiza a aba de Mensalidade
+      const card = document.getElementById('billing-status-card');
+      const title = document.getElementById('billing-status-title');
+      const subtitle = document.getElementById('billing-status-subtitle');
+      const daysEl = document.getElementById('billing-days-left');
+      const dueEl = document.getElementById('billing-due-date');
+      const valEl = document.getElementById('billing-monthly-value');
+      const payBtn = document.getElementById('btn-pay-asaas');
+
+      if (card && title && subtitle && daysEl && dueEl) {
+        dueEl.textContent = dueBR;
+        valEl.textContent = brl(valorMensal);
+
+        if (daysLeft < 0) {
+          const overdueDays = Math.abs(daysLeft);
+          card.className = 'rounded-3xl p-5 text-white bg-gradient-to-br from-rose-600 via-rose-500 to-red-500 shadow-lg shadow-rose-500/20 space-y-4';
+          title.textContent = 'Mensalidade Vencida';
+          subtitle.textContent = `A data limite venceu há ${overdueDays} ${overdueDays === 1 ? 'dia' : 'dias'}. Regularize via Asaas.`;
+          daysEl.textContent = `Vencida (${overdueDays}d)`;
+        } else if (daysLeft === 0) {
+          card.className = 'rounded-3xl p-5 text-white bg-gradient-to-br from-amber-600 via-amber-500 to-orange-500 shadow-lg shadow-amber-500/20 space-y-4';
+          title.textContent = 'Data Limite Hoje';
+          subtitle.textContent = 'Hoje é o último dia para realizar o pagamento sem atraso.';
+          daysEl.textContent = 'Vence hoje';
+        } else if (daysLeft <= 5) {
+          card.className = 'rounded-3xl p-5 text-white bg-gradient-to-br from-amber-500 via-brand-500 to-brand-600 shadow-lg shadow-brand-500/20 space-y-4';
+          title.textContent = 'Mensalidade em Dia (Vence em breve)';
+          subtitle.textContent = `Faltam ${daysLeft} ${daysLeft === 1 ? 'dia' : 'dias'} para o próximo vencimento.`;
+          daysEl.textContent = daysLeft === 1 ? '1 dia restante' : `${daysLeft} dias restantes`;
+        } else {
+          card.className = 'rounded-3xl p-5 text-white bg-gradient-to-br from-emerald-600 via-emerald-500 to-teal-500 shadow-lg shadow-emerald-500/20 space-y-4';
+          title.textContent = 'Mensalidade em Dia';
+          subtitle.textContent = 'Assinatura ativa! Tudo certo com o seu acesso.';
+          daysEl.textContent = `${daysLeft} dias restantes`;
+        }
+      }
+
+      if (payBtn) {
+        payBtn.href = sub.linkPagamento || '#';
+      }
+
+      // Último pagamento confirmado
+      const lastBox = document.getElementById('billing-last-payment-box');
+      const lastInfo = document.getElementById('billing-last-payment-info');
+      if (lastBox && lastInfo) {
+        if (sub.ultimoPagamentoEm) {
+          const dt = new Date(sub.ultimoPagamentoEm);
+          lastBox.classList.remove('hidden');
+          lastInfo.textContent = `${brl(sub.ultimoValorPago || valorMensal)} pago em ${dt.toLocaleDateString('pt-BR')} (${sub.formaPagamento || 'Asaas'})`;
+        } else {
+          lastBox.classList.add('hidden');
+        }
+      }
+
+      // Preenche os inputs de configuração
+      const linkInput = document.getElementById('cfg-asaas-link');
+      const valInput = document.getElementById('cfg-asaas-valor');
+      const vencInput = document.getElementById('cfg-asaas-vencimento');
+      if (linkInput && !linkInput.matches(':focus')) linkInput.value = sub.linkPagamento || '';
+      if (valInput && !valInput.matches(':focus')) valInput.value = valorMensal;
+      if (vencInput && !vencInput.matches(':focus')) vencInput.value = dueIso;
+
+      // 3. Pop-up 1 vez por dia caso tenha chegado à data limite (daysLeft <= 0) sem pagamento
+      if (daysLeft <= 0) {
+        const lastPopupDate = localStorage.getItem('cs_billing_popup_shown_date');
+        if (lastPopupDate !== todayStr) {
+          const popup = document.getElementById('billing-limit-popup');
+          const popupText = document.getElementById('billing-popup-text');
+          if (popup && popupText) {
+            popupText.textContent = daysLeft === 0
+              ? `Hoje (${dueBR}) chegou à data limite para pagamento da mensalidade (${brl(valorMensal)}). Clique abaixo para pagar via Asaas.`
+              : `A data limite (${dueBR}) para pagamento da mensalidade (${brl(valorMensal)}) já passou. Realize o pagamento via Asaas para atualizar sua assinatura.`;
+            popup.classList.remove('hidden');
+            localStorage.setItem('cs_billing_popup_shown_date', todayStr);
+          }
+        }
+      }
+    }
+
+    window.dismissBillingLimitPopup = () => {
+      document.getElementById('billing-limit-popup').classList.add('hidden');
+    };
+
+    window.goToBillingFromPopup = () => {
+      dismissBillingLimitPopup();
+      switchAdminTab('mensalidade');
+    };
+
+    window.handlePayAsaasClick = (e) => {
+      const link = (state.assinatura && state.assinatura.linkPagamento) || '';
+      if (!link) {
+        e.preventDefault();
+        window.toast('Configure o link de pagamento do Asaas abaixo primeiro.', 'err');
+      }
+    };
+
+    window.saveBillingSettings = async (e) => {
+      e.preventDefault();
+      const linkPagamento = document.getElementById('cfg-asaas-link').value.trim();
+      const valorMensal = Number(document.getElementById('cfg-asaas-valor').value || 49.90);
+      const proximoVencimento = document.getElementById('cfg-asaas-vencimento').value || addDaysIso(todayStr, 30);
+
+      await set(ref(db, 'assinatura'), {
+        ...state.assinatura,
+        linkPagamento,
+        valorMensal,
+        proximoVencimento,
+        status: getDaysUntilDue(proximoVencimento) >= 0 ? 'em_dia' : 'vencida'
+      });
+
+      window.toast('Configuração da assinatura salva!');
     };
 
     /* ================= RELÓGIO ANALÓGICO CLÁSSICO (1 A 12) ================= */
@@ -1268,7 +1552,6 @@
         return;
       }
 
-      // Agrupa por categoria
       const groups = new Map();
       entries.forEach(([id, p]) => {
         const cat = (p.categoria && p.categoria.trim()) ? p.categoria.trim() : 'Procedimentos Principais';
