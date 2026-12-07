@@ -228,6 +228,7 @@
 
           <div class="flex items-center gap-3.5 relative z-10">
             <img 
+              id="studio-display-photo"
               src="https://instagram.fnat16-1.fna.fbcdn.net/v/t51.82787-19/811236140_18107966078608060_38528147842609814_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GCx7WjC8YrhlGVVAAJYyA3Yl4YgAbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=A1PEqXWg74wQ7kNvwHYaq55&_nc_oc=AdrJfBjUfHVgmjBgyz2-kp7wrDu-y3Pa5vYm-49EmA83FlLapfUbM1RXDlTLJq6FUTiLGLIQFGWMg4rF-DiMck0x&_nc_zt=24&_nc_ht=instagram.fnat16-1.fna&_nc_gid=pwh5LaAfY-zDd5EZP4jf2A&_nc_ss=7b7a8&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQUytixxRo_RKrtDb70aAC0Y2j6Hvvmmjdc-wmZlGBWcaQ&oe=6B13CDED" 
               alt="Foto de Carla Souza" 
               class="w-16 h-16 rounded-2xl object-cover border-2 border-brand-100 shadow-sm shrink-0"
@@ -290,12 +291,12 @@
         </div>
       </section>
 
-      <!-- 4. CATÁLOGO DE UNHAS -->
+      <!-- 4. CATÁLOGO DE UNHAS (NAIL ART) -->
       <section class="px-4 py-4">
         <div class="flex items-end justify-between mb-3">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Catálogo de Inspirações</span>
-            <h2 class="font-display font-bold text-xl text-brand-800 mt-0.5">Ideias para suas unhas</h2>
+            <h2 class="font-display font-bold text-xl text-brand-800 mt-0.5">Nail Art</h2>
           </div>
           <span class="text-[11px] text-stone-400 font-medium">Escolha seu modelo</span>
         </div>
@@ -330,7 +331,7 @@
 
     </main>
 
-    <!-- ================= VIEW 2: ABA DE ATENDIMENTOS ================= -->
+    <!-- ================= VIEW 2: ABA DE ATENDIMENTOS (AGRUPADOS POR CATEGORIA) ================= -->
     <section id="view-atendimentos" class="hidden view-transition px-4 pt-5 pb-6">
       <div class="mb-4">
         <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Menu de Procedimentos</span>
@@ -340,7 +341,7 @@
         </p>
       </div>
 
-      <div id="services-list" class="space-y-3.5"></div>
+      <div id="services-list" class="space-y-6"></div>
     </section>
 
     <!-- ================= VIEW 3: PÁGINA DE DETALHAMENTO DO PROCEDIMENTO ================= -->
@@ -364,7 +365,8 @@
 
         <div class="flex items-center justify-between gap-2 relative z-10">
           <div class="flex items-center gap-2.5">
-            <div class="w-11 h-11 rounded-2xl bg-brand-100 border border-brand-200 flex items-center justify-center p-1.5 shadow-2xs shrink-0">
+            <!-- Ícone da borboleta com recorte redondo igual ao favicon -->
+            <div class="w-11 h-11 rounded-full bg-brand-100 border-2 border-brand-200 flex items-center justify-center p-1.5 shadow-2xs shrink-0 overflow-hidden">
               <img src="./cs.png" alt="Logo Carla Souza" class="w-full h-full object-contain" />
             </div>
             <div>
@@ -491,7 +493,7 @@
       </div>
     </div>
 
-    <!-- ================= MODAL RÁPIDO DE AGENDAMENTO (COM DESCONTO FIDELIDADE E HORÁRIOS BLOQUEADOS) ================= -->
+    <!-- ================= MODAL RÁPIDO DE AGENDAMENTO ================= -->
     <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
       <div class="bg-white w-full max-w-[390px] rounded-3xl p-4 sm:p-5 shadow-2xl max-h-[90vh] overflow-y-auto my-auto box-border">
         <div class="flex items-center justify-between gap-2 pb-3 border-b border-brand-100">
@@ -664,6 +666,7 @@
         {
           id: 'fibra-de-vidro',
           nome: 'Alongamento em Fibra de Vidro',
+          categoria: '',
           preco: 160.00,
           duracaoMin: 150,
           duracaoTexto: '2h 30min',
@@ -726,13 +729,9 @@
         b => normalizePhone(b.whatsapp) === phoneKey
       );
 
-      // Total de carimbos ganhos (atendimentos finalizados pela gestora)
       const finishedCount = clientAllBookings.filter(b => b.status === 'finalizado').length;
-
-      // Total de resgates de 30% OFF já utilizados (agendamentos marcados com descontoFidelidade: true)
       const redeemedCycles = clientAllBookings.filter(b => b.descontoFidelidade === true).length;
 
-      // Também considera eventual saldo manual no nó fidelidade/{phoneKey} se maior que finishedCount
       const record = STUDIO_DATA.fidelidadeMap[phoneKey];
       const remoteCount = record !== undefined && record !== null
         ? (typeof record === 'object' ? Number(record.carimbos || 0) : Number(record || 0))
@@ -1008,6 +1007,7 @@
           if (val.descricao) document.getElementById('studio-display-desc').textContent = val.descricao;
           if (val.endereco) document.getElementById('studio-display-address').textContent = val.endereco;
           if (val.horarios) document.getElementById('studio-display-hours').textContent = val.horarios;
+          if (val.fotoGestora) document.getElementById('studio-display-photo').src = val.fotoGestora;
         }
       });
 
@@ -1024,10 +1024,11 @@
           ? Object.entries(val).map(([id, item]) => ({
               id,
               ...item,
+              categoria: (item.categoria || '').trim(),
               preco: Number(item.preco || 0),
               duracaoMin: Number(item.duracaoMin || 60),
               curiosidades: item.curiosidades || [],
-              galeria: item.galeria || [item.capa],
+              galeria: Array.isArray(item.galeria) && item.galeria.length ? item.galeria : [item.capa],
               depoimentos: item.depoimentos ? Object.values(item.depoimentos).reverse() : []
             }))
           : [...DEFAULT_DATA.procedimentos];
@@ -1221,27 +1222,31 @@
       openBookingModal(targetServiceId);
     };
 
-    function renderServicesList() {
-      const list = document.getElementById('services-list');
-      list.innerHTML = STUDIO_DATA.procedimentos.map(proc => `
+    /* ================= LISTA DE PROCEDIMENTOS SEPARADOS POR CATEGORIA ================= */
+    function renderServiceCardHtml(proc) {
+      const extraPhotos = Array.isArray(proc.galeria) && proc.galeria.length > 1 ? proc.galeria.length - 1 : 0;
+      return `
         <article onclick="openServiceDetail('${proc.id}')" class="bg-white border border-brand-100 hover:border-brand-300 rounded-3xl p-3.5 shadow-xs hover:shadow-md transition-all cursor-pointer flex gap-3.5 items-center group">
-          <img src="${proc.capa}" alt="${proc.nome}" class="w-24 h-24 rounded-2xl object-cover shrink-0 group-hover:scale-[1.03] transition-transform" />
+          <div class="relative shrink-0">
+            <img src="${esc(proc.capa)}" alt="${esc(proc.nome)}" class="w-24 h-24 rounded-2xl object-cover group-hover:scale-[1.03] transition-transform" />
+            ${extraPhotos > 0 ? `<span class="absolute bottom-1.5 right-1.5 bg-black/75 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">+${extraPhotos} fotos</span>` : ''}
+          </div>
           
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2 text-[11px] font-semibold text-brand-700">
               <span class="bg-brand-100 px-2 py-0.5 rounded-full flex items-center gap-1">
-                <i data-lucide="clock" class="w-3 h-3"></i> ${proc.duracaoTexto}
+                <i data-lucide="clock" class="w-3 h-3"></i> ${esc(proc.duracaoTexto)}
               </span>
               <span>•</span>
               <span class="text-stone-700 font-bold">R$ ${Number(proc.preco).toFixed(2).replace('.', ',')}</span>
             </div>
 
             <h3 class="font-display font-bold text-base text-stone-900 leading-snug mt-1 truncate">
-              ${proc.nome}
+              ${esc(proc.nome)}
             </h3>
 
             <p class="text-xs text-stone-500 line-clamp-2 mt-0.5 leading-relaxed">
-              ${proc.resumo}
+              ${esc(proc.resumo)}
             </p>
 
             <div class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 group-hover:translate-x-0.5 transition-transform">
@@ -1250,8 +1255,45 @@
             </div>
           </div>
         </article>
-      `).join('');
+      `;
+    }
 
+    function renderServicesList() {
+      const list = document.getElementById('services-list');
+      if (!list) return;
+
+      const mainProcs = STUDIO_DATA.procedimentos.filter(p => !p.categoria);
+      const categorizedMap = new Map();
+
+      STUDIO_DATA.procedimentos.forEach(p => {
+        if (!p.categoria) return;
+        const key = p.categoria.toLowerCase();
+        if (!categorizedMap.has(key)) categorizedMap.set(key, { title: p.categoria, items: [] });
+        categorizedMap.get(key).items.push(p);
+      });
+
+      let html = '';
+
+      if (mainProcs.length > 0) {
+        html += `<div class="space-y-3.5">${mainProcs.map(renderServiceCardHtml).join('')}</div>`;
+      }
+
+      categorizedMap.forEach(group => {
+        html += `
+          <div class="space-y-3 pt-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2 h-2 rounded-full bg-brand-500"></span>
+              <h3 class="font-display font-bold text-base text-brand-800">${esc(group.title)}</h3>
+              <span class="flex-1 h-px bg-brand-100"></span>
+            </div>
+            <div class="space-y-3.5">
+              ${group.items.map(renderServiceCardHtml).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      list.innerHTML = html;
       lucide.createIcons();
     }
 
@@ -1260,10 +1302,12 @@
       if (!proc) return;
       activeServiceId = serviceId;
 
+      const galleryItems = Array.isArray(proc.galeria) && proc.galeria.length ? proc.galeria : [proc.capa];
+
       const container = document.getElementById('service-detail-content');
       container.innerHTML = `
         <div class="relative">
-          <img src="${proc.capa}" alt="${proc.nome}" class="w-full h-64 object-cover" />
+          <img src="${esc(proc.capa)}" alt="${esc(proc.nome)}" class="w-full h-64 object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
           
           <button onclick="switchTab('atendimentos')" class="absolute top-4 left-4 bg-white/95 backdrop-blur-md text-stone-800 px-3 py-1.5 rounded-full text-xs font-bold shadow-sm flex items-center gap-1 hover:bg-white">
@@ -1272,15 +1316,16 @@
           </button>
 
           <div class="absolute bottom-4 left-4 right-4 text-white">
-            <div class="flex items-center gap-2 mb-1">
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              ${proc.categoria ? `<span class="bg-white/25 backdrop-blur-xs text-white text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">${esc(proc.categoria)}</span>` : ''}
               <span class="bg-brand-100 text-brand-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
                 R$ ${Number(proc.preco).toFixed(2).replace('.', ',')}
               </span>
               <span class="bg-white/20 backdrop-blur-xs text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                <i data-lucide="clock" class="w-3 h-3"></i> ${proc.duracaoTexto}
+                <i data-lucide="clock" class="w-3 h-3"></i> ${esc(proc.duracaoTexto)}
               </span>
             </div>
-            <h2 class="font-display font-bold text-xl sm:text-2xl leading-tight">${proc.nome}</h2>
+            <h2 class="font-display font-bold text-xl sm:text-2xl leading-tight">${esc(proc.nome)}</h2>
           </div>
         </div>
 
@@ -1289,7 +1334,7 @@
             <h3 class="text-xs font-bold uppercase tracking-wider text-brand-700 flex items-center gap-1.5 mb-2">
               <i data-lucide="sparkles" class="w-4 h-4"></i> Como funciona o procedimento
             </h3>
-            <p class="text-sm text-stone-700 leading-relaxed">${proc.explicacao}</p>
+            <p class="text-sm text-stone-700 leading-relaxed">${esc(proc.explicacao)}</p>
           </div>
 
           ${proc.curiosidades && proc.curiosidades.length ? `
@@ -1301,7 +1346,7 @@
                 ${proc.curiosidades.map(c => `
                   <li class="flex items-start gap-2.5 text-xs text-stone-600 bg-white border border-brand-100 p-3 rounded-xl">
                     <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i>
-                    <span>${c}</span>
+                    <span>${esc(c)}</span>
                   </li>
                 `).join('')}
               </ul>
@@ -1309,17 +1354,20 @@
           ` : ''}
 
           <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-800 mb-2.5">Galeria do Procedimento</h3>
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-stone-800">Galeria do Procedimento</h3>
+              <span class="text-[11px] text-stone-400">${galleryItems.length} ${galleryItems.length === 1 ? 'foto' : 'fotos'}</span>
+            </div>
             <div class="grid grid-cols-2 gap-2.5">
-              ${proc.galeria.map(img => `
-                <img src="${img}" class="w-full h-36 object-cover rounded-2xl border border-brand-100" />
+              ${galleryItems.map(img => `
+                <img src="${esc(img)}" class="w-full h-36 object-cover rounded-2xl border border-brand-100" />
               `).join('')}
             </div>
           </div>
 
           <button onclick="openBookingModal('${proc.id}')" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs py-3.5 rounded-2xl shadow-md shadow-brand-500/20 transition-all flex items-center justify-center gap-2">
             <i data-lucide="calendar-check" class="w-4 h-4"></i>
-            <span>Agendar ${proc.nome}</span>
+            <span>Agendar ${esc(proc.nome)}</span>
           </button>
 
           <div class="pt-4 border-t border-brand-100">
@@ -1513,7 +1561,6 @@
       const todayStr = localISO(now);
       const currentMinutes = now.getHours() * 60 + now.getMinutes();
 
-      // Filtra horários que já passaram hoje
       const visibleSlots = candidateSlots.filter(slot => {
         const start = timeToMinutes(slot);
         return !(date === todayStr && start <= currentMinutes + 30);
@@ -1524,8 +1571,8 @@
         return;
       }
 
-      // Todos os agendamentos ativos no dia (pendentes ou confirmados) bloqueiam o horário
-   const dayBookings = STUDIO_DATA.agendamentos.filter(b => b.data === date);
+      // Todos os agendamentos do dia (pendentes, confirmados e finalizados) bloqueiam o horário
+      const dayBookings = STUDIO_DATA.agendamentos.filter(b => b.data === date);
 
       let availableList = [];
       timeGrid.innerHTML = visibleSlots.map(s => {
@@ -1611,14 +1658,29 @@
         : (document.getElementById('booking-client-whatsapp')?.value || getSavedClientMemory().phone);
       const eligible = hasFullLoyaltyCard(phoneVal);
 
-      select.innerHTML = STUDIO_DATA.procedimentos.map(p => {
+      const buildOption = (p) => {
         const base = Number(p.preco || 0);
         const finalPrice = eligible ? base * 0.7 : base;
         const labelPrice = eligible
           ? `${fmtMoney(finalPrice)} (30% OFF — de ${fmtMoney(base)})`
           : fmtMoney(base);
-        return `<option value="${p.id}">${p.nome} — ${labelPrice} (${p.duracaoTexto})</option>`;
-      }).join('');
+        return `<option value="${p.id}">${esc(p.nome)} — ${labelPrice} (${esc(p.duracaoTexto)})</option>`;
+      };
+
+      const mainProcs = STUDIO_DATA.procedimentos.filter(p => !p.categoria);
+      const catGroups = new Map();
+      STUDIO_DATA.procedimentos.forEach(p => {
+        if (!p.categoria) return;
+        if (!catGroups.has(p.categoria)) catGroups.set(p.categoria, []);
+        catGroups.get(p.categoria).push(p);
+      });
+
+      let optionsHtml = mainProcs.map(buildOption).join('');
+      catGroups.forEach((items, catName) => {
+        optionsHtml += `<optgroup label="${esc(catName)}">${items.map(buildOption).join('')}</optgroup>`;
+      });
+
+      select.innerHTML = optionsHtml;
 
       if (previousVal && STUDIO_DATA.procedimentos.some(p => p.id === previousVal)) {
         select.value = previousVal;
