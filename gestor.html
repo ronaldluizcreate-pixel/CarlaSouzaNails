@@ -387,15 +387,15 @@
       </form>
     </section>
 
-    <!-- ================= ABA 6: MENSALIDADE & ASSINATURA (CONFIGURAÇÃO ÚNICA) ================= -->
+    <!-- ================= ABA 6: MENSALIDADE & ASSINATURA (CONTAGEM APÓS 1º PAGAMENTO) ================= -->
     <section id="sec-mensalidade" class="hidden p-4 space-y-5">
       <!-- Card Principal de Status -->
-      <div id="billing-status-card" class="rounded-3xl p-5 text-white bg-gradient-to-br from-emerald-600 via-emerald-500 to-teal-500 shadow-lg shadow-emerald-500/20 space-y-4">
+      <div id="billing-status-card" class="rounded-3xl p-5 text-white bg-gradient-to-br from-brand-600 via-brand-500 to-brand-400 shadow-lg shadow-brand-500/20 space-y-4">
         <div class="flex items-start justify-between gap-3">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block">Assinatura do Sistema</span>
             <h2 id="billing-status-title" class="font-display font-bold text-2xl leading-tight mt-0.5">Configure seu Pagamento</h2>
-            <p id="billing-status-subtitle" class="text-xs text-white/90 mt-1">Ative a cobrança mensal recorrente uma única vez para manter seu sistema sempre ativo.</p>
+            <p id="billing-status-subtitle" class="text-xs text-white/90 mt-1">Ative a cobrança mensal uma única vez para iniciar seu ciclo de 30 dias.</p>
           </div>
           <div id="billing-status-icon" class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
             <i data-lucide="shield-check" class="w-6 h-6"></i>
@@ -405,11 +405,11 @@
         <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/20">
           <div>
             <span class="text-[11px] text-white/80 block">Prazo Restante</span>
-            <strong id="billing-days-left" class="font-display font-bold text-xl">-- dias</strong>
+            <strong id="billing-days-left" class="font-display font-bold text-lg">Aguardando 1º pag.</strong>
           </div>
           <div class="border-l border-white/20 pl-3">
             <span class="text-[11px] text-white/80 block">Próximo Vencimento</span>
-            <strong id="billing-due-date" class="font-display font-bold text-lg">--/--/----</strong>
+            <strong id="billing-due-date" class="font-display font-bold text-lg">Após ativação</strong>
           </div>
         </div>
       </div>
@@ -429,7 +429,7 @@
         </div>
 
         <p id="billing-card-description" class="text-xs text-stone-600 leading-relaxed">
-          Configure seu pagamento uma única vez pelo botão abaixo. Depois de ativado, as renovações acontecem automaticamente todos os meses até você desejar cancelar.
+          Configure seu pagamento uma única vez pelo botão abaixo. Assim que o pagamento for confirmado, a contagem de 30 dias inicia automaticamente.
         </p>
 
         <div id="billing-last-payment-box" class="hidden bg-brand-50 border border-brand-100 rounded-2xl p-3.5 text-xs text-stone-600 space-y-1">
@@ -695,12 +695,6 @@
     const brl = (n) => `R$ ${Number(n||0).toFixed(2).replace('.', ',')}`;
     const todayStr = localISO(new Date());
 
-    function addDaysIso(isoDate, days) {
-      const [y, m, d] = isoDate.split('-').map(Number);
-      const dt = new Date(y, m - 1, d + days);
-      return localISO(dt);
-    }
-
     function normalizePhone(phone) {
       const digits = (phone || '').replace(/\D/g, '');
       return digits.length >= 8 ? digits.slice(-8) : digits;
@@ -716,7 +710,7 @@
       agendamentos: {},
       assinatura: {
         status: 'pendente_configuracao',
-        proximoVencimento: addDaysIso(todayStr, 30),
+        proximoVencimento: '',
         valorMensal: 49.90
       },
       selectedDate: todayStr,
@@ -787,6 +781,12 @@
         const val = snap.val();
         if (val) {
           state.assinatura = { ...state.assinatura, ...val };
+        } else {
+          state.assinatura = {
+            status: 'pendente_configuracao',
+            proximoVencimento: '',
+            valorMensal: 49.90
+          };
         }
         renderSubscriptionUI();
       });
@@ -860,9 +860,9 @@
       });
     };
 
-    /* ================= LÓGICA DE MENSALIDADE & CONFIGURAÇÃO ÚNICA ================= */
+    /* ================= LÓGICA DE MENSALIDADE (INICIA 30 DIAS APENAS APÓS PAGAMENTO CONFIRMADO) ================= */
     function getDaysUntilDue(dueIso) {
-      if (!dueIso) return 30;
+      if (!dueIso) return null;
       const now = new Date();
       const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const [y, m, d] = dueIso.split('-').map(Number);
@@ -872,10 +872,10 @@
 
     function renderSubscriptionUI() {
       const sub = state.assinatura || {};
-      const isConfigured = Boolean(sub.ultimoPagamentoEm);
-      const dueIso = sub.proximoVencimento || addDaysIso(todayStr, 30);
-      const daysLeft = getDaysUntilDue(dueIso);
-      const dueBR = dueIso.split('-').reverse().join('/');
+      const dueIso = sub.proximoVencimento || '';
+      const isConfigured = Boolean(sub.ultimoPagamentoEm && dueIso);
+      const daysLeft = isConfigured ? getDaysUntilDue(dueIso) : null;
+      const dueBR = dueIso ? dueIso.split('-').reverse().join('/') : 'Após ativação';
       const valorMensal = Number(sub.valorMensal || 49.90);
 
       // 1. Atualiza o botão dinâmico no cabeçalho ao lado do sino
@@ -883,7 +883,10 @@
       const headerLabel = document.getElementById('header-mensalidade-label');
 
       if (headerBtn && headerLabel) {
-        if (daysLeft < 0) {
+        if (!isConfigured) {
+          headerLabel.textContent = 'Mensalidade';
+          headerBtn.className = 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/95 text-brand-800 hover:bg-white shadow-2xs flex items-center gap-1.5 transition-all';
+        } else if (daysLeft < 0) {
           headerLabel.textContent = 'Vencida';
           headerBtn.className = 'px-3 py-1.5 rounded-full text-[11px] font-bold bg-rose-600 text-white shadow-2xs flex items-center gap-1.5 animate-pulse transition-all';
         } else if (daysLeft === 0) {
@@ -910,7 +913,12 @@
         dueEl.textContent = dueBR;
         valEl.textContent = `${brl(valorMensal)}/mês`;
 
-        if (daysLeft < 0) {
+        if (!isConfigured) {
+          card.className = 'rounded-3xl p-5 text-white bg-gradient-to-br from-brand-600 via-brand-500 to-brand-400 shadow-lg shadow-brand-500/20 space-y-4';
+          title.textContent = 'Configure seu Pagamento';
+          subtitle.textContent = 'Realize a configuração única abaixo. A contagem de 30 dias inicia somente após a confirmação do pagamento.';
+          daysEl.textContent = 'Aguardando 1º pag.';
+        } else if (daysLeft < 0) {
           const overdueDays = Math.abs(daysLeft);
           card.className = 'rounded-3xl p-5 text-white bg-gradient-to-br from-rose-600 via-rose-500 to-red-500 shadow-lg shadow-rose-500/20 space-y-4';
           title.textContent = 'Mensalidade Vencida';
@@ -921,25 +929,20 @@
           title.textContent = 'Data Limite Hoje';
           subtitle.textContent = 'Hoje é o último dia para realizar o pagamento sem atraso.';
           daysEl.textContent = 'Vence hoje';
-        } else if (!isConfigured) {
-          card.className = 'rounded-3xl p-5 text-white bg-gradient-to-br from-brand-600 via-brand-500 to-brand-400 shadow-lg shadow-brand-500/20 space-y-4';
-          title.textContent = 'Configure seu Pagamento';
-          subtitle.textContent = 'Realize a configuração única abaixo para ativar a cobrança automática mensal.';
-          daysEl.textContent = `${daysLeft} dias restantes`;
         } else if (daysLeft <= 5) {
           card.className = 'rounded-3xl p-5 text-white bg-gradient-to-br from-amber-500 via-brand-500 to-brand-600 shadow-lg shadow-brand-500/20 space-y-4';
           title.textContent = 'Mensalidade em Dia (Vence em breve)';
-          subtitle.textContent = `Faltam ${daysLeft} ${daysLeft === 1 ? 'dia' : 'dias'} para a próxima cobrança automática.`;
+          subtitle.textContent = `Faltam ${daysLeft} ${daysLeft === 1 ? 'dia' : 'dias'} para a próxima cobrança.`;
           daysEl.textContent = daysLeft === 1 ? '1 dia restante' : `${daysLeft} dias restantes`;
         } else {
           card.className = 'rounded-3xl p-5 text-white bg-gradient-to-br from-emerald-600 via-emerald-500 to-teal-500 shadow-lg shadow-emerald-500/20 space-y-4';
           title.textContent = 'Mensalidade em Dia';
-          subtitle.textContent = 'Cobrança recorrente ativa! Seu sistema renova automaticamente todos os meses.';
+          subtitle.textContent = 'Assinatura ativa! Seu ciclo de 30 dias está válido.';
           daysEl.textContent = `${daysLeft} dias restantes`;
         }
       }
 
-      // Alterna entre "Configurar seu pagamento" (primeira vez ou vencida) e "Cobrança Ativa" (após configurada)
+      // Alterna entre "Configurar seu pagamento" (antes do 1º pagamento ou vencida) e "Assinatura Ativa"
       const planBadge = document.getElementById('billing-plan-badge');
       const cardHeading = document.getElementById('billing-card-heading');
       const cardDesc = document.getElementById('billing-card-description');
@@ -952,19 +955,19 @@
 
       if (!isConfigured || daysLeft <= 0) {
         if (planBadge) {
-          planBadge.textContent = daysLeft <= 0 ? 'Pagamento Pendente' : 'Configuração Única';
-          planBadge.className = daysLeft <= 0
+          planBadge.textContent = isConfigured && daysLeft <= 0 ? 'Pagamento Pendente' : 'Configuração Única';
+          planBadge.className = isConfigured && daysLeft <= 0
             ? 'inline-block text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full mb-1'
             : 'inline-block text-[10px] font-bold uppercase tracking-wider text-brand-700 bg-brand-100 px-2.5 py-0.5 rounded-full mb-1';
         }
         if (cardHeading) {
-          cardHeading.textContent = daysLeft <= 0 ? 'Regularizar Mensalidade' : 'Ativar Cobrança Mensal Automática';
+          cardHeading.textContent = isConfigured && daysLeft <= 0 ? 'Regularizar Mensalidade' : 'Ativar Cobrança Mensal Automática';
         }
         if (cardDesc) {
-          cardDesc.textContent = 'Configure seu pagamento uma única vez pelo botão abaixo. Depois disso, a cobrança ocorre mensalmente até você desejar cancelar.';
+          cardDesc.textContent = 'Configure seu pagamento uma única vez pelo botão abaixo. Assim que o pagamento for confirmado, a contagem de 30 dias inicia automaticamente.';
         }
         if (payBtnText) {
-          payBtnText.textContent = daysLeft <= 0 ? 'Pagar Mensalidade Agora' : 'Configurar seu pagamento';
+          payBtnText.textContent = isConfigured && daysLeft <= 0 ? 'Pagar Mensalidade Agora' : 'Configurar seu pagamento';
         }
         if (setupCta) setupCta.classList.remove('hidden');
         if (manageCta) manageCta.classList.add('hidden');
@@ -975,7 +978,7 @@
         }
         if (cardHeading) cardHeading.textContent = 'Cobrança Mensal Configurada';
         if (cardDesc) {
-          cardDesc.textContent = 'Tudo certo! Seu pagamento já foi configurado e a liberação é renovada automaticamente a cada ciclo mensal.';
+          cardDesc.textContent = 'Tudo certo! Seu pagamento já foi configurado e confirmado. A contagem de 30 dias é renovada automaticamente a cada novo pagamento.';
         }
         if (setupCta) setupCta.classList.add('hidden');
         if (manageCta) manageCta.classList.remove('hidden');
@@ -994,8 +997,8 @@
         }
       }
 
-      // 3. Pop-up 1 vez por dia caso tenha chegado à data limite (daysLeft <= 0) sem pagamento
-      if (daysLeft <= 0) {
+      // 3. Pop-up 1 vez por dia apenas quando já existe assinatura ativa e chegou à data limite (daysLeft <= 0)
+      if (isConfigured && daysLeft <= 0) {
         const lastPopupDate = localStorage.getItem('cs_billing_popup_shown_date');
         if (lastPopupDate !== todayStr) {
           const popup = document.getElementById('billing-limit-popup');
@@ -1003,7 +1006,7 @@
           if (popup && popupText) {
             popupText.textContent = daysLeft === 0
               ? `Hoje (${dueBR}) chegou à data limite para pagamento da mensalidade (${brl(valorMensal)}). Clique abaixo para realizar o pagamento.`
-              : `A data limite (${dueBR}) para pagamento da mensalidade (${brl(valorMensal)}) já passou. Realize o pagamento para atualizar sua assinatura.`;
+              : `A data limite (${dueBR}) para pagamento da mensalidade (${brl(valorMensal)}) já passou. Realize o pagamento para renovar por mais 30 dias.`;
             popup.classList.remove('hidden');
             localStorage.setItem('cs_billing_popup_shown_date', todayStr);
           }
