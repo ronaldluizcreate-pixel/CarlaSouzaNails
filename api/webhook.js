@@ -13,28 +13,43 @@ export default async function handler(req, res) {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const event = body.event;
     const payment = body.payment || {};
+    const paymentId = String(payment.id || '').trim();
+    const paymentStatus = String(payment.status || '').trim().toUpperCase();
+    const paymentValue = Number(payment.value || 0);
 
-    // Só libera/renova quando o pagamento é confirmado ou recebido
-    if (event !== 'PAYMENT_CONFIRMED' && event !== 'PAYMENT_RECEIVED') {
-      return res.status(200).json({ ignored: true, event });
+    // 1. Ignora payloads de exemplo/teste automático do Asaas (ex: pay_0_6th3uwj98vspab, pay_000...)
+    if (!paymentId || /^pay_0/i.test(paymentId)) {
+      return res.status(200).json({ ignored: true, reason: 'sample_payload', paymentId });
+    }
+
+    // 2. Exige evento de pagamento confirmado/recebido E status interno CONFIRMED/RECEIVED
+    const isPaidEvent = event === 'PAYMENT_CONFIRMED' || event === 'PAYMENT_RECEIVED';
+    const isPaidStatus = paymentStatus === 'CONFIRMED' || paymentStatus === 'RECEIVED';
+
+    if (!isPaidEvent || !isPaidStatus || paymentValue <= 0) {
+      return res.status(200).json({
+        ignored: true,
+        event,
+        status: paymentStatus,
+        value: paymentValue
+      });
     }
 
     const FIREBASE_DB_URL = 'https://carlasouza-nails-default-rtdb.firebaseio.com';
     const subUrl = `${FIREBASE_DB_URL}/assinatura.json`;
 
-    // Lê o estado atual da assinatura
     const currentResp = await fetch(subUrl);
     const currentData = (await currentResp.json()) || {};
 
-    // Evita processar o mesmo payment.id duas vezes
-    if (payment.id && currentData.ultimoPaymentId === payment.id) {
-      return res.status(200).json({ ok: true, duplicate: true });
+    // 3. Evita processar o mesmo pagamento duas vezes
+    if (currentData.ultimoPaymentId === paymentId) {
+      return res.status(200).json({ ok: true, duplicate: true, paymentId });
     }
 
     const now = new Date();
     const todayIso = now.toISOString().split('T')[0];
 
-    // Se ainda não venceu, soma 30 dias em cima do vencimento atual; se já venceu, soma 30 dias a partir de hoje
+    // Soma 30 dias em cima do vencimento atual se ainda não venceu; caso contrário, 30 dias a partir de hoje
     let baseDate = new Date(`${todayIso}T12:00:00Z`);
     if (currentData.proximoVencimento && currentData.proximoVencimento > todayIso) {
       baseDate = new Date(`${currentData.proximoVencimento}T12:00:00Z`);
@@ -47,10 +62,10 @@ export default async function handler(req, res) {
       status: 'em_dia',
       proximoVencimento: nextDueIso,
       ultimoPagamentoEm: now.toISOString(),
-      ultimoValorPago: Number(payment.value || currentData.valorMensal || 0),
-      ultimoPaymentId: payment.id || '',
+      ultimoValorPago: paymentValue,
+      ultimoPaymentId: paymentId,
       formaPagamento: payment.billingType || 'PIX',
-      linkPagamento: payment.invoiceUrl || currentData.linkPagamento || ''
+      linkPagamento: 'https://www.asaas.com/000/c/t7118odrh243x44q'
     };
 
     await fetch(subUrl, {
@@ -62,7 +77,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       ok: true,
       proximoVencimento: nextDueIso,
-      paymentId: payment.id || null
+      paymentId
     });
   } catch (err) {
     console.error('Erro webhook Asaas:', err);
