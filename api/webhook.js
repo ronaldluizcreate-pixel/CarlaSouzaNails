@@ -17,9 +17,9 @@ export default async function handler(req, res) {
     const paymentStatus = String(payment.status || '').trim().toUpperCase();
     const paymentValue = Number(payment.value || 0);
 
-    // 1. Ignora payloads de exemplo/teste automático do Asaas (ex: pay_0_6th3uwj98vspab, pay_000...)
-    if (!paymentId || /^pay_0/i.test(paymentId)) {
-      return res.status(200).json({ ignored: true, reason: 'sample_payload', paymentId });
+    // 1. Exige apenas que exista um ID de pagamento (aceitando IDs reais no formato pay_0_...)
+    if (!paymentId) {
+      return res.status(200).json({ ignored: true, reason: 'missing_payment_id' });
     }
 
     // 2. Exige evento de pagamento confirmado/recebido E status interno CONFIRMED/RECEIVED
@@ -39,6 +39,10 @@ export default async function handler(req, res) {
     const subUrl = `${FIREBASE_DB_URL}/assinatura.json`;
 
     const currentResp = await fetch(subUrl);
+    if (!currentResp.ok) {
+      const errText = await currentResp.text();
+      return res.status(502).json({ error: 'Erro ao ler Firebase', details: errText });
+    }
     const currentData = (await currentResp.json()) || {};
 
     // 3. Evita processar o mesmo pagamento duas vezes
@@ -68,11 +72,16 @@ export default async function handler(req, res) {
       linkPagamento: 'https://www.asaas.com/000/c/t7118odrh243x44q'
     };
 
-    await fetch(subUrl, {
+    const putResp = await fetch(subUrl, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(updatedSubscription)
     });
+
+    if (!putResp.ok) {
+      const errText = await putResp.text();
+      return res.status(502).json({ error: 'Erro ao gravar no Firebase', details: errText });
+    }
 
     return res.status(200).json({
       ok: true,
